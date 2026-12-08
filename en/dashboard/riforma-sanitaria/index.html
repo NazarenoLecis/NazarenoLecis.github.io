@@ -18,9 +18,9 @@
   <link rel="stylesheet" href="../../../assets/base.css">
   <link rel="stylesheet" href="../../../assets/layout.css">
   <link rel="stylesheet" href="../../../assets/components.css">
-  <link rel="stylesheet" href="../../../assets/riforma-sanitaria.css?v=20261208-4">
+  <link rel="stylesheet" href="../../../assets/riforma-sanitaria.css?v=20261208-5">
   <script defer src="../../../assets/theme.js?v=20261208-riforma"></script>
-  <script defer src="../../../assets/riforma-territori.js?v=20261208-4"></script>
+  <script defer src="../../../assets/riforma-territori.js?v=20261208-5"></script>
   <script type="module" src="../../../assets/riforma-sanitaria.js?v=20261208-4"></script>
 </head>
 <body>
@@ -45,6 +45,7 @@
         <p class="rs-credit"><strong>Nazareno Lecis</strong> developed these proposals after studying Italy’s healthcare system. The costs and staffing needs are the author’s estimates.</p>
         <a class="rs-cross" data-reform-link href="/en/articoli/riforma-sanitaria.html">Read the proposals in full</a><nav class="rs-links" aria-label="On this page"><a href="#simulatore">Scenarios</a>
 <a href="#turni">Staff and home care</a>
+<a href="#digitale">Health records and booking</a>
 <a href="#ccnl">Pay bargaining</a>
 <a href="#polizza">Prevention and insurance</a>
 <a href="#conto">Costs and savings</a>
@@ -76,6 +77,42 @@
 <figcaption>Fixed-budget example by Nazareno Lecis. Employer charges are assumed to be 35% throughout. This comparison is independent of the national budget settings.</figcaption></figure>
 <p>I would track vacancy duration, qualified applicants per post, resignations and uncovered shifts. A wealthier employer hiring from the next town can simply move the shortage. I would direct national funding towards hard-to-staff areas and check after one and three years how many additional professionals remain across the whole area. In isolated locations I would combine pay with <a href="https://www.who.int/publications/i/item/9789240024229">sustainable shifts, training and professional support</a>.</p>
 <p>The national budget includes the targeted medical allowance and general rises for nurses and care assistants. Further local premiums for nurses or care assistants would need additional funding or a reallocation of that budget.</p>
+<h2 id="digitale">Connected health records, paperwork and appointments</h2>
+<p>Italy’s electronic health record, the <a href="https://www.garanteprivacy.it/faq/fascicolo-sanitario">Fascicolo sanitario elettronico (FSE)</a>, already allows authorised public and private health professionals involved in a patient’s care to consult records with the patient’s consent, within their access rights. Patients can withdraw consent, hide individual documents and check who has accessed their record. Care remains available if they decline. The FSE already provides for consultation of documents from other regions.</p>
+<p>I would connect the clinical software used by hospitals, family doctors, private practices, laboratories and home care teams to the FSE across regions. A specialist seeing a patient privately could review the relevant results during the consultation and send a signed report back through the same system.</p>
+<h3 id="documentazione">Less duplicate paperwork and AI-assisted notes</h3>
+<p>Once a clinician has confirmed a follow-up test, the software could reuse the patient details and test code to prepare the referral, booking request and discharge instructions. The clinician would check the reason, priority and timing before sending them.</p>
+<p>With the patient’s agreement, an approved system could use the conversation or the clinician’s dictation to draft a note. The clinician would check the text, correct omissions and sign it before it enters the record. I would also provide a visit without recording, delete the audio after review and rule out using it to train models.</p>
+<h3 id="prenotazioni">Booking through the treating centre</h3>
+<p>The <a href="https://www.gazzettaufficiale.it/eli/gu/2026/08/24/195/so/32/sg/pdf#page=28">national waiting list plan</a> provides for dedicated appointment slots for cancer and chronic degenerative conditions. I would let the team, or its patient coordination service (CAS), book directly across suitable providers in the wider area. The system would automatically reserve the first slot that meets clinical requirements, the reporting deadline and the patient’s travel and scheduling preferences.</p>
+<figure class="rs-figure rs-booking" id="esempio-prenotazione" aria-labelledby="titolo-prenotazione">
+<div id="titolo-prenotazione" class="rs-figtitle">How much earlier could the patient have the same test?</div>
+<p class="rs-caption">The waiting times are hypothetical. Adjust the days at each site to compare the earliest available dates.</p>
+<div data-booking-inputs hidden>
+<div class="rs-tweaks">
+<label class="rs-range" for="wait-centre"><span>Days at the treating centre</span><output for="wait-centre">14</output><input type="range" min="1" max="42" step="1" value="14" id="wait-centre"></label>
+<label class="rs-range" for="wait-network"><span>Days at the other site</span><output for="wait-network">3</output><input type="range" min="1" max="42" step="1" value="3" id="wait-network"></label>
+</div>
+<label class="rs-check"><input type="checkbox" id="wait-eligible" checked data-equivalent><span>The other site is suitable for the test and the patient is willing to travel there.</span></label>
+</div>
+<ul class="rs-rails">
+<li class="rs-prior"><span>Treating centre only</span><div aria-hidden="true"><i style="width:100%"></i></div><b>14 days</b></li>
+<li class="rs-now"><span>Search across the network</span><div aria-hidden="true"><i style="width:21.429%"></i></div><b>3 days</b></li></ul>
+<output data-booking-outcome for="wait-centre wait-network wait-eligible" aria-live="polite">The patient can have the test 11 days earlier at the other site.</output>
+<figcaption>Simulation by Nazareno Lecis. Two sites, the same test and priority. This example does not change the national cost model.</figcaption></figure>
+<p>The provider performing the test would send the signed report to the treating team and make it available in the FSE. The centre would remain responsible for reviewing it and calling the patient. If a deadline passes without an appointment or a result, staff would receive an alert and follow up.</p>
+<section class="rs-card rs-digital-cost" id="costi-digitali">
+<h3>What would it cost to connect these services?</h3>
+<p>The reference case assumes 150,000 professionals and €1,000 per person per year for documentation software, data management and support. That comes to €150 million. I allow another €70 million a year to connect scheduling and clinical systems and route referrals between providers.</p>
+<div class="rs-tweaks rs-js">
+<label class="rs-range" for="quick-aiUsers"><span>Professionals using the software</span><output for="quick-aiUsers">150,000</output><input type="range" min="0" max="450000" step="5000" value="150000" data-quick="aiUsers" id="quick-aiUsers"></label>
+<label class="rs-range" for="quick-license"><span>Annual cost per user (€)</span><output for="quick-license">1,000</output><input type="range" min="0" max="3000" step="50" value="1000" data-quick="license" id="quick-license"></label>
+<label class="rs-range" for="quick-booking"><span>Connections between providers (€m a year)</span><output for="quick-booking">70</output><input type="range" min="0" max="250" step="5" value="70" data-quick="booking" id="quick-booking"></label>
+<label class="rs-range" for="quick-digital"><span>Setup, including insurance (€m)</span><output for="quick-digital">400</output><input type="range" min="0" max="1500" step="25" value="400" data-quick="digital" id="quick-digital"></label>
+</div>
+<p aria-live="polite">Annual documentation and booking costs <b><span data-value="digital" data-format="one">220.0</span> million euros</b>.<br>Upfront investment, including insurance systems <b><span data-value="digitalSetup" data-format="one">400.0</span> million euros</b>.</p>
+<p class="rs-hint">These estimates of additional spending are included in the <a href="#conto">cost of reform</a>. Time saved only translates into cash savings when actual expenditure, such as paid overtime, falls.</p>
+</section>
 <h2 id="polizza">Preventive care and compulsory insurance</h2>
 <p>The proposal offers one day of paid preventive leave and supplements universal care with compulsory insurance. Reimbursement ranges from 60% to 90% of the reference fee. The simulation deducts the direct household payments that the plan replaces when calculating additional costs.</p><div class="rs-pair"><section class="rs-card rs-module"><h3>What does preventive leave cost?</h3>
 <div class="rs-tweaks rs-js"><label class="rs-range" for="quick-uptake"><span>Employees taking leave (%)</span><output for="quick-uptake">50</output><input type="range" min="0" max="100" step="1" value="50" data-quick="uptake" id="quick-uptake"></label><label class="rs-range" for="quick-replacement"><span>Hours requiring paid cover (%)</span><output for="quick-replacement">10</output><input type="range" min="0" max="100" step="1" value="10" data-quick="replacement" id="quick-replacement"></label></div><dl class="rs-lines"><div><dt>Employees taking leave</dt><dd><span data-value="employeesOnLeave" data-format="n">9,524,000</span></dd></div><div><dt>Additional tests, €m</dt><dd><span data-value="prevention" data-format="one">342.9</span></dd></div><div><dt>Cover in the public sector, €m</dt><dd><span data-value="stateCover" data-format="one">25.3</span></dd></div><div><dt>Cover in the private sector, €m</dt><dd><span data-value="privateCover" data-format="one">117.6</span></dd></div><div><dt>Total paid cover, €m</dt><dd><span data-value="cover" data-format="one">142.9</span></dd></div></dl><p class="rs-hint">The estimated value of all leave taken is €<span data-value="timeValue" data-format="one">1,428.6</span> million. Adding this to paid cover would count the hours covered by another employee twice.</p></section><section class="rs-card rs-module"><h3>Who would pay the premiums?</h3>
@@ -110,7 +147,7 @@
 <tr class="row-0"><th scope="row">Psychology and psychiatry</th><td><span data-value="mental" data-format="one">292.1</span></td></tr>
 <tr class="row-0"><th scope="row">Clinical nutrition</th><td><span data-value="nutrition" data-format="one">94.4</span></td></tr>
 <tr class="row-0"><th scope="row">Extra capacity for waiting lists</th><td><span data-value="waiting" data-format="one">300.0</span></td></tr>
-<tr class="row-0"><th scope="row">Clinical notes and booking</th><td><span data-value="digital" data-format="one">220.0</span></td></tr>
+<tr class="row-0"><th scope="row">Clinical notes, records and booking</th><td><span data-value="digital" data-format="one">220.0</span></td></tr>
 <tr class="row-0"><th scope="row">Targeted screening</th><td><span data-value="prevention" data-format="one">342.9</span></td></tr>
 <tr class="row-0"><th scope="row">Insurance oversight and risk equalisation</th><td><span data-value="oversight" data-format="one">40.0</span></td></tr>
 <tr class="row-1"><th scope="row">Services, staff and oversight</th><td><span data-value="services" data-format="one">7,262.0</span></td></tr>
@@ -219,7 +256,12 @@
         <p><a href="../../../dashboard/sanita-italia/?lang=en">Explore the Italian healthcare dashboard</a></p>
         <div class="rs-links"><a href="/data/sanita-italia/riforma-sanitaria-evidenze-v1.csv" download>Download observed data as CSV</a><a download href="/data/sanita-italia/riforma-sanitaria-accesso-v1.csv">Download waiting time and coordination data (CSV)</a></div><details>
           <summary>Data, studies and original documents</summary>
-          <ol><li><a href="https://www.istat.it/wp-content/uploads/2026/11/ASI-2026.pdf">Istat, population on 1 January 2026</a></li>
+          <ol>
+<li><a href="https://www.garanteprivacy.it/faq/fascicolo-sanitario">Italian Data Protection Authority, health record access and consent</a></li>
+<li><a href="https://innovazione.gov.it/dipartimento/focus/il-fascicolo-sanitario-elettronico-2-0/">Department for Digital Transformation, electronic health record 2.0</a></li>
+<li><a href="https://www.gazzettaufficiale.it/eli/gu/2026/08/24/195/so/32/sg/pdf#page=18">Ministry of Health, 2026–2028 national waiting list plan, follow-up referrals and dedicated calendars</a></li>
+<li><a href="https://reteoncologica.it/cas/">Oncology network, patient support and coordination services</a></li>
+<li><a href="https://www.istat.it/wp-content/uploads/2026/11/ASI-2026.pdf">Istat, population on 1 January 2026</a></li>
 <li><a href="https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf">AGENAS, community health centres and 116117, H1 2026</a></li>
 <li><a href="https://www.salute.gov.it/new/sites/default/files/2026-08/Personale2024_05082026.pdf#page=73">Health Ministry, public workforce by employment status, 2024</a></li>
 <li><a href="https://www.nursindsanita.it/media/file%20PDF/Remunerazione_Prestazioni_Ospedali_di_Comunit_FINALE_pdf.pdf">AGENAS, labour costs using 2019 data</a></li>

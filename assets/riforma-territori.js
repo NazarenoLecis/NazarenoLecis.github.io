@@ -123,3 +123,36 @@
   select.addEventListener('change', render);
   render();
 })();
+
+// Hypothetical appointment dates, independent of the national budget model.
+(() => {
+  const panel = document.querySelector('.rs-booking');
+  if (!panel) return;
+  const it = document.documentElement.lang === 'it';
+  const ranges = [...panel.querySelectorAll('input[type="range"]')];
+  const alternative = panel.querySelector('[data-equivalent]');
+  const bars = panel.querySelectorAll('li');
+  const label = n => it ? n + (n === 1 ? ' giorno' : ' giorni') : n + (n === 1 ? ' day' : ' days');
+  function render() {
+    const [local, other] = ranges.map(field => field.valueAsNumber);
+    const wait = alternative.checked ? Math.min(local, other) : local;
+    const gain = local - wait;
+    ranges.forEach(field => { field.previousElementSibling.textContent = field.value; });
+    [local, wait].forEach((value, i) => {
+      bars[i].querySelector('b').textContent = label(value);
+      bars[i].querySelector('i').style.width = (100 * value / Math.max(1, local, other)) + '%';
+    });
+    let outcome = it ? 'La prima data utile resta quella del centro che segue il paziente.'
+      : 'The earliest appointment is still at the treating centre.';
+    if (!alternative.checked) outcome = it ? 'La seconda sede è esclusa dalla ricerca. Si mantiene la prenotazione presso il centro di cura.'
+      : 'The second site is excluded. The appointment stays with the treating centre.';
+    else if (gain > 0) outcome = it ? 'Nell’altra sede il paziente può fare l’esame ' + label(gain) + ' prima.'
+      : 'The patient can have the test ' + label(gain) + ' earlier at the other site.';
+    else if (local === other) outcome = it ? 'Le due sedi offrono la stessa data. Il paziente può scegliere quella più comoda.'
+      : 'Both sites offer the same date. The patient can choose the more convenient site.';
+    panel.querySelector('[data-booking-outcome]').textContent = outcome;
+  }
+  panel.addEventListener('input', render);
+  render();
+  panel.querySelector('[data-booking-inputs]').hidden = false;
+})();
