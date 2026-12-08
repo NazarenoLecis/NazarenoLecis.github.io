@@ -34,8 +34,8 @@ test('both languages and both pages present the same evidence, including the no-
       ['introduzione', 'contesto', 'problemi', 'soluzioni']);
     for (const page of [article, read(locale + 'dashboard/riforma-sanitaria/index.html')]) {
       assert.match(page, /class="rs-credit">.*Nazareno Lecis/);
-      assert.equal((page.match(/<figure /g) || []).length, 10);
-      assert.equal((page.match(/data-quick=/g) || []).length, 14);
+      assert.equal((page.match(/<figure /g) || []).length, 11);
+      assert.equal((page.match(/data-quick=/g) || []).length, 18);
       assert.equal((page.match(/id="rs-fields"/g) || []).length, 1);
       for (const r of data.community) {
         const name = locale && r.geo === 'Italia' ? 'Italy' : r.geo;
@@ -84,6 +84,39 @@ test('cardiology compares like-for-like services in months with all 21 territori
       }
       assert.ok(page.includes('data-posts') && page.includes('data-bill-limit'));
       assert.ok(page.includes('riforma-sanitaria-accesso-v1.csv'));
+    }
+  }
+});
+
+test('the record and booking examples use the existing cost model and separate illustrative waits', () => {
+  const x = scenario(model);
+  const reference = simulate(model, x);
+  assert.equal(reference.digital, x.aiUsers * x.license / 1e6 + x.booking);
+  assert.equal(reference.digital, 220);
+  assert.equal(reference.digitalSetup, 400);
+  const without = simulate(model, {...x, aiUsers: 0, booking: 0, digital: 0});
+  assert.ok(Math.abs(reference.budget - without.budget - 220) < 1e-8);
+  assert.equal(reference.start - without.start, 400);
+  for (const locale of ['', 'en/']) {
+    const article = read(locale + 'articoli/riforma-sanitaria.html');
+    const introduction = article.split('<h2 id="introduzione">')[1].split('<h2 id="contesto">')[0];
+    assert.match(introduction, /1978/);
+    assert.doesNotMatch(introduction, /200 (chilo|kilo)|8[.,]96/);
+    assert.ok(article.indexOf('id="rete"') < article.search(/200 (chilo|kilo)/));
+    assert.match(article.split('<h3 id="scenari">')[1].split('id="simulatore"')[0], /8[.,]96/);
+    for (const page of [article, read(locale + 'dashboard/riforma-sanitaria/index.html')]) {
+      for (const id of ['digitale','documentazione','prenotazioni','esempio-prenotazione','costi-digitali']) {
+        assert.equal(page.split('id="' + id + '"').length - 1, 1);
+      }
+      const example = page.split('id="esempio-prenotazione"')[1].split('</figure>')[0];
+      assert.doesNotMatch(example, /data-quick|data-value/);
+      assert.match(example, /value="14" id="wait-centre"/);
+      assert.match(example, /value="3" id="wait-network"/);
+      assert.match(example, /11 (giorni|days)/);
+      for (const param of ['aiUsers','license','booking','digital']) {
+        assert.equal(page.split('data-quick="' + param + '"').length - 1, 1);
+        assert.ok(page.includes('value="' + x[param] + '" data-quick="' + param + '"'));
+      }
     }
   }
 });

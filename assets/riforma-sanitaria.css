@@ -309,3 +309,14 @@ html[data-theme="light"] .rs-figure { --neutral-bar: #716861; }
   .rs [id], .rs summary, .rs input { scroll-margin-block-start: 14px; }
   .rs-running { top: 0; }
 }
+
+.rs-booking .rs-tweaks { margin-block: 1.15em .55em; }
+.rs-booking .rs-check { display: flex; align-items: flex-start; gap: .65em; cursor: pointer; margin-bottom: 1em; }
+.rs-booking .rs-check input { flex: 0 0 auto; margin: .13em 0; width: 1.15rem; height: 1.15rem; accent-color: var(--orange); }
+.rs-booking [data-booking-outcome] { display: block; margin-top: 1em; font-weight: 720; font-size: 1.1em; }
+.rs-booking .rs-rails li { grid-template-columns: minmax(0, 35%) 1fr 5.2em; }
+.rs .rs-digital-cost b { font-size: 1.15em; color: var(--accent); }
+@media (max-width: 670px) {
+  .rs-booking .rs-rails li { grid-template-columns: minmax(0,1fr) auto; gap: 5px 12px; }
+  .rs-booking .rs-rails li > div { grid-column: 1 / -1; grid-row: 2; height: 12px; }
+}

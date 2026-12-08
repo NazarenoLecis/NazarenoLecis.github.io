@@ -18,9 +18,9 @@
   <link rel="stylesheet" href="../../assets/base.css">
   <link rel="stylesheet" href="../../assets/layout.css">
   <link rel="stylesheet" href="../../assets/components.css">
-  <link rel="stylesheet" href="../../assets/riforma-sanitaria.css?v=20261208-4">
+  <link rel="stylesheet" href="../../assets/riforma-sanitaria.css?v=20261208-5">
   <script defer src="../../assets/theme.js?v=20261208-riforma"></script>
-  <script defer src="../../assets/riforma-territori.js?v=20261208-4"></script>
+  <script defer src="../../assets/riforma-territori.js?v=20261208-5"></script>
   <script type="module" src="../../assets/riforma-sanitaria.js?v=20261208-4"></script>
 </head>
 <body>
@@ -45,6 +45,7 @@
         <p class="rs-credit">Le proposte sono di <strong>Nazareno Lecis</strong> e nascono dallo studio del sistema sanitario italiano. I costi e il fabbisogno di personale sono stime dell’autore.</p>
         <a class="rs-cross" data-reform-link href="/articoli/riforma-sanitaria.html">Leggi l’articolo con le proposte</a><nav class="rs-links" aria-label="In questa pagina"><a href="#simulatore">Scenari</a>
 <a href="#turni">Personale e domicilio</a>
+<a href="#digitale">Fascicolo e prenotazioni</a>
 <a href="#ccnl">CCNL e stipendi</a>
 <a href="#polizza">Prevenzione e polizza</a>
 <a href="#conto">Costi e risparmi</a>
@@ -76,6 +77,42 @@
 <figcaption>Esempio a spesa fissa di Nazareno Lecis. Ipotizzo lo stesso 35% di oneri per tutti. L’esempio è indipendente dai parametri del conto nazionale.</figcaption></figure>
 <p>Userei la durata dei posti vacanti, i candidati idonei per posto, le dimissioni e i turni scoperti per individuare le carenze. Se un’azienda più ricca si limita a sottrarre personale a quella vicina, il problema si sposta. Destinerei quindi risorse nazionali alle aree con maggiore difficoltà di reclutamento e verificherei a distanza di uno e tre anni quanti professionisti in più sono rimasti in servizio nell’intera zona. Per le sedi isolate affiancherei agli aumenti <a href="https://www.who.int/publications/i/item/9789240024229">turni sostenibili, formazione e supporto professionale</a>.</p>
 <p>Nel conto nazionale includo la maggiorazione per i medici e l’aumento generale per infermieri e OSS. Eventuali maggiorazioni locali ulteriori per infermieri e OSS andrebbero finanziate a parte o ricavate distribuendo diversamente lo stesso stanziamento.</p>
+<h2 id="digitale">Fascicolo sanitario, burocrazia e prenotazioni</h2>
+<p>Il <a href="https://www.garanteprivacy.it/faq/fascicolo-sanitario">Fascicolo sanitario elettronico (FSE)</a> può già essere consultato, con il consenso del paziente, dai professionisti sanitari pubblici e privati che lo hanno in cura, nei limiti previsti per il loro ruolo. Il paziente può revocare il consenso, oscurare singoli documenti e verificare chi ha consultato il fascicolo. Le cure restano garantite anche a chi non dà il consenso. Il fascicolo prevede già la possibilità di consultare documenti prodotti in un’altra regione.</p>
+<p>Collegherei al fascicolo i programmi usati negli ospedali, negli ambulatori dei medici di base, negli studi privati, nei laboratori e nell’assistenza domiciliare, anche fra regioni diverse. Vorrei che lo specialista a cui mi rivolgo privatamente potesse leggere durante la visita i referti che gli servono e, dallo stesso programma, inviare al fascicolo la propria relazione firmata.</p>
+<h3 id="documentazione">Come ridurrei il tempo dedicato alla burocrazia</h3>
+<p>Se il medico decide che serve un controllo, il programma può usare i dati anagrafici e il codice dell’esame già inseriti per preparare la prescrizione, la richiesta di prenotazione e le indicazioni da consegnare al paziente. Al medico resta da verificare il motivo dell’esame, la priorità e la data entro cui va eseguito.</p>
+<p>Per la parte da scrivere in forma libera userei l’intelligenza artificiale (IA). Il medico potrebbe dettare le conclusioni oppure, con l’accordo del paziente, far trascrivere la visita da un sistema autorizzato dalla struttura. Prima di firmare il referto verificherebbe la bozza, correggendo errori e omissioni. Garantirei la possibilità di fare la visita senza registrazione, cancellerei l’audio dopo la verifica ed escluderei il suo utilizzo per addestrare i modelli.</p>
+<h3 id="prenotazioni">Prenotare dal centro che segue il paziente</h3>
+<p>Il <a href="https://www.gazzettaufficiale.it/eli/gu/2026/08/24/195/so/32/sg/pdf#page=28">Piano nazionale sulle liste d’attesa</a> prevede agende dedicate ai percorsi oncologici e alle malattie cronico-degenerative. Darei al reparto, tramite il Centro di accoglienza e servizi (CAS) o un servizio analogo, la possibilità di prenotare direttamente in tutte le strutture idonee della zona. Il sistema riserverebbe in automatico il primo posto compatibile con le indicazioni del medico, la scadenza per il referto e le disponibilità del paziente a spostarsi.</p>
+<figure class="rs-figure rs-booking" id="esempio-prenotazione" aria-labelledby="titolo-prenotazione">
+<div id="titolo-prenotazione" class="rs-figtitle">Quanti giorni di attesa si possono risparmiare?</div>
+<p class="rs-caption">I tempi sono ipotetici. Modifica i giorni di attesa nelle due sedi per confrontare le prime date disponibili.</p>
+<div data-booking-inputs hidden>
+<div class="rs-tweaks">
+<label class="rs-range" for="wait-centre"><span>Giorni di attesa nel centro di cura</span><output for="wait-centre">14</output><input type="range" min="1" max="42" step="1" value="14" id="wait-centre"></label>
+<label class="rs-range" for="wait-network"><span>Giorni di attesa nell’altra sede</span><output for="wait-network">3</output><input type="range" min="1" max="42" step="1" value="3" id="wait-network"></label>
+</div>
+<label class="rs-check"><input type="checkbox" id="wait-eligible" checked data-equivalent><span>L’altra sede è idonea per questo esame e il paziente è disponibile ad andarci.</span></label>
+</div>
+<ul class="rs-rails">
+<li class="rs-prior"><span>Solo il centro di cura</span><div aria-hidden="true"><i style="width:100%"></i></div><b>14 giorni</b></li>
+<li class="rs-now"><span>Ricerca su tutta la rete</span><div aria-hidden="true"><i style="width:21.429%"></i></div><b>3 giorni</b></li></ul>
+<output data-booking-outcome for="wait-centre wait-network wait-eligible" aria-live="polite">Nell’altra sede il paziente può fare l’esame 11 giorni prima.</output>
+<figcaption>Simulazione di Nazareno Lecis. Si confrontano due sedi per lo stesso esame, a parità di priorità. L’esempio è indipendente dal calcolo dei costi nazionali.</figcaption></figure>
+<p>La struttura che esegue l’esame invia il referto firmato al reparto che l’ha richiesto e lo rende disponibile nel fascicolo. Spetta al centro che segue il paziente leggere il risultato e ricontattarlo. Se entro la scadenza manca la prenotazione o il referto, il sistema avvisa il personale incaricato di verificare cosa sia successo.</p>
+<section class="rs-card rs-digital-cost" id="costi-digitali">
+<h3>Quanto costerebbe digitalizzare queste attività?</h3>
+<p>Nello scenario intermedio ipotizzo 150.000 professionisti e 1.000 euro a testa all’anno per il software di documentazione, la gestione dei dati e l’assistenza tecnica. Sono 150 milioni. Aggiungo 70 milioni l’anno per collegare agende e sistemi clinici e gestire le richieste tra strutture.</p>
+<div class="rs-tweaks rs-js">
+<label class="rs-range" for="quick-aiUsers"><span>Professionisti che usano il software</span><output for="quick-aiUsers">150.000</output><input type="range" min="0" max="450000" step="5000" value="150000" data-quick="aiUsers" id="quick-aiUsers"></label>
+<label class="rs-range" for="quick-license"><span>Costo annuo a persona (€)</span><output for="quick-license">1.000</output><input type="range" min="0" max="3000" step="50" value="1000" data-quick="license" id="quick-license"></label>
+<label class="rs-range" for="quick-booking"><span>Collegamento tra strutture (milioni di € l’anno)</span><output for="quick-booking">70</output><input type="range" min="0" max="250" step="5" value="70" data-quick="booking" id="quick-booking"></label>
+<label class="rs-range" for="quick-digital"><span>Avvio dei sistemi, polizza inclusa (milioni di €)</span><output for="quick-digital">400</output><input type="range" min="0" max="1500" step="25" value="400" data-quick="digital" id="quick-digital"></label>
+</div>
+<p aria-live="polite">Spesa annua per documentazione e prenotazioni <b><span data-value="digital" data-format="one">220,0</span> milioni di euro</b>.<br>Investimento iniziale, compresa la gestione informatica della polizza <b><span data-value="digitalSetup" data-format="one">400,0</span> milioni di euro</b>.</p>
+<p class="rs-hint">Sono ipotesi di spesa aggiuntiva già incluse nel <a href="#conto">conto della riforma</a>. Il tempo recuperato genera un risparmio di cassa solo se si riducono spese effettive, per esempio gli straordinari pagati.</p>
+</section>
 <h2 id="polizza">Prevenzione e assicurazione obbligatoria</h2>
 <p>La proposta garantisce una giornata retribuita per la prevenzione e affianca al Servizio sanitario nazionale una polizza integrativa obbligatoria. La quota rimborsata va dal 60 al 90% della tariffa di riferimento. Le spese che le famiglie avrebbero comunque pagato vengono sottratte dai premi per calcolare il costo aggiuntivo.</p><div class="rs-pair"><section class="rs-card rs-module"><h3>Quanto costa la giornata di prevenzione?</h3>
 <div class="rs-tweaks rs-js"><label class="rs-range" for="quick-uptake"><span>Dipendenti che usano il permesso (%)</span><output for="quick-uptake">50</output><input type="range" min="0" max="100" step="1" value="50" data-quick="uptake" id="quick-uptake"></label><label class="rs-range" for="quick-replacement"><span>Ore da coprire pagando un sostituto (%)</span><output for="quick-replacement">10</output><input type="range" min="0" max="100" step="1" value="10" data-quick="replacement" id="quick-replacement"></label></div><dl class="rs-lines"><div><dt>Dipendenti che usano il permesso</dt><dd><span data-value="employeesOnLeave" data-format="n">9.524.000</span></dd></div><div><dt>Esami aggiuntivi, mln €</dt><dd><span data-value="prevention" data-format="one">342,9</span></dd></div><div><dt>Sostituzioni nel pubblico, mln €</dt><dd><span data-value="stateCover" data-format="one">25,3</span></dd></div><div><dt>Sostituzioni nel privato, mln €</dt><dd><span data-value="privateCover" data-format="one">117,6</span></dd></div><div><dt>Totale sostituzioni, mln €</dt><dd><span data-value="cover" data-format="one">142,9</span></dd></div></dl><p class="rs-hint">Il valore di tutte le ore di permesso è di <span data-value="timeValue" data-format="one">1.428,6</span> milioni di euro. Sommare questo importo alle sostituzioni conterebbe due volte le ore coperte da un collega pagato in più.</p></section><section class="rs-card rs-module"><h3>Quanto si verserebbe per la polizza?</h3>
@@ -110,7 +147,7 @@
 <tr class="row-0"><th scope="row">Psicologia e psichiatria</th><td><span data-value="mental" data-format="one">292,1</span></td></tr>
 <tr class="row-0"><th scope="row">Nutrizione clinica</th><td><span data-value="nutrition" data-format="one">94,4</span></td></tr>
 <tr class="row-0"><th scope="row">Visite ed esami per contenere le attese</th><td><span data-value="waiting" data-format="one">300,0</span></td></tr>
-<tr class="row-0"><th scope="row">Documentazione e prenotazioni</th><td><span data-value="digital" data-format="one">220,0</span></td></tr>
+<tr class="row-0"><th scope="row">Documentazione, fascicolo e prenotazioni</th><td><span data-value="digital" data-format="one">220,0</span></td></tr>
 <tr class="row-0"><th scope="row">Prevenzione</th><td><span data-value="prevention" data-format="one">342,9</span></td></tr>
 <tr class="row-0"><th scope="row">Vigilanza e compensazione rischi</th><td><span data-value="oversight" data-format="one">40,0</span></td></tr>
 <tr class="row-1"><th scope="row">Servizi, personale e vigilanza</th><td><span data-value="services" data-format="one">7.262,0</span></td></tr>
@@ -219,7 +256,12 @@
         <p><a href="../../dashboard/sanita-italia/">Esplora la dashboard sulla sanità italiana</a></p>
         <div class="rs-links"><a href="/data/sanita-italia/riforma-sanitaria-evidenze-v1.csv" download>Scarica i dati osservati in CSV</a><a download href="/data/sanita-italia/riforma-sanitaria-accesso-v1.csv">Scarica i dati su attese e coordinamento (CSV)</a></div><details>
           <summary>Dati, studi e documenti originali</summary>
-          <ol><li><a href="https://www.istat.it/wp-content/uploads/2026/11/ASI-2026.pdf">Istat, popolazione al 1° gennaio 2026</a></li>
+          <ol>
+<li><a href="https://www.garanteprivacy.it/faq/fascicolo-sanitario">Garante per la protezione dei dati personali, consultazione del fascicolo e consenso</a></li>
+<li><a href="https://innovazione.gov.it/dipartimento/focus/il-fascicolo-sanitario-elettronico-2-0/">Dipartimento per la trasformazione digitale, Fascicolo sanitario elettronico 2.0</a></li>
+<li><a href="https://www.gazzettaufficiale.it/eli/gu/2026/08/24/195/so/32/sg/pdf#page=18">Ministero della Salute, Piano nazionale di governo delle liste d’attesa 2026–2028, prescrizione e agende dedicate</a></li>
+<li><a href="https://reteoncologica.it/cas/">Rete oncologica, compiti dei Centri di accoglienza e servizi</a></li>
+<li><a href="https://www.istat.it/wp-content/uploads/2026/11/ASI-2026.pdf">Istat, popolazione al 1° gennaio 2026</a></li>
 <li><a href="https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf">AGENAS, Case della Comunità e 116117, primo semestre 2026</a></li>
 <li><a href="https://www.salute.gov.it/new/sites/default/files/2026-08/Personale2024_05082026.pdf#page=73">Ministero della Salute, personale per rapporto di lavoro, 2024</a></li>
 <li><a href="https://www.nursindsanita.it/media/file%20PDF/Remunerazione_Prestazioni_Ospedali_di_Comunit_FINALE_pdf.pdf">AGENAS, costi del personale su dati MEF 2019</a></li>
