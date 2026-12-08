@@ -34,7 +34,7 @@ test('both languages and both pages present the same evidence, including the no-
       ['introduzione', 'contesto', 'problemi', 'soluzioni']);
     for (const page of [article, read(locale + 'dashboard/riforma-sanitaria/index.html')]) {
       assert.match(page, /class="rs-credit">.*Nazareno Lecis/);
-      assert.equal((page.match(/<figure /g) || []).length, 13);
+      assert.equal((page.match(/<figure /g) || []).length, 17);
       assert.equal((page.match(/data-quick=/g) || []).length, 41);
       assert.equal((page.match(/id="rs-fields"/g) || []).length, 1);
       for (const r of data.community) {

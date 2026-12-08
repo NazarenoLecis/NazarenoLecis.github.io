@@ -1,0 +1,105 @@
+{
+  "version": "2026-12-08.1",
+  "sources": {
+    "wait": "https://www.efpia.eu/media/mnfdwzax/efpia-patients-wait-indicator-2025.pdf",
+    "accounts": "https://www.istat.it/wp-content/uploads/2026/09/CONTI-ECONOMICI-NAZIONALI_2010-2025-22settembre2026.pdf#page=8",
+    "fund": "https://www.aifa.gov.it/documents/20142/3073807/Monitoraggio_Spesa_gennaio-dicembre-2025_consuntivo.pdf#page=9",
+    "oncology": "https://www.aifa.gov.it/documents/20142/3159201/AIFA_Rapporto_OsMed_2024.pdf#page=413",
+    "immune": "https://www.aifa.gov.it/documents/20142/3159201/AIFA_Rapporto_OsMed_2024.pdf#page=422",
+    "diabetes": "https://www.aifa.gov.it/documents/20142/3159201/AIFA_Rapporto_OsMed_2024.pdf#page=455",
+    "parkinson": "https://www.aifa.gov.it/documents/20142/3159201/AIFA_Rapporto_OsMed_2024.pdf#page=575"
+  },
+  "availability": {
+    "approved": [
+      2021,
+      2024
+    ],
+    "asOf": "2026-01-05",
+    "products": 168,
+    "cancerProducts": 56,
+    "areas": {
+      "DE": {
+        "count": 156,
+        "percent": 93,
+        "fullPercent": 93,
+        "cancer": 51,
+        "cancerPercent": 91,
+        "days": 158
+      },
+      "AT": {
+        "count": 143,
+        "percent": 85,
+        "fullPercent": 57,
+        "cancer": 48,
+        "cancerPercent": 86,
+        "days": 363
+      },
+      "IT": {
+        "count": 133,
+        "percent": 79,
+        "fullPercent": 73,
+        "cancer": 50,
+        "cancerPercent": 89,
+        "days": 441
+      },
+      "EU27": {
+        "count": 76,
+        "percent": 45,
+        "fullPercent": 28,
+        "cancer": 28,
+        "cancerPercent": 51,
+        "days": 597
+      }
+    }
+  },
+  "gdpM": {
+    "2024": 2210595,
+    "2025": 2265003
+  },
+  "baskets": {
+    "fund": {
+      "year": 2025,
+      "spendM": 661.3,
+      "label": "Indicazioni innovative ammesse al fondo, al netto dei payback",
+      "table": "AIFA, consuntivo 28/10/2026, tab. 9.1"
+    },
+    "oncology": {
+      "year": 2024,
+      "spendM": 5430.7,
+      "label": "Farmaci oncologici",
+      "table": "AIFA OsMed 2024, 3.1.1"
+    },
+    "immune": {
+      "year": 2024,
+      "spendM": 1995.7,
+      "label": "Immunosoppressori e immunomodulatori, tutte le indicazioni",
+      "table": "AIFA OsMed 2024, 3.1.2"
+    },
+    "diabetes": {
+      "year": 2024,
+      "spendM": 1641.9,
+      "label": "Antidiabetici",
+      "table": "AIFA OsMed 2024, 3.3.1"
+    },
+    "parkinson": {
+      "year": 2024,
+      "spendM": 206.9,
+      "label": "Farmaci per la malattia di Parkinson",
+      "table": "AIFA OsMed 2024, 3.6.6"
+    }
+  },
+  "scenario": {
+    "endYear": 2050,
+    "defaultBasket": "fund",
+    "rates": {
+      "gdp": 1,
+      "cost": 2,
+      "volume": 0
+    },
+    "comparisons": [
+      0,
+      1,
+      2
+    ]
+  }
+}
