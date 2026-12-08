@@ -30,21 +30,31 @@ export function simulate(data, x) {
   const clinicNurses = (shifts * a.nurseHours + groups * reviewHours) * 52 / x.hours;
   const clinicOss = shifts * a.ossHours * 52 / x.hours;
   const clinicStaff = (clinicNurses * nurse + clinicOss * oss) / M;
-  const homeFte = visits => groups * visits * 52 * x.visitTime / 60 / x.hours;
-  const homeNurses = homeFte(x.nurseVisits);
-  const homeOss = homeFte(x.ossVisits);
-  const home = (homeNurses * nurse + homeOss * oss) / M;
+  // The target is unmet personal care need. A nurse visits a subset of the
+  // same people. Only additional hours are costed, with one trip per visit.
+  const served = Math.round(x.users * pct(x.coverage));
+  const nursingRecipients = Math.round(served * pct(x.nurseShare));
+  const ossCalls = x.minutes > 0 ? served * x.days : 0;
+  const nurseCalls = x.visitTime > 0 ? nursingRecipients * x.nurseVisits : 0;
+  const ossContact = ossCalls * x.minutes / 60;
+  const nurseContact = nurseCalls * x.visitTime / 60;
+  const ossTravel = ossCalls * x.transit / 60;
+  const nurseTravel = nurseCalls * x.transit / 60;
+  const ossWork = ossContact + ossTravel;
+  const nurseWork = nurseContact + nurseTravel;
+  const homeNurses = nurseWork / x.hours;
+  const home = homeNurses * nurse / M;
   const shared = Math.min(homeNurses, x.palNurses * pct(x.shared));
   const additional = x.palNurses - shared;
   const palliativeDoctors = x.palDoctors * x.doctorCost / M;
   const palliativeNurses = additional * nurse / M;
   const onCall = districts * x.palOther / M;
   const palliative = palliativeDoctors + palliativeNurses + onCall;
-  const intensiveFte = x.users * x.days * x.minutes / 60 / x.hours;
+  const intensiveFte = ossWork / x.hours;
   const intensive = intensiveFte * oss / M;
   const allHome = home + palliative + intensive;
   const nurses = clinicNurses + homeNurses + additional;
-  const assistants = clinicOss + homeOss + intensiveFte;
+  const assistants = clinicOss + intensiveFte;
   // This is a separate benchmark. Adding it to palliative care would count visits twice.
   const ant = x.antCases * x.antCost / M;
 
@@ -56,7 +66,35 @@ export function simulate(data, x) {
   const referrals = hubs * x.hub + newClinics * x.travel / M;
   const shortages = x.priority * x.allowance * (1 + pct(x.charges)) / M;
   const specialistPay = x.specialists * x.supplement / M;
-  const training = x.trainees * x.tuition / M;
+  // Use the existing mix of part-time/full-time contracts by occupation.
+  // FTEs set payroll. People, not FTEs, determine recruitment and course places.
+  const hires = (fte, full, part) => Math.ceil(fte * (full + part) / (full + part * pct(x.partTime)));
+  const nurseHires = hires(nurses, d.nursesFull, d.nursesPart);
+  const ossHires = hires(assistants, d.ossFull, d.ossPart);
+  const nurseReady = Math.min(nurseHires, x.qualifiedNurses);
+  const ossReady = Math.min(ossHires, x.qualifiedOss);
+  const nurseGap = nurseHires - nurseReady;
+  const ossGap = ossHires - ossReady;
+  const nurseIntake = Math.ceil(100 * nurseGap / x.success);
+  const ossIntake = Math.ceil(100 * ossGap / x.success);
+  const nurseCohorts = x.years - a.nurseYears + 1;
+  const ossCohorts = x.years - a.ossYears + 1;
+  const nurseAnnual = Math.ceil(nurseIntake / nurseCohorts);
+  const ossAnnual = Math.ceil(ossIntake / ossCohorts);
+  // Reserve the entire course for each intake. This cost ends after rollout.
+  const nurseTraining = nurseIntake * a.nurseYears * x.tuition / M;
+  const ossTraining = ossIntake * a.ossYears * x.tuition / M;
+  // Specialist qualifications are for registered nurses, never extra employees.
+  const specialistGap = Math.max(0, x.specialists - x.readySpecialists);
+  const specialistIntake = Math.ceil(100 * specialistGap / x.success);
+  const specialistCohorts = x.years - x.specialistYears + 1;
+  const specialistAnnual = Math.ceil(specialistIntake / specialistCohorts);
+  const specialistTraining = specialistIntake * x.specialistYears * x.tuition / M;
+  const training = nurseTraining + ossTraining + specialistTraining;
+  const palWork = additional * x.hours;
+  const nurseHomeTotal = nurseWork + palWork;
+  const nurseTotalHours = nurses * x.hours;
+  const ossTotalHours = assistants * x.hours;
   const mental = districts * (x.psychologists * x.psychCost + x.psychiatrists * x.doctorCost) / M;
   const nutrition = districts * (x.dietitians * x.dietCost + x.nutrition * x.doctorCost) / M;
   const waiting = x.extraVisits * x.extraFee;
@@ -71,10 +109,26 @@ export function simulate(data, x) {
   // The reimbursed percentage of a bill and claims as a share of premiums are distinct.
   const eligible = d.outOfPocketM * pct(x.basket);
   const care = eligible * (1 + pct(x.volume));
-  const claims = care * pct(x.refund);
+  const outpatientClaims = care * pct(x.refund);
+  const copay = care - outpatientClaims;
+  // Only existing, unreimbursed household bills outside the first basket.
+  // The monthly ceiling applies to eligible spending, before the refund rate.
+  const ltcBills = x.ltcUsers * x.ltcMonths * x.ltcFee / M;
+  const ltcMonthlyBenefit = x.ltcUsers ? Math.min(x.ltcFee, x.ltcCap) * pct(x.refund) : 0;
+  const ltcPatient = x.ltcFee - ltcMonthlyBenefit;
+  // Household illustration only. The €1,200 monthly contribution is not a national income estimate.
+  const ltcGapBefore = Math.max(0, x.ltcFee - 1200);
+  const ltcGapAfter = Math.max(0, ltcPatient - 1200);
+  const ltcHouseholdYear = ltcPatient * x.ltcMonths;
+  const ltcClaims = x.ltcUsers * x.ltcMonths * ltcMonthlyBenefit / M;
+  const ltcPremiums = ltcClaims / pct(x.lossRatio);
+  const ltcFees = ltcPremiums - ltcClaims;
+  const ltcContribution = ltcPremiums * (1 - pct(x.tax)) * M / d.workers;
+  const ltcEmployeeMonth = ltcContribution * (1 - pct(x.employer)) / 12;
+  const premiumsWithout = outpatientClaims / pct(x.lossRatio);
+  const claims = outpatientClaims + ltcClaims;
   const premiums = claims / pct(x.lossRatio);
-  const copay = care - claims;
-  const displaced = eligible - copay;
+  const displaced = eligible - copay + ltcClaims;
   const fees = premiums - claims;
   const insurance = premiums - displaced;
   const subsidy = premiums * pct(x.tax);
@@ -93,15 +147,31 @@ export function simulate(data, x) {
   const hoursSaved = x.extraHours * x.perHour / M;
   const savings = hospitalSavings + edSavings + testSavings + hoursSaved;
   const services = raises + clinicStaff + allHome + operations + referrals + shortages
-    + specialistPay + training + mental + nutrition + waiting + digital + prevention + x.regulator;
+    + specialistPay + mental + nutrition + waiting + digital + prevention + x.regulator;
   const gross = services + stateCover + subsidy + stateEmployer;
-  const budget = gross - savings;
-  const total = budget + privatePremiums + privateCover - displaced;
+  // A cash transfer is a financing source, not a reduction in resources used.
+  // Never offset more than the value of the daily help actually provided.
+  const overlap = ossCalls ? Math.round(served * pct(x.matched)) : 0;
+  const concurrentMonths = Math.min(x.months, x.days);
+  const perRecipient = served ? intensive * M / served : 0;
+  const transferValue = rate => Math.min(perRecipient, concurrentMonths * d.monthlyAllowance2026 * pct(rate));
+  const perFamily = transferValue(x.redirect);
+  const converted = overlap * perFamily / M;
+  const exampleConverted = overlap * transferValue(20) / M;
+  const healthBudget = gross - savings;
+  const budget = healthBudget - converted;
+  const total = healthBudget + privatePremiums + privateCover - displaced;
   const facilities = newClinics * x.building / M;
   const backlog = x.backlog * x.extraFee;
-  const start = facilities + x.digital + x.hospitals + x.equipment + backlog + x.onboarding;
+  const start = facilities + x.digital + x.hospitals + x.equipment + backlog + x.onboarding + training;
 
   return {
+    specialistGap, specialistIntake, specialistAnnual, specialistCohorts, specialistTraining,
+    overlap, concurrentMonths, perFamily, converted, exampleConverted, healthBudget,
+    served, nursingRecipients, ossCalls, nurseCalls, ossContact, nurseContact, ossTravel, nurseTravel,
+    ossWork, nurseWork, homeNurses, clinicNurses, clinicOss, palWork, nurseHomeTotal, nurseTotalHours, ossTotalHours,
+    nurseHires, ossHires, nurseReady, ossReady, nurseGap, ossGap, nurseIntake, ossIntake, nurseCohorts, ossCohorts,
+    nurseAnnual, ossAnnual, nurseTraining, ossTraining, perHundred: Math.ceil(10000 / x.success), reach: x.coverage, horizon: x.years, completion: x.success,
     baseNurseCost: x.nurseCost, baseOssCost: x.ossCost, employerRise: x.payRise,
     nurseEmployerCost: nurse, ossEmployerCost: oss, effectiveHours: x.hours,
     ossHour: oss / x.hours, nurseHour: nurse / x.hours,
@@ -110,6 +180,9 @@ export function simulate(data, x) {
     palliativeDoctors, palliativeNurses, onCall, physicians, premises, basicTests, helpline,
     operations, referrals, shortages, specialistPay, training, mental, nutrition, waiting, digital,
     employeesOnLeave, prevention, timeValue, cover, stateCover, privateCover,
+    ltcGapBefore, ltcGapAfter, ltcBills, ltcMonthlyBenefit, ltcPatient, ltcHouseholdYear, ltcClaims, ltcPremiums, ltcFees,
+    ltcContribution, ltcEmployeeMonth, premiumsWithout, employeeWithout: employee / 12 - ltcEmployeeMonth,
+    ltcRemaining: ltcBills - ltcClaims, outpatientClaims,
     eligible, care, claims, premiums, copay, displaced, fees, insurance, subsidy,
     contribution, employee, employer, stateEmployer, privateEmployer, employees, independent,
     privatePremiums, hospitalSavings, edSavings, testSavings, hoursSaved, savings,

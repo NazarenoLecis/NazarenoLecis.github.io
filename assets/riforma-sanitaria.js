@@ -1,4 +1,4 @@
-import { scenario, simulate } from './riforma-sanitaria-model.js?v=20261208-4';
+import { scenario, simulate } from './riforma-sanitaria-model.js?v=20261208-6';
 
 const root = document.querySelector('.rs');
 const lang = document.documentElement.lang === 'en' ? 'en' : 'it';
@@ -7,7 +7,7 @@ const formatters = [0, 1, 2].map(digits => new Intl.NumberFormat(t('it-IT', 'en-
   minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: 'always'
 }));
 const fmt = (n, digits = 1) => formatters[digits].format(n);
-const fmtValue = (n, type) => type === 'bn' ? fmt(n / 1000, 2)
+const fmtValue = (n, type) => type === 'hoursM' ? fmt(n / 1e6, 2) : type === 'bn' ? fmt(n / 1000, 2)
   : type === 'rate' ? fmt(n, Math.abs(n - Math.round(n)) < .005 ? 0 : 2)
   : fmt(n, type === 'n' ? 0 : type === 'euro' ? 2 : 1);
 const groups = {
@@ -19,20 +19,21 @@ const groups = {
   savings: t('Risparmi di cassa', 'Cash savings'),
   setup: t('Investimenti e avvio', 'Investment and setup')
 };
-const key = 'sanita-italia/riforma-sanitaria-v1.json';
-const storageKey = 'rs:2026-12-08';
+const key = 'sanita-italia/riforma-sanitaria-v3.json';
+const storageKey = 'rs:2026-12-08.3';
 const all = selector => [...root.querySelectorAll(selector)];
 const form = root.querySelector('#rs-fields');
 const status = root.querySelector('#rs-status');
 
 function validate(data) {
-  if (!data.assumptions?.staffCostBasis || data.version !== '2026-12-08' || Object.keys(data.parameters).length !== 73) return false;
+  if (!data.assumptions?.staffCostBasis || data.version !== '2026-12-08.3' || Object.keys(data.parameters).length !== 87) return false;
   const inputs = Object.values(data.parameters);
   if (!inputs.every(p => Object.hasOwn(groups, p.group) && p[lang]?.length === 2 &&
       p.values.length === 3 && p.values.every(n => Number.isFinite(n) && n >= p.min && n <= p.max))) return false;
   const r = simulate(data, scenario(data));
-  return Object.values(r).every(Number.isFinite) && Math.abs(r.budget - 8957.251394) < 0.00001
-    && Math.abs(r.total - 10008.119062) < 0.00001 && r.start === 3066;
+  return Object.values(r).every(Number.isFinite) && Math.abs(r.budget - 15528.149444) < 0.00001
+    && Math.abs(r.total - 16526.863541) < 0.00001 && Math.abs(r.start - 4557.795) < .00001
+    && r.served === 900000 && r.ossWork === 216000000 && r.converted === 0 && r.ltcClaims === 3600;
 }
 
 async function loadData() {
@@ -123,6 +124,27 @@ function download(data, values, result) {
     ['nurseHour', t('Infermiere, costo aziendale per ora','Nurse, hourly employer cost'), t('euro/ora','EUR/hour')],
     ['employeesOnLeave', t('Dipendenti che usano il permesso','Employees taking leave'), t('persone','people')],
     ['timeValue', t('Valore delle ore di permesso','Value of leave taken'), t('milioni di euro','EUR million')],
+    ['ltcGapBefore', t('Somma mancante con 1.200 € disponibili, prima della polizza','Shortfall with €1,200 available, before insurance'), t('euro al mese','EUR/month')],
+    ['ltcGapAfter', t('Somma mancante con 1.200 € disponibili, dopo la polizza','Shortfall with €1,200 available, after insurance'), t('euro al mese','EUR/month')],
+    ['ltcMonthlyBenefit', t('Rimborso sulla retta','Residential fee reimbursement'), t('euro al mese','EUR/month')],
+    ['ltcPatient', t('Retta residua a carico della famiglia','Remaining residential fee'), t('euro al mese','EUR/month')],
+    ['ltcHouseholdYear', t('Retta residua nell’anno','Residential fee left over the year'), t('euro annui','EUR/year')],
+    ['ltcEmployeeMonth', t('Aumento per dipendente per le rette','Employee increase for residential care'), t('euro al mese','EUR/month')],
+    ['employeeWithout', t('Dipendente senza copertura residenziale','Employee without residential cover'), t('euro al mese','EUR/month')],
+    ['served', t('Persone raggiunte','People reached'), t('persone','people')],
+    ['nursingRecipients', t('Di cui con visite infermieristiche','Of whom also receiving nursing care'), t('persone','people')],
+    ['ossContact', t('Assistenza diretta OSS','Direct personal care'), 'h'],
+    ['ossTravel', t('Spostamenti OSS','Care assistant travel'), 'h'],
+    ['ossWork', t('Lavoro OSS a casa con viaggi','Care assistant hours including travel'), 'h'],
+    ['nurseContact', t('Assistenza infermieristica diretta','Direct nursing care'), 'h'],
+    ['nurseTravel', t('Spostamenti infermieri','Nurse travel'), 'h'],
+    ['nurseWork', t('Visite infermieristiche con viaggi','Nursing visits including travel'), 'h'],
+    ['palWork', t('Ore infermieristiche palliative aggiuntive','Additional palliative nursing'), 'h'],
+    ['nurseTotalHours', t('Ore infermieri, intero piano','Nurse hours across the plan'), 'h'],
+    ['ossTotalHours', t('Ore OSS, intero piano','Care assistant hours across the plan'), 'h'],
+    ['overlap', t('Assistiti con indennità aderenti','Participating allowance recipients'), t('persone','people')],
+    ['concurrentMonths', t('Mesi di sovrapposizione applicati','Months of overlap applied'), t('mesi','months')],
+    ['perFamily', t('Minore trasferimento annuo per aderente','Annual reduction in cash per participant'), 'EUR'],
     ['intensiveFte', t('OSS per le ore quotidiane','Care assistants for daily support'), 'FTE'],
     ['additional', t('Infermieri aggiuntivi per cure palliative','Additional palliative care nurses'), 'FTE'],
     ['employeeMonth', t('Premio dipendente','Employee premium'), t('euro al mese','EUR/month')],
@@ -130,6 +152,22 @@ function download(data, values, result) {
     ['contribution', t('Premio autonomo','Self-employed premium'), t('euro annui','EUR/year')],
     ['ant', t('Confronto con ANT, escluso dal totale','ANT benchmark, excluded from total'), t('milioni di euro','EUR million')]
   ]) csv.push([t('Altri risultati','Other results'), label, number(result[id]), unit]);
+  for (const [prefix, role] of [['nurse', t('Infermieri','Nurses')], ['oss', t('OSS','Care assistants')],
+      ['specialist', t('Infermieri da specializzare','Nurses taking specialist training')]]) {
+    for (const [suffix, description, unit] of [
+      ['Hires', t('Persone da assumere','New hires'), t('persone','people')],
+      ['Gap', t('Qualificati da formare','New qualifications needed'), t('persone','people')],
+      ['Intake', t('Iscrizioni complessive','Total entrants'), t('iscritti','entrants')],
+      ['Cohorts', t('Coorti utili','Intake years'), t('anni','years')],
+      ['Annual', t('Posti per coorte, arrotondati','Places per intake, rounded up'), t('posti','places')],
+      ['Training', t('Formazione iniziale','Initial training'), t('milioni di euro','EUR million')]
+    ]) {
+      const n = result[prefix + suffix];
+      if (Number.isFinite(n)) csv.push([role, description, number(n), unit]);
+    }
+  }
+  csv.push([t('Riferimenti', 'Sources'), 'INPS 2026', number(data.observed.monthlyAllowance2026), t('euro al mese','EUR/month')],
+    [t('Riferimenti', 'Sources'), 'Istat EHIS 2019', number(data.observed.unmetSelfCare65_2019), t('persone','people')]);
   const text = csv.map(row => row.map(cell => '"' + cell.replaceAll('"', '""') + '"').join(t(';', ','))).join('\r\n');
   const link = element('a');
   link.href = URL.createObjectURL(new Blob(['\ufeff' + text], {type:'text/csv;charset=utf-8'}));
@@ -198,6 +236,14 @@ function init(data) {
       slider.value = n;
       slider.previousElementSibling.textContent = fmt(n, Number.isInteger(n) ? 0 : 2);
     }
+    const maximumHome = simulate(data, { ...values, coverage: 100 }).allHome;
+    for (const row of all('[data-reach]')) {
+      const rate = +row.dataset.reach;
+      const at = simulate(data, { ...values, coverage: rate });
+      row.querySelector('i').style.width = (100 * at.allHome / Math.max(.0000001, maximumHome)) + '%';
+      row.querySelector('b').textContent = fmt(at.allHome / 1000, 2);
+      row.classList.toggle('rs-picked', values.coverage === rate);
+    }
     const sums = bars.map(b => b.dataset.bar.split(' ').reduce((sum, id) => sum + result[id], 0));
     const max = Math.max(1, ...sums);
     bars.forEach((b, i) => {
@@ -248,7 +294,14 @@ function init(data) {
     else if (k === 'zero') set({ bedDays: 0, edVisits: 0, duplicates: 0, extraHours: 0 });
     else if (k === 'staffFull') set({ staffed: 1283 });
     else if (k === 'staffAll') set({ staffed: data.observed.plannedClinics });
-    else if (k === 'nohome') set({ users: 0 });
+    else if (k === 'nohome') set({ coverage: 0 });
+    else if (k === 'fullhome') set({ coverage: 100 });
+    else if (k === 'halfhome') set({ coverage: 50 });
+    else if (k === 'noltc') set({ ltcUsers: 0 });
+    else if (k === 'ltc') set({ ltcUsers: reference.ltcUsers, ltcMonths: 12, ltcFee: 2000, ltcCap: 2000, refund: 75 });
+    else if (k === 'ltchigh') set({ ltcUsers: reference.ltcUsers, ltcMonths: 12, ltcFee: 3000, ltcCap: 2000, refund: 75 });
+    else if (k === 'convert') set({ redirect: 20 });
+    else if (k === 'cash') set({ redirect: 0 });
     else if (k === 'home') set(Object.fromEntries(Object.entries(reference)
       .filter(([id]) => data.parameters[id].group === 'home')));
     else set(scenario(data, +k));

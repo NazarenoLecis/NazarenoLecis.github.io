@@ -320,3 +320,27 @@ html[data-theme="light"] .rs-figure { --neutral-bar: #716861; }
   .rs-booking .rs-rails li { grid-template-columns: minmax(0,1fr) auto; gap: 5px 12px; }
   .rs-booking .rs-rails li > div { grid-column: 1 / -1; grid-row: 2; height: 12px; }
 }
+
+/* Care hours, intake cohorts and the two insurance scenarios. */
+.rs-plan { line-height: 1.55; }
+.rs-plan > h4 { font-size: 1.15em; line-height: 1.3; margin: 1.6em 0 .45em; }
+.rs-plan .rs-range { grid-template-columns: minmax(0,1fr) auto; align-items: center; }
+.rs-plan .rs-lines dd { text-align: right; flex-shrink: 0; white-space: nowrap; }
+.rs-plan .rs-lines dt { min-width: 0; }
+.rs .rs-work { margin: 1.2em 0; }
+.rs .rs-work caption { font-weight: 650; text-align: left; margin-bottom: .6em; }
+.rs .rs-work tbody th { font-weight: 500; }
+.rs .rs-work tbody tr:last-child > * { font-weight: 750; color: var(--accent); }
+.rs .rs-work td { font-variant-numeric: tabular-nums; }
+.rs-plan .rs-coverage { padding: 0; margin: 1.7em 0; background: transparent; border: 0; }
+.rs-coverage .rs-rails li:not(.rs-picked) i { background: var(--neutral-bar); }
+.rs-coverage .rs-rails li.rs-picked { color: var(--accent); font-weight: 750; }
+.rs-coverage .rs-rails li { grid-template-columns: 3.2em minmax(0, 1fr) 4.1em; }
+@media (max-width: 520px) {
+  .rs .rs-work { font-size: clamp(.85rem, 3.65vw, 1rem); }
+  .rs .rs-work :is(th,td) { padding: .6em .2em; }
+  .rs .rs-work thead th { overflow-wrap: normal; }
+  .rs-plan .rs-lines div { gap: .55em; }
+  .rs-plan .rs-lines dd { flex-shrink: 1; min-width: fit-content; }
+  .rs .rs-plan .rs-coverage .rs-rails li { grid-template-columns: 3.1em minmax(0,1fr) 3.4em; gap: .6em; }
+}
