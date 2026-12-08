@@ -1026,6 +1026,9 @@
     if (id === "historical_denominators") return {url:"https://ec.europa.eu/eurostat/databrowser/view/demo_r_pjangrp3/default/table?lang=en",provider:"Eurostat / ISTAT"};
     if (id.indexOf("health_system_") === 0 && SYSTEM_DATASET) {
       var indicator = SYSTEM_DATASET.indicators.find(function (item) { return item.id === id.slice(14); });
+      if (indicator && indicator.latestDM77 && STATE.regionalMapYear !== "2025") {
+        return {url:indicator.latestDM77,provider:"AGENAS DM 77, 2026"};
+      }
       if (indicator) return {url:indicator.source_url,provider:indicator.source};
     }
     return tableRows("sources").find(function (row) {
@@ -1438,7 +1441,7 @@
             rows = rows.filter(function (row) { return row.period === period; });
           }
           return rows.map(function (row) { return {region:row.geo,value:row.value,year:row.year,weight:row.denominator || 1,detail:row.period || indicator.definition}; });
-        },sources:[{id:"health_system_" + indicator.id,label:indicator.source}],note:(window.SanitaSystem ? window.SanitaSystem.note(indicator) : indicator.note) + (window.SiteLanguage && window.SiteLanguage.get() === "en" ? " Trento/Bolzano: counts are summed, LEA uses the minimum, rates use the available denominator as weight." : " Per Trento/Bolzano la mappa somma i conteggi, usa il minimo per i LEA e pondera le quote per il denominatore disponibile.")};
+        },sources:[{id:"health_system_" + indicator.id,label:indicator.latestDM77 ? "AGENAS DM 77" : indicator.source}],note:(window.SanitaSystem ? window.SanitaSystem.note(indicator) : indicator.note) + (window.SiteLanguage && window.SiteLanguage.get() === "en" ? " Trento/Bolzano: counts are summed, LEA uses the minimum, rates use the available denominator as weight." : " Per Trento/Bolzano la mappa somma i conteggi, usa il minimo per i LEA e pondera le quote per il denominatore disponibile.")};
     }
     var baseSources = [{ id: "ministero_attivita_reparti", label: "Ministero Salute" }, { id: "istat_posas_2026", label: "ISTAT popolazione" }];
     var costSources = [{ id: "openbdap_ssn", label: "OpenBDAP/RGS" }];
