@@ -16,6 +16,8 @@ export function simulate(data, x) {
   const clinics = Math.ceil(d.population / x.catchment);
   const newClinics = Math.max(0, clinics - d.plannedClinics);
   const shifts = Math.max(0, clinics - x.staffed);
+  // Base annual employer costs include charges. The pay scenario assumes that
+  // charges scale proportionately. Gross employee earnings are not an input.
   const nurse = x.nurseCost * (1 + pct(x.payRise));
   const oss = x.ossCost * (1 + pct(x.payRise));
   const raises = ((d.nursesFull + d.nursesPart * pct(x.partTime)) * x.nurseCost
@@ -100,6 +102,9 @@ export function simulate(data, x) {
   const start = facilities + x.digital + x.hospitals + x.equipment + backlog + x.onboarding;
 
   return {
+    baseNurseCost: x.nurseCost, baseOssCost: x.ossCost, employerRise: x.payRise,
+    nurseEmployerCost: nurse, ossEmployerCost: oss, effectiveHours: x.hours,
+    ossHour: oss / x.hours, nurseHour: nurse / x.hours,
     clinics, newClinics, shifts, raises, clinicStaff, home, palliative, intensive, allHome,
     nurses, assistants, shared, additional, intensiveFte, ant, released,
     palliativeDoctors, palliativeNurses, onCall, physicians, premises, basicTests, helpline,

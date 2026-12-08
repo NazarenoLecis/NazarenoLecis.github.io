@@ -254,3 +254,58 @@ html[data-theme="light"] .rs-figure { --neutral-bar: #716861; }
   .rs .rs-figure { padding-inline: 12px; }
   .rs .rs-columns { gap: 2px; }
 }
+
+/* Access to care. Keep one scale for both regions and leave the hours visible. */
+.rs .rs-next { margin: -.1em 0 1.75em; font-weight: 650; font-size: .96rem; }
+.rs .rs-next a { display: inline-block; padding-block: 4px; }
+.rs .rs-next a::after { content: ' →'; }
+.rs h4 { margin: 1.6em 0 .45em; font-size: 1.13em; line-height: 1.32; text-wrap: balance; }
+.rs .rs-month { font-weight: 750; margin: 1.3em 0 .7em; color: var(--accent); }
+.rs-cardio .rs-split + .rs-split { padding-top: 1.1em; border-top: 1px solid var(--line); }
+.rs-cardio .rs-split strong + span { color: var(--muted); font-size: .93rem; }
+.rs-cardio .rs-rails li { grid-template-columns: minmax(0,32%) 1fr 6em; }
+.rs-cardio .rs-caption, .rs-ed p { font-size: .96rem; }
+.rs-ed .rs-rails li { grid-template-columns: minmax(0,32%) 1fr 6.5em; }
+.rs .rs-bill-controls:not([hidden]) { grid-template-columns: repeat(4, minmax(0,1fr)); align-items: end; }
+.rs-bill .rs-lines div:last-child { font-weight: 750; font-size: 1.13em; }
+.rs-bill .rs-lines dd { white-space: nowrap; }
+.rs-board .rs-evidence-pair { margin-block: 1.6em; }
+@media (max-width: 860px) {
+  .rs .rs-bill-controls:not([hidden]) { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .rs-bill-controls label:last-child { grid-column: auto; }
+}
+@media (max-width: 670px) {
+  .rs-cardio .rs-rails li, .rs-ed .rs-rails li { grid-template-columns: minmax(0,1fr) auto; gap: 5px 12px; }
+  .rs-cardio .rs-rails li > div, .rs-ed .rs-rails li > div { grid-column: 1 / -1; grid-row: 2; height: 12px; }
+  .rs-cardio .rs-rails li + li, .rs-ed .rs-rails li + li { margin-top: .55em; }
+}
+@media (max-width: 520px) {
+  .rs .rs-bill-controls:not([hidden]) { grid-template-columns: minmax(0,1fr); gap: 9px; }
+  .rs-bill .rs-lines div { gap: 8px; }
+}
+.rs .rs-pay { background: var(--panel); border-left: 4px solid var(--orange); padding: clamp(14px, 3vw, 26px); margin-block: 1.6em; }
+.rs-pay .rs-figtitle { font-size: 1.22em; font-weight: 780; letter-spacing: -.025em; line-height: 1.2; }
+.rs-pay p { font-size: .96rem; line-height: 1.55; }
+.rs-pay .rs-caption { color: var(--muted); margin: 14px 0 0; }
+.rs .rs-pay table { font-size: 1rem; line-height: 1.45; }
+.rs-pay tbody th { font-weight: 500; }
+.rs-pay tbody tr:nth-child(2) { background: var(--glow); font-weight: 750; }
+.rs-pay tbody tr:nth-child(2) th { font-weight: 750; }
+.rs-pay td { font-variant-numeric: tabular-nums; }
+@media (max-width: 490px) {
+  .rs .rs-pay { padding: 14px 11px; margin-inline: -5px; }
+  .rs .rs-pay table { font-size: .89rem; }
+  .rs .rs-pay :is(td,th) { width: 33.333%; white-space: normal; padding: 9px 3px; }
+}
+.rs .rs-post-controls:not([hidden]) { grid-template-columns: minmax(0, 360px); }
+.rs .rs-next + .rs-next { margin-top: -1.65em; }
+.rs .rs-directory { margin: 15px 0 0; border-top: 1px solid var(--line); }
+.rs .rs-directory table { margin: 0 0 16px; text-align: left; table-layout: fixed; }
+.rs .rs-directory :is(th,td) { text-align: left; vertical-align: top; }
+.rs .rs-directory td a { display: block; font-size: .96rem; line-height: 1.4; }
+@media (max-width: 760px) {
+  /* On small screens the site's full navigation can cover several form rows. */
+  .site-header { position: static; }
+  .rs [id], .rs summary, .rs input { scroll-margin-block-start: 14px; }
+  .rs-running { top: 0; }
+}

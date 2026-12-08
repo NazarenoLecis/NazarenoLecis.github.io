@@ -1,4 +1,4 @@
-import { scenario, simulate } from './riforma-sanitaria-model.js';
+import { scenario, simulate } from './riforma-sanitaria-model.js?v=20261208-4';
 
 const root = document.querySelector('.rs');
 const lang = document.documentElement.lang === 'en' ? 'en' : 'it';
@@ -8,6 +8,7 @@ const formatters = [0, 1, 2].map(digits => new Intl.NumberFormat(t('it-IT', 'en-
 }));
 const fmt = (n, digits = 1) => formatters[digits].format(n);
 const fmtValue = (n, type) => type === 'bn' ? fmt(n / 1000, 2)
+  : type === 'rate' ? fmt(n, Math.abs(n - Math.round(n)) < .005 ? 0 : 2)
   : fmt(n, type === 'n' ? 0 : type === 'euro' ? 2 : 1);
 const groups = {
   network: t('Personale, ambulatori e ospedali', 'Staff, clinics and hospitals'),
@@ -25,7 +26,7 @@ const form = root.querySelector('#rs-fields');
 const status = root.querySelector('#rs-status');
 
 function validate(data) {
-  if (data.version !== '2026-12-08' || Object.keys(data.parameters).length !== 73) return false;
+  if (!data.assumptions?.staffCostBasis || data.version !== '2026-12-08' || Object.keys(data.parameters).length !== 73) return false;
   const inputs = Object.values(data.parameters);
   if (!inputs.every(p => Object.hasOwn(groups, p.group) && p[lang]?.length === 2 &&
       p.values.length === 3 && p.values.every(n => Number.isFinite(n) && n >= p.min && n <= p.max))) return false;
@@ -116,6 +117,10 @@ function download(data, values, result) {
   csv.push([groups.network, t('Infermieri', 'Nurses'), number(result.nurses), 'FTE'],
     [groups.network, t('OSS', 'Care assistants'), number(result.assistants), 'FTE']);
   for (const [id, label, unit] of [
+    ['ossEmployerCost', t('OSS, costo aziendale dopo l’aumento','Care assistant, employer cost after pay rise'), t('euro annui a tempo pieno','EUR/year per full-time post')],
+    ['nurseEmployerCost', t('Infermiere, costo aziendale dopo l’aumento','Nurse, employer cost after pay rise'), t('euro annui a tempo pieno','EUR/year per full-time post')],
+    ['ossHour', t('OSS, costo aziendale per ora','Care assistant, hourly employer cost'), t('euro/ora','EUR/hour')],
+    ['nurseHour', t('Infermiere, costo aziendale per ora','Nurse, hourly employer cost'), t('euro/ora','EUR/hour')],
     ['employeesOnLeave', t('Dipendenti che usano il permesso','Employees taking leave'), t('persone','people')],
     ['timeValue', t('Valore delle ore di permesso','Value of leave taken'), t('milioni di euro','EUR million')],
     ['intensiveFte', t('OSS per le ore quotidiane','Care assistants for daily support'), 'FTE'],

@@ -41,3 +41,85 @@
   panel.addEventListener('change', render);
   render();
 })();
+
+// Both examples work independently of the 73 national simulation inputs.
+// Keep the default values readable when JavaScript or the data CDN is unavailable.
+(() => {
+  const panel = document.querySelector('.rs-cardio');
+  if (!panel) return;
+  const it = document.documentElement.lang === 'it';
+  const rows = JSON.parse(panel.querySelector('[data-cardio-series]').textContent);
+  const month = panel.querySelector('[data-cardio-month]');
+  const areas = ['a', 'b'].map(key => panel.querySelector('[data-cardio-' + key + ']'));
+  const groups = panel.querySelectorAll('.rs-split');
+  const decimal = new Intl.NumberFormat(it ? 'it-IT' : 'en-GB',
+    { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const count = new Intl.NumberFormat(it ? 'it-IT' : 'en-GB', { useGrouping: 'always' });
+  function render() {
+    const pair = areas.map(area => rows.find(r => r[0] === +month.value && r[1] === area.value));
+    if (pair.some(r => !r)) return;
+    const max = Math.ceil(Math.max(10, ...pair.flatMap(r => [r[3], r[4]])) / 10) * 10;
+    panel.querySelector('.rs-month').textContent = month.selectedOptions[0].textContent + ' 2026';
+    pair.forEach(([, area, n, first, booked, firstPct, bookedPct], i) => {
+      const group = groups[i];
+      group.querySelector('strong').textContent = area;
+      group.querySelector('strong + span').textContent = ' · ' + count.format(n)
+        + (it ? ' prenotazioni' : ' bookings');
+      group.querySelectorAll('li').forEach((bar, k) => {
+        const days = k === 0 ? first : booked;
+        bar.querySelector('i').style.width = (100 * days / max) + '%';
+        bar.querySelector('b').textContent = decimal.format(days) + (it ? ' giorni' : ' days');
+      });
+      group.querySelector('p').textContent = (it ? 'Entro 10 giorni, rispettivamente ' : 'Within 10 days, respectively ')
+        + decimal.format(firstPct) + '%' + (it ? ' e ' : ' and ') + decimal.format(bookedPct) + '%.';
+    });
+  }
+  panel.querySelector('.rs-regcontrols').hidden = false;
+  panel.addEventListener('change', render);
+  render();
+})();
+
+(() => {
+  const panel = document.querySelector('.rs-bill');
+  if (!panel) return;
+  const it = document.documentElement.lang === 'it';
+  const read = key => Number(panel.querySelector('[data-bill-' + key + ']').value);
+  const money = new Intl.NumberFormat(it ? 'it-IT' : 'en-GB', { useGrouping: 'always' });
+  function render() {
+    const visits = read('count');
+    const price = visits * read('price');
+    const eligible = Math.min(price, visits * 100);
+    const insurer = eligible * read('rate') / 100;
+    const ordinary = eligible - insurer;
+    const limit = read('limit');
+    const regular = limit < 0 ? ordinary : Math.min(ordinary, limit);
+    const extra = price - eligible;
+    const amounts = { price, insurer, aid: ordinary - regular, regular, extra, direct: regular + extra };
+    for (const [key, value] of Object.entries(amounts)) {
+      panel.querySelector('[data-bill-out="' + key + '"]').textContent =
+        it ? money.format(value) + ' €' : '€' + money.format(value);
+    }
+  }
+  panel.querySelector('.rs-regcontrols').hidden = false;
+  panel.addEventListener('change', render);
+  render();
+})();
+
+// A separate fixed-budget comparison, with the same charges for each post.
+(() => {
+  const panel = document.querySelector('.rs-posts');
+  if (!panel) return;
+  const it = document.documentElement.lang === 'it';
+  const select = panel.querySelector('[data-posts]');
+  const bar = panel.querySelector('li');
+  function render() {
+    const gross = 216000000 / Number(select.value);
+    const value = gross.toLocaleString(it ? 'it-IT' : 'en-GB', { useGrouping: 'always' });
+    bar.querySelector('span').textContent = select.selectedOptions[0].textContent + (it ? ' posti' : ' posts');
+    bar.querySelector('b').textContent = it ? value + ' €' : '€' + value;
+    bar.querySelector('i').style.width = (100 * gross / 18000) + '%';
+  }
+  panel.querySelector('.rs-regcontrols').hidden = false;
+  select.addEventListener('change', render);
+  render();
+})();
