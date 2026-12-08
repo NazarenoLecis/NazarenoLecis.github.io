@@ -35,20 +35,34 @@ function validate(data) {
 }
 
 async function loadData() {
-  const sources = ['https://data.nazarenolecis.com/' + key, new URL('../data/' + key, import.meta.url)];
-  for (const url of sources) {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 4500);
-    try {
-      const response = await fetch(url, { signal: controller.signal, credentials: 'omit' });
-      if (response.ok) {
-        const data = await response.json();
-        if (validate(data)) return data;
-      }
-    } catch { /* The same version is also deployed with the article. */ }
-    finally { clearTimeout(timeout); }
+  status.textContent = t('Caricamento del simulatore…', 'Loading the simulator…');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 30000);
+  async function read(url) {
+    const response = await fetch(url, { signal: controller.signal, credentials: 'omit' });
+    if (!response.ok) throw new Error('Article dataset unavailable');
+    const data = await response.json();
+    if (!validate(data)) throw new Error('Unexpected article dataset');
+    return data;
   }
-  throw new Error('Article dataset unavailable');
+
+  // A slow primary request is still useful. Start the local copy after 1.5 s
+  // (immediately on failure) and keep both alive until one validates.
+  let startFallback;
+  const fallback = new Promise(resolve => { startFallback = resolve; });
+  const timer = setTimeout(startFallback, 1500);
+  const primary = read('https://data.nazarenolecis.com/' + key);
+  primary.catch(() => startFallback());
+  try {
+    return await Promise.any([
+      primary,
+      fallback.then(() => read(new URL('../data/' + key, import.meta.url)))
+    ]);
+  } finally {
+    clearTimeout(timer);
+    clearTimeout(timeout);
+    controller.abort();
+  }
 }
 
 function element(tag, label) {
