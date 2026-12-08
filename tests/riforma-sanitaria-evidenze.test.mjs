@@ -120,3 +120,22 @@ test('the record and booking examples use the existing cost model and separate i
     }
   }
 });
+
+test('short stays are an illustrative insurance benefit separate from the national totals', () => {
+  const nightly = 80;
+  const covered = nightly * scenario(model).refund / 100;
+  for (const locale of ['', 'en/']) {
+    const euro = n => locale ? '€' + n.toLocaleString('en-GB') : n.toLocaleString('it-IT') + ' euro';
+    for (const path of ['articoli/riforma-sanitaria.html','dashboard/riforma-sanitaria/index.html']) {
+      const page = read(locale + path);
+      assert.match(page, /hub &amp; spoke/i);
+      assert.equal(page.split('id="soggiorni"').length - 1, 1);
+      const note = page.split('id="soggiorni"')[1].split('</p>').slice(0,4).join(' ');
+      for (const amount of [covered * 2, (nightly - covered) * 2, covered * 10000]) {
+        assert.ok(note.includes(euro(amount)));
+      }
+      const simulator = page.split('id="simulatore"')[1].split('</section>')[0];
+      assert.match(simulator, /href="#soggiorni"/);
+    }
+  }
+});
