@@ -5,7 +5,7 @@ import { scenario, simulate } from '../assets/riforma-sanitaria-model.js';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const data = JSON.parse(read('data/sanita-italia/riforma-sanitaria-evidenze-v1.json'));
-const model = JSON.parse(read('data/sanita-italia/riforma-sanitaria-v1.json'));
+const model = JSON.parse(read('data/sanita-italia/riforma-sanitaria-v3.json'));
 const italy = data.community.find(r => r.geo === 'Italia');
 const regions = data.community.filter(r => r !== italy);
 
@@ -24,7 +24,7 @@ test('the 2026 release matches the model’s planned sites, while services are a
   const base = simulate(model, x);
   const fewer = simulate(model, {...x, staffed: italy.full});
   assert.equal(Math.round(fewer.budget - base.budget),119);
-  assert.equal(fewer.start, base.start);
+  assert.equal(fewer.start - fewer.training, base.start - base.training);
 });
 
 test('both languages and both pages present the same evidence, including the no-script tables', () => {
@@ -34,8 +34,8 @@ test('both languages and both pages present the same evidence, including the no-
       ['introduzione', 'contesto', 'problemi', 'soluzioni']);
     for (const page of [article, read(locale + 'dashboard/riforma-sanitaria/index.html')]) {
       assert.match(page, /class="rs-credit">.*Nazareno Lecis/);
-      assert.equal((page.match(/<figure /g) || []).length, 11);
-      assert.equal((page.match(/data-quick=/g) || []).length, 18);
+      assert.equal((page.match(/<figure /g) || []).length, 13);
+      assert.equal((page.match(/data-quick=/g) || []).length, 41);
       assert.equal((page.match(/id="rs-fields"/g) || []).length, 1);
       for (const r of data.community) {
         const name = locale && r.geo === 'Italia' ? 'Italy' : r.geo;
@@ -101,9 +101,9 @@ test('the record and booking examples use the existing cost model and separate i
     const article = read(locale + 'articoli/riforma-sanitaria.html');
     const introduction = article.split('<h2 id="introduzione">')[1].split('<h2 id="contesto">')[0];
     assert.match(introduction, /1978/);
-    assert.doesNotMatch(introduction, /200 (chilo|kilo)|8[.,]96/);
+    assert.doesNotMatch(introduction, /200 (chilo|kilo)|15[.,]53/);
     assert.ok(article.indexOf('id="rete"') < article.search(/200 (chilo|kilo)/));
-    assert.match(article.split('<h3 id="scenari">')[1].split('id="simulatore"')[0], /8[.,]96/);
+    assert.match(article.split('<h3 id="scenari">')[1].split('id="simulatore"')[0], /15[.,]53/);
     for (const page of [article, read(locale + 'dashboard/riforma-sanitaria/index.html')]) {
       for (const id of ['digitale','documentazione','prenotazioni','esempio-prenotazione','costi-digitali']) {
         assert.equal(page.split('id="' + id + '"').length - 1, 1);

@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { scenario, simulate } from '../assets/riforma-sanitaria-model.js';
 
-const file = new URL('../data/sanita-italia/riforma-sanitaria-v1.json', import.meta.url);
+const file = new URL('../data/sanita-italia/riforma-sanitaria-v3.json', import.meta.url);
 const data = JSON.parse(readFileSync(file, 'utf8'));
 const run = (changes = {}, index = 1) => simulate(data, { ...scenario(data, index), ...changes });
 const near = (a, b) => assert.ok(Math.abs(a - b) < 0.00001, a + ' != ' + b);
 
-test('published scenarios reproduce the original independent calculator (EUR millions)', () => {
-  const expected = [[4544.406882, 4907.032242, 1238.4], [8957.251394, 10008.119062, 3066],
-    [18743.562533, 21119.126644, 6942.3]];
-  assert.equal(Object.keys(data.parameters).length, 73);
+test('three scenarios include home care and residential cover (EUR millions)', () => {
+  const expected = [[5495.711739, 5862.225165, 1617.724], [15528.149444, 16526.863541, 4557.795],
+    [40776.107906, 42478.680410, 11760.624]];
+  assert.equal(Object.keys(data.parameters).length, 87);
   expected.forEach(([budget, total, start], index) => {
     const z = run({}, index);
     near(z.budget, budget);
@@ -25,14 +25,14 @@ test('published scenarios reproduce the original independent calculator (EUR mil
 
 test('financing transfers do not change the aggregate or count premiums twice', () => {
   const r = run();
-  near(r.premiums, 8745 / 0.85);
-  near(r.displaced, 7685);
+  near(r.premiums, (8745 + 3600) / 0.85);
+  near(r.displaced, 7685 + 3600);
   near(run({tax: 100}).privatePremiums, 0);
   near(run({tax: 100}).total, r.total);
   near(run({employer: 0}).total, r.total);
-  near(run({basket: 0}).premiums, 0);
-  near(run({refund: 60}).claims, 6996);
-  near(run({refund: 90}).claims, 10494);
+  near(run({basket: 0, ltcUsers: 0}).premiums, 0);
+  near(run({refund: 60}).outpatientClaims, 6996);
+  near(run({refund: 90}).outpatientClaims, 10494);
 });
 
 test('shared nurses are bounded, the ANT comparison and unused hours are not expenses', () => {
@@ -41,11 +41,11 @@ test('shared nurses are bounded, the ANT comparison and unused hours are not exp
   near(r.released, 1277120);
   near(run({nurseVisits: 0, shared: 100}).shared, 0);
   near(run({antCases: 0}).total, r.total);
-  near(run({users: 0}).budget, r.budget - r.intensive);
+  near(run({users: 0}).budget, r.budget - r.intensive - r.home + r.palliativeNurses);
   near(run({catchment: 15000}).home, r.home);
   near(run({catchment: 15000}).newClinics, 2128);
-  near(run({payRise: 10}).budget, 8016.352092);
-  near(run({payRise: 20}).budget, 9898.150696);
+  near(run({payRise: 10}).budget, 14327.534909);
+  near(run({payRise: 20}).budget, 16728.763979);
 });
 
 test('actual savings affect annual expenditure once, setup costs remain separate', () => {
@@ -65,7 +65,7 @@ test('employer costs include charges once and the targeted award is gross pay', 
   near(z.nurseEmployerCost, 57500);
   near(z.ossHour, 43700 / 1450);
   near(z.nurseHour, 57500 / 1450);
-  near(z.intensive, z.ossHour * 100000 * 180 / 1e6);
+  near(z.intensive, z.ossHour * 900000 * 180 * (60 + 20) / 60 / 1e6);
   near(run({ossCost: 40000, payRise: 20}).ossEmployerCost, 48000);
   near(run({payRise: 0}).ossEmployerCost, z.baseOssCost);
   near(z.shortages, 291.6);
@@ -76,4 +76,86 @@ test('employer costs include charges once and the targeted award is gross pay', 
     assert.match(data.parameters[key].it[0], /costo aziendale/);
     assert.match(data.parameters[key].en[0], /employer cost/);
   }
+});
+
+test('full coverage serves the historical target once and adds travel to direct hours', () => {
+  const z = run();
+  assert.equal(z.reach, 100);
+  assert.equal(z.served, data.observed.unmetSelfCare65_2019);
+  assert.equal(z.nursingRecipients, 450000);
+  near(z.ossContact, 162e6);
+  near(z.ossTravel, 54e6);
+  near(z.nurseContact, 7.8e6);
+  near(z.nurseTravel, 3.9e6);
+  near(z.ossWork / 1450, z.intensiveFte);
+  near(z.nurseWork / 1450, z.homeNurses);
+  near(z.nurses, z.clinicNurses + z.homeNurses + z.additional);
+  near(z.allHome, 7251.946121);
+  near(run({days: 365}).ossWork, 438e6);
+  near(run({transit: 0}).ossWork, z.ossContact);
+  near(run({coverage: 50}).ossWork, z.ossWork / 2);
+  near(run({coverage: 50}).nurseWork, z.nurseWork / 2);
+  const none = run({coverage: 0});
+  near(none.allHome, none.palliative);
+  near(none.shared, 0);
+  near(none.intensiveFte, 0);
+  near(run({minutes: 0}).ossTravel, 0);
+  near(run({visitTime: 0}).nurseTravel, 0);
+});
+
+test('headcounts, qualification times and retention set multi-year intakes only once', () => {
+  const z = run();
+  assert.deepEqual([z.nurseHires, z.ossHires], [21274,154864]);
+  assert.deepEqual([z.ossCohorts,z.nurseCohorts,z.specialistCohorts], [5,3,4]);
+  assert.deepEqual([z.ossIntake,z.nurseIntake,z.specialistIntake], [193580,26593,12500]);
+  assert.deepEqual([z.ossAnnual,z.nurseAnnual,z.specialistAnnual], [38716,8865,3125]);
+  near(z.training, (193580 + 26593 * 3 + 12500 * 2) * 5000 / 1e6);
+  const ready = run({qualifiedOss: 200000, qualifiedNurses: 50000, readySpecialists: 10000});
+  near(ready.training, 0);
+  near(ready.start, z.start - z.training);
+  near(ready.budget, z.budget);
+  near(run({success: 100}).nurseIntake, z.nurseHires);
+  near(run({years: 3}).nurseAnnual, z.nurseIntake);
+  near(run({specialistYears: 1}).specialistCohorts, 5);
+  near(run({specialists: 0}).nurseHires, z.nurseHires);
+  near(run({partTime: 100}).ossHires, Math.ceil(z.assistants));
+});
+
+test('cash conversion is voluntary, capped by delivered care and neutral for aggregate costs', () => {
+  const base = run(), z = run({redirect: 20});
+  near(base.converted, 0);
+  near(z.overlap, 225000);
+  near(z.perFamily, 551.53 * 6 * .2);
+  near(z.converted, 148.9131);
+  near(z.budget, base.budget - z.converted);
+  near(z.total, base.total);
+  near(z.gross, base.gross);
+  for (const key of ['coverage','matched','months','minutes','days']) near(run({redirect: 20, [key]: 0}).converted, 0);
+  const capped = run({matched: 100, redirect: 100, months: 12, days: 1, minutes: 5, transit: 0});
+  near(capped.converted, capped.intensive);
+});
+
+test('residential claims replace private payments and only the premium loading adds to aggregate costs', () => {
+  const z = run(), none = run({ltcUsers: 0});
+  near(z.ltcBills, 4800);
+  near(z.ltcClaims, 3600);
+  near(z.ltcMonthlyBenefit, 1500);
+  near(z.ltcPatient, 500);
+  near(z.ltcHouseholdYear, 6000);
+  near(z.ltcGapBefore, 800);
+  near(z.ltcGapAfter, 0);
+  near(run({ltcFee: 3000}).ltcGapAfter, 300);
+  near(z.ltcPremiums, 3600 / .85);
+  near(z.ltcEmployeeMonth, 6.51904648);
+  near(z.employeeWithout, none.employeeMonth);
+  near(z.displaced - none.displaced, 3600);
+  near(z.total - none.total, z.ltcFees);
+  near(z.premiums - none.premiums, z.ltcPremiums);
+  near(z.budget - none.budget, z.statePremiums - none.statePremiums);
+  near(none.ltcPatient, 2000);
+  near(run({ltcFee: 3000}).ltcPatient, 1500);
+  near(run({ltcMonths: 6}).ltcClaims, 1800);
+  near(run({ltcCap: 0}).premiums, none.premiums);
+  near(run({tax: 100}).ltcEmployeeMonth, 0);
+  near(run({lossRatio: 100}).total, run({lossRatio: 100, ltcUsers: 0}).total);
 });
