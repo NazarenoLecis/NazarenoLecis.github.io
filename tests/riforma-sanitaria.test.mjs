@@ -58,3 +58,22 @@ test('actual savings affect annual expenditure once, setup costs remain separate
   near(run({building: 0}).total, r.total);
   near(run({uptake: 0}).cover, 0);
 });
+
+test('employer costs include charges once and the targeted award is gross pay', () => {
+  const z = run();
+  near(z.ossEmployerCost, 43700);
+  near(z.nurseEmployerCost, 57500);
+  near(z.ossHour, 43700 / 1450);
+  near(z.nurseHour, 57500 / 1450);
+  near(z.intensive, z.ossHour * 100000 * 180 / 1e6);
+  near(run({ossCost: 40000, payRise: 20}).ossEmployerCost, 48000);
+  near(run({payRise: 0}).ossEmployerCost, z.baseOssCost);
+  near(z.shortages, 291.6);
+  near(run({priority: 90000, allowance: 2400}).shortages, z.shortages);
+  near(run({charges: 0}).shortages, 216);
+  near(run({charges: 0}).ossEmployerCost, z.ossEmployerCost);
+  for (const key of ['ossCost','nurseCost','doctorCost','psychCost','dietCost']) {
+    assert.match(data.parameters[key].it[0], /costo aziendale/);
+    assert.match(data.parameters[key].en[0], /employer cost/);
+  }
+});

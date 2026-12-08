@@ -27,7 +27,8 @@
     "nurseMinutes": 20,
     "coordinationHours": 1,
     "replacedPercent": 80,
-    "physicianMinutes": 15
+    "physicianMinutes": 15,
+    "staffCostBasis": "Annual cost to employer per full-time post, including employer charges. The pay increase scales total cost proportionately. Staff cost inputs are not gross salaries."
   },
   "parameters": {
     "payRise": {
@@ -52,12 +53,12 @@
     "nurseCost": {
       "group": "network",
       "it": [
-        "Infermiere, costo iniziale",
-        "€/anno"
+        "Infermiere, costo aziendale iniziale",
+        "€/anno a tempo pieno, oneri inclusi"
       ],
       "en": [
-        "Initial cost per nurse",
-        "€/year"
+        "Nurse, initial employer cost",
+        "€/year per full-time post, including employer charges"
       ],
       "min": 1,
       "max": 500000,
@@ -71,12 +72,12 @@
     "ossCost": {
       "group": "network",
       "it": [
-        "OSS, costo iniziale",
-        "€/anno"
+        "OSS, costo aziendale iniziale",
+        "€/anno a tempo pieno, oneri inclusi"
       ],
       "en": [
-        "Initial cost per care assistant",
-        "€/year"
+        "Care assistant, initial employer cost",
+        "€/year per full-time post, including employer charges"
       ],
       "min": 1,
       "max": 500000,
@@ -90,12 +91,12 @@
     "doctorCost": {
       "group": "network",
       "it": [
-        "Medico specialista",
-        "€/anno"
+        "Medico specialista, costo aziendale",
+        "€/anno a tempo pieno, oneri inclusi"
       ],
       "en": [
-        "Cost per specialist physician",
-        "€/year"
+        "Specialist physician, employer cost",
+        "€/year per full-time post, including employer charges"
       ],
       "min": 1,
       "max": 500000,
@@ -717,12 +718,12 @@
     "psychCost": {
       "group": "skills",
       "it": [
-        "Costo per psicologo",
-        "€/anno"
+        "Psicologo, costo aziendale",
+        "€/anno a tempo pieno, oneri inclusi"
       ],
       "en": [
-        "Cost per psychologist",
-        "€/year"
+        "Psychologist, employer cost",
+        "€/year per full-time post, including employer charges"
       ],
       "min": 0,
       "max": 500000,
@@ -774,12 +775,12 @@
     "dietCost": {
       "group": "skills",
       "it": [
-        "Costo per dietista",
-        "€/anno"
+        "Dietista, costo aziendale",
+        "€/anno a tempo pieno, oneri inclusi"
       ],
       "en": [
-        "Cost per dietitian",
-        "€/year"
+        "Dietitian, employer cost",
+        "€/year per full-time post, including employer charges"
       ],
       "min": 0,
       "max": 500000,
@@ -1472,6 +1473,10 @@
     "publicEmployees": {
       "name": "FPA, Lavoro pubblico 2025, 2024 estimate",
       "url": "https://www.forumpa.it/whitepapers/fpa-data-insight-la-ricerca/"
+    },
+    "payContext": {
+      "name": "ARAN, Rapporto semestrale 1/2025, tavole 2–3, dati 2023. Retribuzioni di fatto, solo per confronto",
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/12/Rapporto-semestrale_1_2025.pdf#page=7"
     }
   }
 }

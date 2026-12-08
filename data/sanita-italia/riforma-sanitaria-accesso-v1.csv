@@ -1,0 +1,679 @@
+﻿fonte;periodo;territorio_o_struttura;indicatore;valore;unita;n
+AGENAS PNLA;2026-01;Piemonte;cardiologia_B_mean_first_available_days;5.3;giorni;2677
+AGENAS PNLA;2026-01;Piemonte;cardiologia_B_mean_accepted_wait_days;6.6;giorni;2677
+AGENAS PNLA;2026-01;Piemonte;cardiologia_B_within_target_percent;99.3;%;2677
+AGENAS PNLA;2026-01;Piemonte;cardiologia_B_accepted_within_target_percent;97.3;%;2677
+AGENAS PNLA;2026-01;Valle d'Aosta;cardiologia_B_mean_first_available_days;17.1;giorni;61
+AGENAS PNLA;2026-01;Valle d'Aosta;cardiologia_B_mean_accepted_wait_days;20.2;giorni;61
+AGENAS PNLA;2026-01;Valle d'Aosta;cardiologia_B_within_target_percent;86.9;%;61
+AGENAS PNLA;2026-01;Valle d'Aosta;cardiologia_B_accepted_within_target_percent;37.7;%;61
+AGENAS PNLA;2026-01;Lombardia;cardiologia_B_mean_first_available_days;7.6;giorni;3857
+AGENAS PNLA;2026-01;Lombardia;cardiologia_B_mean_accepted_wait_days;11.7;giorni;3857
+AGENAS PNLA;2026-01;Lombardia;cardiologia_B_within_target_percent;81.5;%;3857
+AGENAS PNLA;2026-01;Lombardia;cardiologia_B_accepted_within_target_percent;65.2;%;3857
+AGENAS PNLA;2026-01;P.A. Bolzano;cardiologia_B_mean_first_available_days;5.6;giorni;638
+AGENAS PNLA;2026-01;P.A. Bolzano;cardiologia_B_mean_accepted_wait_days;15.2;giorni;638
+AGENAS PNLA;2026-01;P.A. Bolzano;cardiologia_B_within_target_percent;91.1;%;638
+AGENAS PNLA;2026-01;P.A. Bolzano;cardiologia_B_accepted_within_target_percent;50.9;%;638
+AGENAS PNLA;2026-01;P.A. Trento;cardiologia_B_mean_first_available_days;14.2;giorni;414
+AGENAS PNLA;2026-01;P.A. Trento;cardiologia_B_mean_accepted_wait_days;15.9;giorni;414
+AGENAS PNLA;2026-01;P.A. Trento;cardiologia_B_within_target_percent;35.3;%;414
+AGENAS PNLA;2026-01;P.A. Trento;cardiologia_B_accepted_within_target_percent;28.7;%;414
+AGENAS PNLA;2026-01;Veneto;cardiologia_B_mean_first_available_days;4.9;giorni;3327
+AGENAS PNLA;2026-01;Veneto;cardiologia_B_mean_accepted_wait_days;8.6;giorni;3327
+AGENAS PNLA;2026-01;Veneto;cardiologia_B_within_target_percent;95.1;%;3327
+AGENAS PNLA;2026-01;Veneto;cardiologia_B_accepted_within_target_percent;76.8;%;3327
+AGENAS PNLA;2026-01;Friuli-Venezia Giulia;cardiologia_B_mean_first_available_days;4.9;giorni;1462
+AGENAS PNLA;2026-01;Friuli-Venezia Giulia;cardiologia_B_mean_accepted_wait_days;8.9;giorni;1462
+AGENAS PNLA;2026-01;Friuli-Venezia Giulia;cardiologia_B_within_target_percent;96.0;%;1462
+AGENAS PNLA;2026-01;Friuli-Venezia Giulia;cardiologia_B_accepted_within_target_percent;76.2;%;1462
+AGENAS PNLA;2026-01;Liguria;cardiologia_B_mean_first_available_days;4.7;giorni;1208
+AGENAS PNLA;2026-01;Liguria;cardiologia_B_mean_accepted_wait_days;15.4;giorni;1208
+AGENAS PNLA;2026-01;Liguria;cardiologia_B_within_target_percent;97.9;%;1208
+AGENAS PNLA;2026-01;Liguria;cardiologia_B_accepted_within_target_percent;46.4;%;1208
+AGENAS PNLA;2026-01;Emilia-Romagna;cardiologia_B_mean_first_available_days;6.6;giorni;2881
+AGENAS PNLA;2026-01;Emilia-Romagna;cardiologia_B_mean_accepted_wait_days;13.3;giorni;2881
+AGENAS PNLA;2026-01;Emilia-Romagna;cardiologia_B_within_target_percent;81.4;%;2881
+AGENAS PNLA;2026-01;Emilia-Romagna;cardiologia_B_accepted_within_target_percent;53.3;%;2881
+AGENAS PNLA;2026-01;Toscana;cardiologia_B_mean_first_available_days;6.6;giorni;3710
+AGENAS PNLA;2026-01;Toscana;cardiologia_B_mean_accepted_wait_days;9.0;giorni;3710
+AGENAS PNLA;2026-01;Toscana;cardiologia_B_within_target_percent;89.0;%;3710
+AGENAS PNLA;2026-01;Toscana;cardiologia_B_accepted_within_target_percent;79.8;%;3710
+AGENAS PNLA;2026-01;Umbria;cardiologia_B_mean_first_available_days;8.0;giorni;1132
+AGENAS PNLA;2026-01;Umbria;cardiologia_B_mean_accepted_wait_days;8.4;giorni;1132
+AGENAS PNLA;2026-01;Umbria;cardiologia_B_within_target_percent;86.2;%;1132
+AGENAS PNLA;2026-01;Umbria;cardiologia_B_accepted_within_target_percent;81.5;%;1132
+AGENAS PNLA;2026-01;Marche;cardiologia_B_mean_first_available_days;7.0;giorni;1634
+AGENAS PNLA;2026-01;Marche;cardiologia_B_mean_accepted_wait_days;8.5;giorni;1634
+AGENAS PNLA;2026-01;Marche;cardiologia_B_within_target_percent;97.7;%;1634
+AGENAS PNLA;2026-01;Marche;cardiologia_B_accepted_within_target_percent;95.9;%;1634
+AGENAS PNLA;2026-01;Lazio;cardiologia_B_mean_first_available_days;10.5;giorni;3393
+AGENAS PNLA;2026-01;Lazio;cardiologia_B_mean_accepted_wait_days;27.0;giorni;3393
+AGENAS PNLA;2026-01;Lazio;cardiologia_B_within_target_percent;82.9;%;3393
+AGENAS PNLA;2026-01;Lazio;cardiologia_B_accepted_within_target_percent;36.6;%;3393
+AGENAS PNLA;2026-01;Abruzzo;cardiologia_B_mean_first_available_days;6.6;giorni;1136
+AGENAS PNLA;2026-01;Abruzzo;cardiologia_B_mean_accepted_wait_days;15.7;giorni;1136
+AGENAS PNLA;2026-01;Abruzzo;cardiologia_B_within_target_percent;85.8;%;1136
+AGENAS PNLA;2026-01;Abruzzo;cardiologia_B_accepted_within_target_percent;52.5;%;1136
+AGENAS PNLA;2026-01;Molise;cardiologia_B_mean_first_available_days;11.1;giorni;48
+AGENAS PNLA;2026-01;Molise;cardiologia_B_mean_accepted_wait_days;38.9;giorni;48
+AGENAS PNLA;2026-01;Molise;cardiologia_B_within_target_percent;91.7;%;48
+AGENAS PNLA;2026-01;Molise;cardiologia_B_accepted_within_target_percent;45.8;%;48
+AGENAS PNLA;2026-01;Campania;cardiologia_B_mean_first_available_days;4.0;giorni;1452
+AGENAS PNLA;2026-01;Campania;cardiologia_B_mean_accepted_wait_days;18.2;giorni;1452
+AGENAS PNLA;2026-01;Campania;cardiologia_B_within_target_percent;97.5;%;1452
+AGENAS PNLA;2026-01;Campania;cardiologia_B_accepted_within_target_percent;63.1;%;1452
+AGENAS PNLA;2026-01;Puglia;cardiologia_B_mean_first_available_days;61.8;giorni;3356
+AGENAS PNLA;2026-01;Puglia;cardiologia_B_mean_accepted_wait_days;109.2;giorni;3356
+AGENAS PNLA;2026-01;Puglia;cardiologia_B_within_target_percent;38.6;%;3356
+AGENAS PNLA;2026-01;Puglia;cardiologia_B_accepted_within_target_percent;27.1;%;3356
+AGENAS PNLA;2026-01;Basilicata;cardiologia_B_mean_first_available_days;2.4;giorni;154
+AGENAS PNLA;2026-01;Basilicata;cardiologia_B_mean_accepted_wait_days;5.5;giorni;154
+AGENAS PNLA;2026-01;Basilicata;cardiologia_B_within_target_percent;100.0;%;154
+AGENAS PNLA;2026-01;Basilicata;cardiologia_B_accepted_within_target_percent;100.0;%;154
+AGENAS PNLA;2026-01;Calabria;cardiologia_B_mean_first_available_days;5.3;giorni;714
+AGENAS PNLA;2026-01;Calabria;cardiologia_B_mean_accepted_wait_days;11.6;giorni;714
+AGENAS PNLA;2026-01;Calabria;cardiologia_B_within_target_percent;97.5;%;714
+AGENAS PNLA;2026-01;Calabria;cardiologia_B_accepted_within_target_percent;83.1;%;714
+AGENAS PNLA;2026-01;Sicilia;cardiologia_B_mean_first_available_days;20.4;giorni;2923
+AGENAS PNLA;2026-01;Sicilia;cardiologia_B_mean_accepted_wait_days;74.7;giorni;2923
+AGENAS PNLA;2026-01;Sicilia;cardiologia_B_within_target_percent;71.0;%;2923
+AGENAS PNLA;2026-01;Sicilia;cardiologia_B_accepted_within_target_percent;37.4;%;2923
+AGENAS PNLA;2026-01;Sardegna;cardiologia_B_mean_first_available_days;6.6;giorni;588
+AGENAS PNLA;2026-01;Sardegna;cardiologia_B_mean_accepted_wait_days;8.2;giorni;588
+AGENAS PNLA;2026-01;Sardegna;cardiologia_B_within_target_percent;98.8;%;588
+AGENAS PNLA;2026-01;Sardegna;cardiologia_B_accepted_within_target_percent;98.6;%;588
+AGENAS PNLA;2026-02;Piemonte;cardiologia_B_mean_first_available_days;6.7;giorni;2737
+AGENAS PNLA;2026-02;Piemonte;cardiologia_B_mean_accepted_wait_days;7.6;giorni;2737
+AGENAS PNLA;2026-02;Piemonte;cardiologia_B_within_target_percent;98.5;%;2737
+AGENAS PNLA;2026-02;Piemonte;cardiologia_B_accepted_within_target_percent;96.3;%;2737
+AGENAS PNLA;2026-02;Valle d'Aosta;cardiologia_B_mean_first_available_days;11.1;giorni;50
+AGENAS PNLA;2026-02;Valle d'Aosta;cardiologia_B_mean_accepted_wait_days;13.6;giorni;50
+AGENAS PNLA;2026-02;Valle d'Aosta;cardiologia_B_within_target_percent;92.0;%;50
+AGENAS PNLA;2026-02;Valle d'Aosta;cardiologia_B_accepted_within_target_percent;44.0;%;50
+AGENAS PNLA;2026-02;Lombardia;cardiologia_B_mean_first_available_days;7.9;giorni;3771
+AGENAS PNLA;2026-02;Lombardia;cardiologia_B_mean_accepted_wait_days;12.6;giorni;3771
+AGENAS PNLA;2026-02;Lombardia;cardiologia_B_within_target_percent;79.5;%;3771
+AGENAS PNLA;2026-02;Lombardia;cardiologia_B_accepted_within_target_percent;60.5;%;3771
+AGENAS PNLA;2026-02;P.A. Bolzano;cardiologia_B_mean_first_available_days;6.2;giorni;697
+AGENAS PNLA;2026-02;P.A. Bolzano;cardiologia_B_mean_accepted_wait_days;17.3;giorni;697
+AGENAS PNLA;2026-02;P.A. Bolzano;cardiologia_B_within_target_percent;93.3;%;697
+AGENAS PNLA;2026-02;P.A. Bolzano;cardiologia_B_accepted_within_target_percent;46.9;%;697
+AGENAS PNLA;2026-02;P.A. Trento;cardiologia_B_mean_first_available_days;16.8;giorni;459
+AGENAS PNLA;2026-02;P.A. Trento;cardiologia_B_mean_accepted_wait_days;17.5;giorni;459
+AGENAS PNLA;2026-02;P.A. Trento;cardiologia_B_within_target_percent;29.4;%;459
+AGENAS PNLA;2026-02;P.A. Trento;cardiologia_B_accepted_within_target_percent;26.4;%;459
+AGENAS PNLA;2026-02;Veneto;cardiologia_B_mean_first_available_days;5.4;giorni;3268
+AGENAS PNLA;2026-02;Veneto;cardiologia_B_mean_accepted_wait_days;9.4;giorni;3268
+AGENAS PNLA;2026-02;Veneto;cardiologia_B_within_target_percent;93.4;%;3268
+AGENAS PNLA;2026-02;Veneto;cardiologia_B_accepted_within_target_percent;72.7;%;3268
+AGENAS PNLA;2026-02;Friuli-Venezia Giulia;cardiologia_B_mean_first_available_days;6.1;giorni;1453
+AGENAS PNLA;2026-02;Friuli-Venezia Giulia;cardiologia_B_mean_accepted_wait_days;10.7;giorni;1453
+AGENAS PNLA;2026-02;Friuli-Venezia Giulia;cardiologia_B_within_target_percent;90.0;%;1453
+AGENAS PNLA;2026-02;Friuli-Venezia Giulia;cardiologia_B_accepted_within_target_percent;64.8;%;1453
+AGENAS PNLA;2026-02;Liguria;cardiologia_B_mean_first_available_days;5.7;giorni;1204
+AGENAS PNLA;2026-02;Liguria;cardiologia_B_mean_accepted_wait_days;17.9;giorni;1204
+AGENAS PNLA;2026-02;Liguria;cardiologia_B_within_target_percent;90.1;%;1204
+AGENAS PNLA;2026-02;Liguria;cardiologia_B_accepted_within_target_percent;40.4;%;1204
+AGENAS PNLA;2026-02;Emilia-Romagna;cardiologia_B_mean_first_available_days;8.4;giorni;3076
+AGENAS PNLA;2026-02;Emilia-Romagna;cardiologia_B_mean_accepted_wait_days;15.0;giorni;3076
+AGENAS PNLA;2026-02;Emilia-Romagna;cardiologia_B_within_target_percent;73.8;%;3076
+AGENAS PNLA;2026-02;Emilia-Romagna;cardiologia_B_accepted_within_target_percent;46.7;%;3076
+AGENAS PNLA;2026-02;Toscana;cardiologia_B_mean_first_available_days;7.0;giorni;3860
+AGENAS PNLA;2026-02;Toscana;cardiologia_B_mean_accepted_wait_days;9.9;giorni;3860
+AGENAS PNLA;2026-02;Toscana;cardiologia_B_within_target_percent;87.6;%;3860
+AGENAS PNLA;2026-02;Toscana;cardiologia_B_accepted_within_target_percent;78.2;%;3860
+AGENAS PNLA;2026-02;Umbria;cardiologia_B_mean_first_available_days;8.8;giorni;1161
+AGENAS PNLA;2026-02;Umbria;cardiologia_B_mean_accepted_wait_days;9.9;giorni;1161
+AGENAS PNLA;2026-02;Umbria;cardiologia_B_within_target_percent;68.8;%;1161
+AGENAS PNLA;2026-02;Umbria;cardiologia_B_accepted_within_target_percent;60.1;%;1161
+AGENAS PNLA;2026-02;Marche;cardiologia_B_mean_first_available_days;7.9;giorni;1595
+AGENAS PNLA;2026-02;Marche;cardiologia_B_mean_accepted_wait_days;9.1;giorni;1595
+AGENAS PNLA;2026-02;Marche;cardiologia_B_within_target_percent;95.3;%;1595
+AGENAS PNLA;2026-02;Marche;cardiologia_B_accepted_within_target_percent;94.0;%;1595
+AGENAS PNLA;2026-02;Lazio;cardiologia_B_mean_first_available_days;17.6;giorni;3502
+AGENAS PNLA;2026-02;Lazio;cardiologia_B_mean_accepted_wait_days;29.8;giorni;3502
+AGENAS PNLA;2026-02;Lazio;cardiologia_B_within_target_percent;56.1;%;3502
+AGENAS PNLA;2026-02;Lazio;cardiologia_B_accepted_within_target_percent;34.9;%;3502
+AGENAS PNLA;2026-02;Abruzzo;cardiologia_B_mean_first_available_days;7.0;giorni;1227
+AGENAS PNLA;2026-02;Abruzzo;cardiologia_B_mean_accepted_wait_days;17.8;giorni;1227
+AGENAS PNLA;2026-02;Abruzzo;cardiologia_B_within_target_percent;85.1;%;1227
+AGENAS PNLA;2026-02;Abruzzo;cardiologia_B_accepted_within_target_percent;43.4;%;1227
+AGENAS PNLA;2026-02;Molise;cardiologia_B_mean_first_available_days;13.3;giorni;41
+AGENAS PNLA;2026-02;Molise;cardiologia_B_mean_accepted_wait_days;44.7;giorni;41
+AGENAS PNLA;2026-02;Molise;cardiologia_B_within_target_percent;85.4;%;41
+AGENAS PNLA;2026-02;Molise;cardiologia_B_accepted_within_target_percent;41.5;%;41
+AGENAS PNLA;2026-02;Campania;cardiologia_B_mean_first_available_days;5.2;giorni;1744
+AGENAS PNLA;2026-02;Campania;cardiologia_B_mean_accepted_wait_days;20.0;giorni;1744
+AGENAS PNLA;2026-02;Campania;cardiologia_B_within_target_percent;96.4;%;1744
+AGENAS PNLA;2026-02;Campania;cardiologia_B_accepted_within_target_percent;61.2;%;1744
+AGENAS PNLA;2026-02;Puglia;cardiologia_B_mean_first_available_days;67.6;giorni;3500
+AGENAS PNLA;2026-02;Puglia;cardiologia_B_mean_accepted_wait_days;112.5;giorni;3500
+AGENAS PNLA;2026-02;Puglia;cardiologia_B_within_target_percent;37.6;%;3500
+AGENAS PNLA;2026-02;Puglia;cardiologia_B_accepted_within_target_percent;28.8;%;3500
+AGENAS PNLA;2026-02;Basilicata;cardiologia_B_mean_first_available_days;2.5;giorni;134
+AGENAS PNLA;2026-02;Basilicata;cardiologia_B_mean_accepted_wait_days;5.8;giorni;134
+AGENAS PNLA;2026-02;Basilicata;cardiologia_B_within_target_percent;100.0;%;134
+AGENAS PNLA;2026-02;Basilicata;cardiologia_B_accepted_within_target_percent;100.0;%;134
+AGENAS PNLA;2026-02;Calabria;cardiologia_B_mean_first_available_days;6.4;giorni;785
+AGENAS PNLA;2026-02;Calabria;cardiologia_B_mean_accepted_wait_days;11.6;giorni;785
+AGENAS PNLA;2026-02;Calabria;cardiologia_B_within_target_percent;96.2;%;785
+AGENAS PNLA;2026-02;Calabria;cardiologia_B_accepted_within_target_percent;80.8;%;785
+AGENAS PNLA;2026-02;Sicilia;cardiologia_B_mean_first_available_days;19.3;giorni;3310
+AGENAS PNLA;2026-02;Sicilia;cardiologia_B_mean_accepted_wait_days;71.0;giorni;3310
+AGENAS PNLA;2026-02;Sicilia;cardiologia_B_within_target_percent;66.1;%;3310
+AGENAS PNLA;2026-02;Sicilia;cardiologia_B_accepted_within_target_percent;35.4;%;3310
+AGENAS PNLA;2026-02;Sardegna;cardiologia_B_mean_first_available_days;6.9;giorni;641
+AGENAS PNLA;2026-02;Sardegna;cardiologia_B_mean_accepted_wait_days;8.0;giorni;641
+AGENAS PNLA;2026-02;Sardegna;cardiologia_B_within_target_percent;99.8;%;641
+AGENAS PNLA;2026-02;Sardegna;cardiologia_B_accepted_within_target_percent;99.8;%;641
+AGENAS PNLA;2026-03;Piemonte;cardiologia_B_mean_first_available_days;6.4;giorni;3066
+AGENAS PNLA;2026-03;Piemonte;cardiologia_B_mean_accepted_wait_days;7.4;giorni;3066
+AGENAS PNLA;2026-03;Piemonte;cardiologia_B_within_target_percent;98.6;%;3066
+AGENAS PNLA;2026-03;Piemonte;cardiologia_B_accepted_within_target_percent;97.1;%;3066
+AGENAS PNLA;2026-03;Valle d'Aosta;cardiologia_B_mean_first_available_days;7.7;giorni;52
+AGENAS PNLA;2026-03;Valle d'Aosta;cardiologia_B_mean_accepted_wait_days;11.2;giorni;52
+AGENAS PNLA;2026-03;Valle d'Aosta;cardiologia_B_within_target_percent;96.2;%;52
+AGENAS PNLA;2026-03;Valle d'Aosta;cardiologia_B_accepted_within_target_percent;48.1;%;52
+AGENAS PNLA;2026-03;Lombardia;cardiologia_B_mean_first_available_days;5.8;giorni;3836
+AGENAS PNLA;2026-03;Lombardia;cardiologia_B_mean_accepted_wait_days;10.4;giorni;3836
+AGENAS PNLA;2026-03;Lombardia;cardiologia_B_within_target_percent;88.1;%;3836
+AGENAS PNLA;2026-03;Lombardia;cardiologia_B_accepted_within_target_percent;72.1;%;3836
+AGENAS PNLA;2026-03;P.A. Bolzano;cardiologia_B_mean_first_available_days;6.5;giorni;710
+AGENAS PNLA;2026-03;P.A. Bolzano;cardiologia_B_mean_accepted_wait_days;19.8;giorni;710
+AGENAS PNLA;2026-03;P.A. Bolzano;cardiologia_B_within_target_percent;94.5;%;710
+AGENAS PNLA;2026-03;P.A. Bolzano;cardiologia_B_accepted_within_target_percent;46.9;%;710
+AGENAS PNLA;2026-03;P.A. Trento;cardiologia_B_mean_first_available_days;17.7;giorni;373
+AGENAS PNLA;2026-03;P.A. Trento;cardiologia_B_mean_accepted_wait_days;18.6;giorni;373
+AGENAS PNLA;2026-03;P.A. Trento;cardiologia_B_within_target_percent;26.3;%;373
+AGENAS PNLA;2026-03;P.A. Trento;cardiologia_B_accepted_within_target_percent;22.5;%;373
+AGENAS PNLA;2026-03;Veneto;cardiologia_B_mean_first_available_days;5.6;giorni;3337
+AGENAS PNLA;2026-03;Veneto;cardiologia_B_mean_accepted_wait_days;9.4;giorni;3337
+AGENAS PNLA;2026-03;Veneto;cardiologia_B_within_target_percent;92.8;%;3337
+AGENAS PNLA;2026-03;Veneto;cardiologia_B_accepted_within_target_percent;74.1;%;3337
+AGENAS PNLA;2026-03;Friuli-Venezia Giulia;cardiologia_B_mean_first_available_days;7.1;giorni;1571
+AGENAS PNLA;2026-03;Friuli-Venezia Giulia;cardiologia_B_mean_accepted_wait_days;12.4;giorni;1571
+AGENAS PNLA;2026-03;Friuli-Venezia Giulia;cardiologia_B_within_target_percent;81.8;%;1571
+AGENAS PNLA;2026-03;Friuli-Venezia Giulia;cardiologia_B_accepted_within_target_percent;49.8;%;1571
+AGENAS PNLA;2026-03;Liguria;cardiologia_B_mean_first_available_days;4.8;giorni;1197
+AGENAS PNLA;2026-03;Liguria;cardiologia_B_mean_accepted_wait_days;14.6;giorni;1197
+AGENAS PNLA;2026-03;Liguria;cardiologia_B_within_target_percent;93.3;%;1197
+AGENAS PNLA;2026-03;Liguria;cardiologia_B_accepted_within_target_percent;50.6;%;1197
+AGENAS PNLA;2026-03;Emilia-Romagna;cardiologia_B_mean_first_available_days;8.1;giorni;3013
+AGENAS PNLA;2026-03;Emilia-Romagna;cardiologia_B_mean_accepted_wait_days;15.7;giorni;3013
+AGENAS PNLA;2026-03;Emilia-Romagna;cardiologia_B_within_target_percent;76.7;%;3013
+AGENAS PNLA;2026-03;Emilia-Romagna;cardiologia_B_accepted_within_target_percent;49.6;%;3013
+AGENAS PNLA;2026-03;Toscana;cardiologia_B_mean_first_available_days;7.4;giorni;3771
+AGENAS PNLA;2026-03;Toscana;cardiologia_B_mean_accepted_wait_days;10.0;giorni;3771
+AGENAS PNLA;2026-03;Toscana;cardiologia_B_within_target_percent;84.9;%;3771
+AGENAS PNLA;2026-03;Toscana;cardiologia_B_accepted_within_target_percent;74.8;%;3771
+AGENAS PNLA;2026-03;Umbria;cardiologia_B_mean_first_available_days;8.9;giorni;1270
+AGENAS PNLA;2026-03;Umbria;cardiologia_B_mean_accepted_wait_days;12.0;giorni;1270
+AGENAS PNLA;2026-03;Umbria;cardiologia_B_within_target_percent;66.8;%;1270
+AGENAS PNLA;2026-03;Umbria;cardiologia_B_accepted_within_target_percent;46.7;%;1270
+AGENAS PNLA;2026-03;Marche;cardiologia_B_mean_first_available_days;8.4;giorni;1625
+AGENAS PNLA;2026-03;Marche;cardiologia_B_mean_accepted_wait_days;9.6;giorni;1625
+AGENAS PNLA;2026-03;Marche;cardiologia_B_within_target_percent;95.1;%;1625
+AGENAS PNLA;2026-03;Marche;cardiologia_B_accepted_within_target_percent;93.6;%;1625
+AGENAS PNLA;2026-03;Lazio;cardiologia_B_mean_first_available_days;18.8;giorni;3251
+AGENAS PNLA;2026-03;Lazio;cardiologia_B_mean_accepted_wait_days;31.6;giorni;3251
+AGENAS PNLA;2026-03;Lazio;cardiologia_B_within_target_percent;54.9;%;3251
+AGENAS PNLA;2026-03;Lazio;cardiologia_B_accepted_within_target_percent;33.8;%;3251
+AGENAS PNLA;2026-03;Abruzzo;cardiologia_B_mean_first_available_days;7.1;giorni;1162
+AGENAS PNLA;2026-03;Abruzzo;cardiologia_B_mean_accepted_wait_days;17.9;giorni;1162
+AGENAS PNLA;2026-03;Abruzzo;cardiologia_B_within_target_percent;89.2;%;1162
+AGENAS PNLA;2026-03;Abruzzo;cardiologia_B_accepted_within_target_percent;47.4;%;1162
+AGENAS PNLA;2026-03;Molise;cardiologia_B_mean_first_available_days;19.8;giorni;58
+AGENAS PNLA;2026-03;Molise;cardiologia_B_mean_accepted_wait_days;51.1;giorni;58
+AGENAS PNLA;2026-03;Molise;cardiologia_B_within_target_percent;44.8;%;58
+AGENAS PNLA;2026-03;Molise;cardiologia_B_accepted_within_target_percent;25.9;%;58
+AGENAS PNLA;2026-03;Campania;cardiologia_B_mean_first_available_days;6.0;giorni;2021
+AGENAS PNLA;2026-03;Campania;cardiologia_B_mean_accepted_wait_days;21.9;giorni;2021
+AGENAS PNLA;2026-03;Campania;cardiologia_B_within_target_percent;95.5;%;2021
+AGENAS PNLA;2026-03;Campania;cardiologia_B_accepted_within_target_percent;57.0;%;2021
+AGENAS PNLA;2026-03;Puglia;cardiologia_B_mean_first_available_days;55.1;giorni;3289
+AGENAS PNLA;2026-03;Puglia;cardiologia_B_mean_accepted_wait_days;96.3;giorni;3289
+AGENAS PNLA;2026-03;Puglia;cardiologia_B_within_target_percent;42.8;%;3289
+AGENAS PNLA;2026-03;Puglia;cardiologia_B_accepted_within_target_percent;29.9;%;3289
+AGENAS PNLA;2026-03;Basilicata;cardiologia_B_mean_first_available_days;2.6;giorni;146
+AGENAS PNLA;2026-03;Basilicata;cardiologia_B_mean_accepted_wait_days;6.1;giorni;146
+AGENAS PNLA;2026-03;Basilicata;cardiologia_B_within_target_percent;100.0;%;146
+AGENAS PNLA;2026-03;Basilicata;cardiologia_B_accepted_within_target_percent;100.0;%;146
+AGENAS PNLA;2026-03;Calabria;cardiologia_B_mean_first_available_days;8.0;giorni;796
+AGENAS PNLA;2026-03;Calabria;cardiologia_B_mean_accepted_wait_days;12.4;giorni;796
+AGENAS PNLA;2026-03;Calabria;cardiologia_B_within_target_percent;91.1;%;796
+AGENAS PNLA;2026-03;Calabria;cardiologia_B_accepted_within_target_percent;80.3;%;796
+AGENAS PNLA;2026-03;Sicilia;cardiologia_B_mean_first_available_days;21.9;giorni;3871
+AGENAS PNLA;2026-03;Sicilia;cardiologia_B_mean_accepted_wait_days;70.2;giorni;3871
+AGENAS PNLA;2026-03;Sicilia;cardiologia_B_within_target_percent;60.5;%;3871
+AGENAS PNLA;2026-03;Sicilia;cardiologia_B_accepted_within_target_percent;33.2;%;3871
+AGENAS PNLA;2026-03;Sardegna;cardiologia_B_mean_first_available_days;7.3;giorni;822
+AGENAS PNLA;2026-03;Sardegna;cardiologia_B_mean_accepted_wait_days;8.2;giorni;822
+AGENAS PNLA;2026-03;Sardegna;cardiologia_B_within_target_percent;99.5;%;822
+AGENAS PNLA;2026-03;Sardegna;cardiologia_B_accepted_within_target_percent;99.3;%;822
+AGENAS PNLA;2026-04;Piemonte;cardiologia_B_mean_first_available_days;6.4;giorni;2636
+AGENAS PNLA;2026-04;Piemonte;cardiologia_B_mean_accepted_wait_days;7.3;giorni;2636
+AGENAS PNLA;2026-04;Piemonte;cardiologia_B_within_target_percent;97.5;%;2636
+AGENAS PNLA;2026-04;Piemonte;cardiologia_B_accepted_within_target_percent;95.8;%;2636
+AGENAS PNLA;2026-04;Valle d'Aosta;cardiologia_B_mean_first_available_days;36.2;giorni;58
+AGENAS PNLA;2026-04;Valle d'Aosta;cardiologia_B_mean_accepted_wait_days;14.1;giorni;58
+AGENAS PNLA;2026-04;Valle d'Aosta;cardiologia_B_within_target_percent;96.6;%;58
+AGENAS PNLA;2026-04;Valle d'Aosta;cardiologia_B_accepted_within_target_percent;87.9;%;58
+AGENAS PNLA;2026-04;Lombardia;cardiologia_B_mean_first_available_days;5.3;giorni;3336
+AGENAS PNLA;2026-04;Lombardia;cardiologia_B_mean_accepted_wait_days;9.6;giorni;3336
+AGENAS PNLA;2026-04;Lombardia;cardiologia_B_within_target_percent;90.0;%;3336
+AGENAS PNLA;2026-04;Lombardia;cardiologia_B_accepted_within_target_percent;75.4;%;3336
+AGENAS PNLA;2026-04;P.A. Bolzano;cardiologia_B_mean_first_available_days;6.2;giorni;649
+AGENAS PNLA;2026-04;P.A. Bolzano;cardiologia_B_mean_accepted_wait_days;18.9;giorni;649
+AGENAS PNLA;2026-04;P.A. Bolzano;cardiologia_B_within_target_percent;90.0;%;649
+AGENAS PNLA;2026-04;P.A. Bolzano;cardiologia_B_accepted_within_target_percent;44.7;%;649
+AGENAS PNLA;2026-04;P.A. Trento;cardiologia_B_mean_first_available_days;17.6;giorni;370
+AGENAS PNLA;2026-04;P.A. Trento;cardiologia_B_mean_accepted_wait_days;18.6;giorni;370
+AGENAS PNLA;2026-04;P.A. Trento;cardiologia_B_within_target_percent;27.6;%;370
+AGENAS PNLA;2026-04;P.A. Trento;cardiologia_B_accepted_within_target_percent;22.4;%;370
+AGENAS PNLA;2026-04;Veneto;cardiologia_B_mean_first_available_days;5.2;giorni;2767
+AGENAS PNLA;2026-04;Veneto;cardiologia_B_mean_accepted_wait_days;8.8;giorni;2767
+AGENAS PNLA;2026-04;Veneto;cardiologia_B_within_target_percent;94.8;%;2767
+AGENAS PNLA;2026-04;Veneto;cardiologia_B_accepted_within_target_percent;78.7;%;2767
+AGENAS PNLA;2026-04;Friuli-Venezia Giulia;cardiologia_B_mean_first_available_days;9.0;giorni;1479
+AGENAS PNLA;2026-04;Friuli-Venezia Giulia;cardiologia_B_mean_accepted_wait_days;14.2;giorni;1479
+AGENAS PNLA;2026-04;Friuli-Venezia Giulia;cardiologia_B_within_target_percent;56.9;%;1479
+AGENAS PNLA;2026-04;Friuli-Venezia Giulia;cardiologia_B_accepted_within_target_percent;31.0;%;1479
+AGENAS PNLA;2026-04;Liguria;cardiologia_B_mean_first_available_days;5.9;giorni;1068
+AGENAS PNLA;2026-04;Liguria;cardiologia_B_mean_accepted_wait_days;15.8;giorni;1068
+AGENAS PNLA;2026-04;Liguria;cardiologia_B_within_target_percent;85.0;%;1068
+AGENAS PNLA;2026-04;Liguria;cardiologia_B_accepted_within_target_percent;44.9;%;1068
+AGENAS PNLA;2026-04;Emilia-Romagna;cardiologia_B_mean_first_available_days;7.7;giorni;2512
+AGENAS PNLA;2026-04;Emilia-Romagna;cardiologia_B_mean_accepted_wait_days;14.7;giorni;2512
+AGENAS PNLA;2026-04;Emilia-Romagna;cardiologia_B_within_target_percent;77.9;%;2512
+AGENAS PNLA;2026-04;Emilia-Romagna;cardiologia_B_accepted_within_target_percent;49.8;%;2512
+AGENAS PNLA;2026-04;Toscana;cardiologia_B_mean_first_available_days;7.1;giorni;3263
+AGENAS PNLA;2026-04;Toscana;cardiologia_B_mean_accepted_wait_days;10.4;giorni;3263
+AGENAS PNLA;2026-04;Toscana;cardiologia_B_within_target_percent;86.7;%;3263
+AGENAS PNLA;2026-04;Toscana;cardiologia_B_accepted_within_target_percent;74.3;%;3263
+AGENAS PNLA;2026-04;Umbria;cardiologia_B_mean_first_available_days;8.6;giorni;983
+AGENAS PNLA;2026-04;Umbria;cardiologia_B_mean_accepted_wait_days;11.2;giorni;983
+AGENAS PNLA;2026-04;Umbria;cardiologia_B_within_target_percent;69.7;%;983
+AGENAS PNLA;2026-04;Umbria;cardiologia_B_accepted_within_target_percent;54.4;%;983
+AGENAS PNLA;2026-04;Marche;cardiologia_B_mean_first_available_days;7.3;giorni;1308
+AGENAS PNLA;2026-04;Marche;cardiologia_B_mean_accepted_wait_days;8.6;giorni;1308
+AGENAS PNLA;2026-04;Marche;cardiologia_B_within_target_percent;96.4;%;1308
+AGENAS PNLA;2026-04;Marche;cardiologia_B_accepted_within_target_percent;95.0;%;1308
+AGENAS PNLA;2026-04;Lazio;cardiologia_B_mean_first_available_days;16.4;giorni;3145
+AGENAS PNLA;2026-04;Lazio;cardiologia_B_mean_accepted_wait_days;26.7;giorni;3145
+AGENAS PNLA;2026-04;Lazio;cardiologia_B_within_target_percent;61.5;%;3145
+AGENAS PNLA;2026-04;Lazio;cardiologia_B_accepted_within_target_percent;42.9;%;3145
+AGENAS PNLA;2026-04;Abruzzo;cardiologia_B_mean_first_available_days;7.2;giorni;1053
+AGENAS PNLA;2026-04;Abruzzo;cardiologia_B_mean_accepted_wait_days;17.8;giorni;1053
+AGENAS PNLA;2026-04;Abruzzo;cardiologia_B_within_target_percent;85.2;%;1053
+AGENAS PNLA;2026-04;Abruzzo;cardiologia_B_accepted_within_target_percent;48.2;%;1053
+AGENAS PNLA;2026-04;Molise;cardiologia_B_mean_first_available_days;8.5;giorni;69
+AGENAS PNLA;2026-04;Molise;cardiologia_B_mean_accepted_wait_days;31.8;giorni;69
+AGENAS PNLA;2026-04;Molise;cardiologia_B_within_target_percent;59.4;%;69
+AGENAS PNLA;2026-04;Molise;cardiologia_B_accepted_within_target_percent;36.2;%;69
+AGENAS PNLA;2026-04;Campania;cardiologia_B_mean_first_available_days;6.4;giorni;1721
+AGENAS PNLA;2026-04;Campania;cardiologia_B_mean_accepted_wait_days;21.7;giorni;1721
+AGENAS PNLA;2026-04;Campania;cardiologia_B_within_target_percent;95.2;%;1721
+AGENAS PNLA;2026-04;Campania;cardiologia_B_accepted_within_target_percent;57.5;%;1721
+AGENAS PNLA;2026-04;Puglia;cardiologia_B_mean_first_available_days;52.2;giorni;2397
+AGENAS PNLA;2026-04;Puglia;cardiologia_B_mean_accepted_wait_days;84.0;giorni;2397
+AGENAS PNLA;2026-04;Puglia;cardiologia_B_within_target_percent;44.8;%;2397
+AGENAS PNLA;2026-04;Puglia;cardiologia_B_accepted_within_target_percent;35.5;%;2397
+AGENAS PNLA;2026-04;Basilicata;cardiologia_B_mean_first_available_days;2.9;giorni;135
+AGENAS PNLA;2026-04;Basilicata;cardiologia_B_mean_accepted_wait_days;5.7;giorni;135
+AGENAS PNLA;2026-04;Basilicata;cardiologia_B_within_target_percent;100.0;%;135
+AGENAS PNLA;2026-04;Basilicata;cardiologia_B_accepted_within_target_percent;100.0;%;135
+AGENAS PNLA;2026-04;Calabria;cardiologia_B_mean_first_available_days;6.8;giorni;723
+AGENAS PNLA;2026-04;Calabria;cardiologia_B_mean_accepted_wait_days;11.1;giorni;723
+AGENAS PNLA;2026-04;Calabria;cardiologia_B_within_target_percent;95.0;%;723
+AGENAS PNLA;2026-04;Calabria;cardiologia_B_accepted_within_target_percent;83.7;%;723
+AGENAS PNLA;2026-04;Sicilia;cardiologia_B_mean_first_available_days;21.4;giorni;3239
+AGENAS PNLA;2026-04;Sicilia;cardiologia_B_mean_accepted_wait_days;62.9;giorni;3239
+AGENAS PNLA;2026-04;Sicilia;cardiologia_B_within_target_percent;63.6;%;3239
+AGENAS PNLA;2026-04;Sicilia;cardiologia_B_accepted_within_target_percent;36.1;%;3239
+AGENAS PNLA;2026-04;Sardegna;cardiologia_B_mean_first_available_days;7.2;giorni;651
+AGENAS PNLA;2026-04;Sardegna;cardiologia_B_mean_accepted_wait_days;9.7;giorni;651
+AGENAS PNLA;2026-04;Sardegna;cardiologia_B_within_target_percent;98.8;%;651
+AGENAS PNLA;2026-04;Sardegna;cardiologia_B_accepted_within_target_percent;97.1;%;651
+AGENAS PNLA;2026-05;Piemonte;cardiologia_B_mean_first_available_days;6.0;giorni;2408
+AGENAS PNLA;2026-05;Piemonte;cardiologia_B_mean_accepted_wait_days;7.1;giorni;2408
+AGENAS PNLA;2026-05;Piemonte;cardiologia_B_within_target_percent;98.2;%;2408
+AGENAS PNLA;2026-05;Piemonte;cardiologia_B_accepted_within_target_percent;96.5;%;2408
+AGENAS PNLA;2026-05;Valle d'Aosta;cardiologia_B_mean_first_available_days;4.5;giorni;59
+AGENAS PNLA;2026-05;Valle d'Aosta;cardiologia_B_mean_accepted_wait_days;6.9;giorni;59
+AGENAS PNLA;2026-05;Valle d'Aosta;cardiologia_B_within_target_percent;96.6;%;59
+AGENAS PNLA;2026-05;Valle d'Aosta;cardiologia_B_accepted_within_target_percent;94.9;%;59
+AGENAS PNLA;2026-05;Lombardia;cardiologia_B_mean_first_available_days;4.7;giorni;3255
+AGENAS PNLA;2026-05;Lombardia;cardiologia_B_mean_accepted_wait_days;9.9;giorni;3255
+AGENAS PNLA;2026-05;Lombardia;cardiologia_B_within_target_percent;93.2;%;3255
+AGENAS PNLA;2026-05;Lombardia;cardiologia_B_accepted_within_target_percent;78.2;%;3255
+AGENAS PNLA;2026-05;P.A. Bolzano;cardiologia_B_mean_first_available_days;5.1;giorni;536
+AGENAS PNLA;2026-05;P.A. Bolzano;cardiologia_B_mean_accepted_wait_days;16.2;giorni;536
+AGENAS PNLA;2026-05;P.A. Bolzano;cardiologia_B_within_target_percent;94.0;%;536
+AGENAS PNLA;2026-05;P.A. Bolzano;cardiologia_B_accepted_within_target_percent;48.7;%;536
+AGENAS PNLA;2026-05;P.A. Trento;cardiologia_B_mean_first_available_days;19.7;giorni;325
+AGENAS PNLA;2026-05;P.A. Trento;cardiologia_B_mean_accepted_wait_days;21.9;giorni;325
+AGENAS PNLA;2026-05;P.A. Trento;cardiologia_B_within_target_percent;25.5;%;325
+AGENAS PNLA;2026-05;P.A. Trento;cardiologia_B_accepted_within_target_percent;21.5;%;325
+AGENAS PNLA;2026-05;Veneto;cardiologia_B_mean_first_available_days;5.6;giorni;2753
+AGENAS PNLA;2026-05;Veneto;cardiologia_B_mean_accepted_wait_days;9.3;giorni;2753
+AGENAS PNLA;2026-05;Veneto;cardiologia_B_within_target_percent;91.4;%;2753
+AGENAS PNLA;2026-05;Veneto;cardiologia_B_accepted_within_target_percent;75.0;%;2753
+AGENAS PNLA;2026-05;Friuli-Venezia Giulia;cardiologia_B_mean_first_available_days;9.6;giorni;1360
+AGENAS PNLA;2026-05;Friuli-Venezia Giulia;cardiologia_B_mean_accepted_wait_days;14.8;giorni;1360
+AGENAS PNLA;2026-05;Friuli-Venezia Giulia;cardiologia_B_within_target_percent;60.1;%;1360
+AGENAS PNLA;2026-05;Friuli-Venezia Giulia;cardiologia_B_accepted_within_target_percent;33.8;%;1360
+AGENAS PNLA;2026-05;Liguria;cardiologia_B_mean_first_available_days;6.3;giorni;973
+AGENAS PNLA;2026-05;Liguria;cardiologia_B_mean_accepted_wait_days;15.0;giorni;973
+AGENAS PNLA;2026-05;Liguria;cardiologia_B_within_target_percent;88.7;%;973
+AGENAS PNLA;2026-05;Liguria;cardiologia_B_accepted_within_target_percent;48.8;%;973
+AGENAS PNLA;2026-05;Emilia-Romagna;cardiologia_B_mean_first_available_days;6.9;giorni;2447
+AGENAS PNLA;2026-05;Emilia-Romagna;cardiologia_B_mean_accepted_wait_days;14.2;giorni;2447
+AGENAS PNLA;2026-05;Emilia-Romagna;cardiologia_B_within_target_percent;85.1;%;2447
+AGENAS PNLA;2026-05;Emilia-Romagna;cardiologia_B_accepted_within_target_percent;54.6;%;2447
+AGENAS PNLA;2026-05;Toscana;cardiologia_B_mean_first_available_days;6.7;giorni;3151
+AGENAS PNLA;2026-05;Toscana;cardiologia_B_mean_accepted_wait_days;9.6;giorni;3151
+AGENAS PNLA;2026-05;Toscana;cardiologia_B_within_target_percent;88.9;%;3151
+AGENAS PNLA;2026-05;Toscana;cardiologia_B_accepted_within_target_percent;79.0;%;3151
+AGENAS PNLA;2026-05;Umbria;cardiologia_B_mean_first_available_days;7.8;giorni;1032
+AGENAS PNLA;2026-05;Umbria;cardiologia_B_mean_accepted_wait_days;9.1;giorni;1032
+AGENAS PNLA;2026-05;Umbria;cardiologia_B_within_target_percent;82.8;%;1032
+AGENAS PNLA;2026-05;Umbria;cardiologia_B_accepted_within_target_percent;73.1;%;1032
+AGENAS PNLA;2026-05;Marche;cardiologia_B_mean_first_available_days;7.6;giorni;1330
+AGENAS PNLA;2026-05;Marche;cardiologia_B_mean_accepted_wait_days;8.7;giorni;1330
+AGENAS PNLA;2026-05;Marche;cardiologia_B_within_target_percent;95.8;%;1330
+AGENAS PNLA;2026-05;Marche;cardiologia_B_accepted_within_target_percent;94.8;%;1330
+AGENAS PNLA;2026-05;Lazio;cardiologia_B_mean_first_available_days;14.9;giorni;2911
+AGENAS PNLA;2026-05;Lazio;cardiologia_B_mean_accepted_wait_days;24.7;giorni;2911
+AGENAS PNLA;2026-05;Lazio;cardiologia_B_within_target_percent;64.7;%;2911
+AGENAS PNLA;2026-05;Lazio;cardiologia_B_accepted_within_target_percent;42.9;%;2911
+AGENAS PNLA;2026-05;Abruzzo;cardiologia_B_mean_first_available_days;8.3;giorni;1097
+AGENAS PNLA;2026-05;Abruzzo;cardiologia_B_mean_accepted_wait_days;18.9;giorni;1097
+AGENAS PNLA;2026-05;Abruzzo;cardiologia_B_within_target_percent;82.0;%;1097
+AGENAS PNLA;2026-05;Abruzzo;cardiologia_B_accepted_within_target_percent;46.7;%;1097
+AGENAS PNLA;2026-05;Molise;cardiologia_B_mean_first_available_days;11.7;giorni;78
+AGENAS PNLA;2026-05;Molise;cardiologia_B_mean_accepted_wait_days;41.7;giorni;78
+AGENAS PNLA;2026-05;Molise;cardiologia_B_within_target_percent;62.8;%;78
+AGENAS PNLA;2026-05;Molise;cardiologia_B_accepted_within_target_percent;30.8;%;78
+AGENAS PNLA;2026-05;Campania;cardiologia_B_mean_first_available_days;5.5;giorni;1729
+AGENAS PNLA;2026-05;Campania;cardiologia_B_mean_accepted_wait_days;21.0;giorni;1729
+AGENAS PNLA;2026-05;Campania;cardiologia_B_within_target_percent;95.4;%;1729
+AGENAS PNLA;2026-05;Campania;cardiologia_B_accepted_within_target_percent;57.8;%;1729
+AGENAS PNLA;2026-05;Puglia;cardiologia_B_mean_first_available_days;49.3;giorni;2710
+AGENAS PNLA;2026-05;Puglia;cardiologia_B_mean_accepted_wait_days;87.7;giorni;2710
+AGENAS PNLA;2026-05;Puglia;cardiologia_B_within_target_percent;45.6;%;2710
+AGENAS PNLA;2026-05;Puglia;cardiologia_B_accepted_within_target_percent;33.8;%;2710
+AGENAS PNLA;2026-05;Basilicata;cardiologia_B_mean_first_available_days;2.4;giorni;131
+AGENAS PNLA;2026-05;Basilicata;cardiologia_B_mean_accepted_wait_days;5.5;giorni;131
+AGENAS PNLA;2026-05;Basilicata;cardiologia_B_within_target_percent;100.0;%;131
+AGENAS PNLA;2026-05;Basilicata;cardiologia_B_accepted_within_target_percent;100.0;%;131
+AGENAS PNLA;2026-05;Calabria;cardiologia_B_mean_first_available_days;6.2;giorni;704
+AGENAS PNLA;2026-05;Calabria;cardiologia_B_mean_accepted_wait_days;10.2;giorni;704
+AGENAS PNLA;2026-05;Calabria;cardiologia_B_within_target_percent;96.9;%;704
+AGENAS PNLA;2026-05;Calabria;cardiologia_B_accepted_within_target_percent;85.5;%;704
+AGENAS PNLA;2026-05;Sicilia;cardiologia_B_mean_first_available_days;22.0;giorni;3282
+AGENAS PNLA;2026-05;Sicilia;cardiologia_B_mean_accepted_wait_days;65.8;giorni;3282
+AGENAS PNLA;2026-05;Sicilia;cardiologia_B_within_target_percent;64.2;%;3282
+AGENAS PNLA;2026-05;Sicilia;cardiologia_B_accepted_within_target_percent;35.9;%;3282
+AGENAS PNLA;2026-05;Sardegna;cardiologia_B_mean_first_available_days;6.3;giorni;655
+AGENAS PNLA;2026-05;Sardegna;cardiologia_B_mean_accepted_wait_days;7.5;giorni;655
+AGENAS PNLA;2026-05;Sardegna;cardiologia_B_within_target_percent;100.0;%;655
+AGENAS PNLA;2026-05;Sardegna;cardiologia_B_accepted_within_target_percent;99.4;%;655
+AGENAS PNLA;2026-06;Piemonte;cardiologia_B_mean_first_available_days;5.4;giorni;2301
+AGENAS PNLA;2026-06;Piemonte;cardiologia_B_mean_accepted_wait_days;6.7;giorni;2301
+AGENAS PNLA;2026-06;Piemonte;cardiologia_B_within_target_percent;98.2;%;2301
+AGENAS PNLA;2026-06;Piemonte;cardiologia_B_accepted_within_target_percent;97.0;%;2301
+AGENAS PNLA;2026-06;Valle d'Aosta;cardiologia_B_mean_first_available_days;2.8;giorni;59
+AGENAS PNLA;2026-06;Valle d'Aosta;cardiologia_B_mean_accepted_wait_days;6.5;giorni;59
+AGENAS PNLA;2026-06;Valle d'Aosta;cardiologia_B_within_target_percent;100.0;%;59
+AGENAS PNLA;2026-06;Valle d'Aosta;cardiologia_B_accepted_within_target_percent;86.4;%;59
+AGENAS PNLA;2026-06;Lombardia;cardiologia_B_mean_first_available_days;4.2;giorni;2884
+AGENAS PNLA;2026-06;Lombardia;cardiologia_B_mean_accepted_wait_days;8.5;giorni;2884
+AGENAS PNLA;2026-06;Lombardia;cardiologia_B_within_target_percent;94.9;%;2884
+AGENAS PNLA;2026-06;Lombardia;cardiologia_B_accepted_within_target_percent;83.5;%;2884
+AGENAS PNLA;2026-06;P.A. Bolzano;cardiologia_B_mean_first_available_days;5.7;giorni;561
+AGENAS PNLA;2026-06;P.A. Bolzano;cardiologia_B_mean_accepted_wait_days;17.8;giorni;561
+AGENAS PNLA;2026-06;P.A. Bolzano;cardiologia_B_within_target_percent;93.8;%;561
+AGENAS PNLA;2026-06;P.A. Bolzano;cardiologia_B_accepted_within_target_percent;48.7;%;561
+AGENAS PNLA;2026-06;P.A. Trento;cardiologia_B_mean_first_available_days;17.8;giorni;384
+AGENAS PNLA;2026-06;P.A. Trento;cardiologia_B_mean_accepted_wait_days;18.6;giorni;384
+AGENAS PNLA;2026-06;P.A. Trento;cardiologia_B_within_target_percent;34.1;%;384
+AGENAS PNLA;2026-06;P.A. Trento;cardiologia_B_accepted_within_target_percent;30.7;%;384
+AGENAS PNLA;2026-06;Veneto;cardiologia_B_mean_first_available_days;5.1;giorni;2430
+AGENAS PNLA;2026-06;Veneto;cardiologia_B_mean_accepted_wait_days;8.8;giorni;2430
+AGENAS PNLA;2026-06;Veneto;cardiologia_B_within_target_percent;93.7;%;2430
+AGENAS PNLA;2026-06;Veneto;cardiologia_B_accepted_within_target_percent;80.4;%;2430
+AGENAS PNLA;2026-06;Friuli-Venezia Giulia;cardiologia_B_mean_first_available_days;6.7;giorni;1238
+AGENAS PNLA;2026-06;Friuli-Venezia Giulia;cardiologia_B_mean_accepted_wait_days;12.3;giorni;1238
+AGENAS PNLA;2026-06;Friuli-Venezia Giulia;cardiologia_B_within_target_percent;82.3;%;1238
+AGENAS PNLA;2026-06;Friuli-Venezia Giulia;cardiologia_B_accepted_within_target_percent;49.2;%;1238
+AGENAS PNLA;2026-06;Liguria;cardiologia_B_mean_first_available_days;7.2;giorni;843
+AGENAS PNLA;2026-06;Liguria;cardiologia_B_mean_accepted_wait_days;21.0;giorni;843
+AGENAS PNLA;2026-06;Liguria;cardiologia_B_within_target_percent;84.2;%;843
+AGENAS PNLA;2026-06;Liguria;cardiologia_B_accepted_within_target_percent;44.2;%;843
+AGENAS PNLA;2026-06;Emilia-Romagna;cardiologia_B_mean_first_available_days;5.3;giorni;2285
+AGENAS PNLA;2026-06;Emilia-Romagna;cardiologia_B_mean_accepted_wait_days;11.7;giorni;2285
+AGENAS PNLA;2026-06;Emilia-Romagna;cardiologia_B_within_target_percent;94.5;%;2285
+AGENAS PNLA;2026-06;Emilia-Romagna;cardiologia_B_accepted_within_target_percent;65.0;%;2285
+AGENAS PNLA;2026-06;Toscana;cardiologia_B_mean_first_available_days;5.6;giorni;2815
+AGENAS PNLA;2026-06;Toscana;cardiologia_B_mean_accepted_wait_days;8.8;giorni;2815
+AGENAS PNLA;2026-06;Toscana;cardiologia_B_within_target_percent;91.5;%;2815
+AGENAS PNLA;2026-06;Toscana;cardiologia_B_accepted_within_target_percent;82.2;%;2815
+AGENAS PNLA;2026-06;Umbria;cardiologia_B_mean_first_available_days;7.2;giorni;984
+AGENAS PNLA;2026-06;Umbria;cardiologia_B_mean_accepted_wait_days;7.7;giorni;984
+AGENAS PNLA;2026-06;Umbria;cardiologia_B_within_target_percent;97.7;%;984
+AGENAS PNLA;2026-06;Umbria;cardiologia_B_accepted_within_target_percent;92.0;%;984
+AGENAS PNLA;2026-06;Marche;cardiologia_B_mean_first_available_days;7.9;giorni;1295
+AGENAS PNLA;2026-06;Marche;cardiologia_B_mean_accepted_wait_days;9.4;giorni;1295
+AGENAS PNLA;2026-06;Marche;cardiologia_B_within_target_percent;96.9;%;1295
+AGENAS PNLA;2026-06;Marche;cardiologia_B_accepted_within_target_percent;95.8;%;1295
+AGENAS PNLA;2026-06;Lazio;cardiologia_B_mean_first_available_days;13.3;giorni;2621
+AGENAS PNLA;2026-06;Lazio;cardiologia_B_mean_accepted_wait_days;22.7;giorni;2621
+AGENAS PNLA;2026-06;Lazio;cardiologia_B_within_target_percent;68.2;%;2621
+AGENAS PNLA;2026-06;Lazio;cardiologia_B_accepted_within_target_percent;47.9;%;2621
+AGENAS PNLA;2026-06;Abruzzo;cardiologia_B_mean_first_available_days;8.0;giorni;1040
+AGENAS PNLA;2026-06;Abruzzo;cardiologia_B_mean_accepted_wait_days;18.7;giorni;1040
+AGENAS PNLA;2026-06;Abruzzo;cardiologia_B_within_target_percent;82.9;%;1040
+AGENAS PNLA;2026-06;Abruzzo;cardiologia_B_accepted_within_target_percent;50.7;%;1040
+AGENAS PNLA;2026-06;Molise;cardiologia_B_mean_first_available_days;10.3;giorni;75
+AGENAS PNLA;2026-06;Molise;cardiologia_B_mean_accepted_wait_days;53.5;giorni;75
+AGENAS PNLA;2026-06;Molise;cardiologia_B_within_target_percent;50.7;%;75
+AGENAS PNLA;2026-06;Molise;cardiologia_B_accepted_within_target_percent;25.3;%;75
+AGENAS PNLA;2026-06;Campania;cardiologia_B_mean_first_available_days;5.0;giorni;1711
+AGENAS PNLA;2026-06;Campania;cardiologia_B_mean_accepted_wait_days;18.1;giorni;1711
+AGENAS PNLA;2026-06;Campania;cardiologia_B_within_target_percent;95.7;%;1711
+AGENAS PNLA;2026-06;Campania;cardiologia_B_accepted_within_target_percent;63.8;%;1711
+AGENAS PNLA;2026-06;Puglia;cardiologia_B_mean_first_available_days;51.3;giorni;2308
+AGENAS PNLA;2026-06;Puglia;cardiologia_B_mean_accepted_wait_days;85.6;giorni;2308
+AGENAS PNLA;2026-06;Puglia;cardiologia_B_within_target_percent;49.8;%;2308
+AGENAS PNLA;2026-06;Puglia;cardiologia_B_accepted_within_target_percent;38.3;%;2308
+AGENAS PNLA;2026-06;Basilicata;cardiologia_B_mean_first_available_days;2.5;giorni;124
+AGENAS PNLA;2026-06;Basilicata;cardiologia_B_mean_accepted_wait_days;5.9;giorni;124
+AGENAS PNLA;2026-06;Basilicata;cardiologia_B_within_target_percent;100.0;%;124
+AGENAS PNLA;2026-06;Basilicata;cardiologia_B_accepted_within_target_percent;99.2;%;124
+AGENAS PNLA;2026-06;Calabria;cardiologia_B_mean_first_available_days;5.8;giorni;728
+AGENAS PNLA;2026-06;Calabria;cardiologia_B_mean_accepted_wait_days;9.9;giorni;728
+AGENAS PNLA;2026-06;Calabria;cardiologia_B_within_target_percent;97.1;%;728
+AGENAS PNLA;2026-06;Calabria;cardiologia_B_accepted_within_target_percent;87.6;%;728
+AGENAS PNLA;2026-06;Sicilia;cardiologia_B_mean_first_available_days;14.6;giorni;3085
+AGENAS PNLA;2026-06;Sicilia;cardiologia_B_mean_accepted_wait_days;54.7;giorni;3085
+AGENAS PNLA;2026-06;Sicilia;cardiologia_B_within_target_percent;73.9;%;3085
+AGENAS PNLA;2026-06;Sicilia;cardiologia_B_accepted_within_target_percent;42.7;%;3085
+AGENAS PNLA;2026-06;Sardegna;cardiologia_B_mean_first_available_days;6.3;giorni;724
+AGENAS PNLA;2026-06;Sardegna;cardiologia_B_mean_accepted_wait_days;7.5;giorni;724
+AGENAS PNLA;2026-06;Sardegna;cardiologia_B_within_target_percent;99.9;%;724
+AGENAS PNLA;2026-06;Sardegna;cardiologia_B_accepted_within_target_percent;99.7;%;724
+AGENAS PNLA;2026-07;Piemonte;cardiologia_B_mean_first_available_days;5.1;giorni;2143
+AGENAS PNLA;2026-07;Piemonte;cardiologia_B_mean_accepted_wait_days;6.3;giorni;2143
+AGENAS PNLA;2026-07;Piemonte;cardiologia_B_within_target_percent;97.9;%;2143
+AGENAS PNLA;2026-07;Piemonte;cardiologia_B_accepted_within_target_percent;96.7;%;2143
+AGENAS PNLA;2026-07;Valle d'Aosta;cardiologia_B_mean_first_available_days;6.7;giorni;60
+AGENAS PNLA;2026-07;Valle d'Aosta;cardiologia_B_mean_accepted_wait_days;8.9;giorni;60
+AGENAS PNLA;2026-07;Valle d'Aosta;cardiologia_B_within_target_percent;93.3;%;60
+AGENAS PNLA;2026-07;Valle d'Aosta;cardiologia_B_accepted_within_target_percent;70.0;%;60
+AGENAS PNLA;2026-07;Lombardia;cardiologia_B_mean_first_available_days;4.3;giorni;2862
+AGENAS PNLA;2026-07;Lombardia;cardiologia_B_mean_accepted_wait_days;8.2;giorni;2862
+AGENAS PNLA;2026-07;Lombardia;cardiologia_B_within_target_percent;94.1;%;2862
+AGENAS PNLA;2026-07;Lombardia;cardiologia_B_accepted_within_target_percent;83.5;%;2862
+AGENAS PNLA;2026-07;P.A. Bolzano;cardiologia_B_mean_first_available_days;4.3;giorni;533
+AGENAS PNLA;2026-07;P.A. Bolzano;cardiologia_B_mean_accepted_wait_days;14.3;giorni;533
+AGENAS PNLA;2026-07;P.A. Bolzano;cardiologia_B_within_target_percent;93.1;%;533
+AGENAS PNLA;2026-07;P.A. Bolzano;cardiologia_B_accepted_within_target_percent;46.5;%;533
+AGENAS PNLA;2026-07;P.A. Trento;cardiologia_B_mean_first_available_days;15.2;giorni;387
+AGENAS PNLA;2026-07;P.A. Trento;cardiologia_B_mean_accepted_wait_days;16.6;giorni;387
+AGENAS PNLA;2026-07;P.A. Trento;cardiologia_B_within_target_percent;34.4;%;387
+AGENAS PNLA;2026-07;P.A. Trento;cardiologia_B_accepted_within_target_percent;26.6;%;387
+AGENAS PNLA;2026-07;Veneto;cardiologia_B_mean_first_available_days;5.0;giorni;2575
+AGENAS PNLA;2026-07;Veneto;cardiologia_B_mean_accepted_wait_days;8.8;giorni;2575
+AGENAS PNLA;2026-07;Veneto;cardiologia_B_within_target_percent;93.7;%;2575
+AGENAS PNLA;2026-07;Veneto;cardiologia_B_accepted_within_target_percent;79.8;%;2575
+AGENAS PNLA;2026-07;Friuli-Venezia Giulia;cardiologia_B_mean_first_available_days;4.9;giorni;1195
+AGENAS PNLA;2026-07;Friuli-Venezia Giulia;cardiologia_B_mean_accepted_wait_days;9.7;giorni;1195
+AGENAS PNLA;2026-07;Friuli-Venezia Giulia;cardiologia_B_within_target_percent;91.3;%;1195
+AGENAS PNLA;2026-07;Friuli-Venezia Giulia;cardiologia_B_accepted_within_target_percent;69.6;%;1195
+AGENAS PNLA;2026-07;Liguria;cardiologia_B_mean_first_available_days;4.4;giorni;905
+AGENAS PNLA;2026-07;Liguria;cardiologia_B_mean_accepted_wait_days;14.3;giorni;905
+AGENAS PNLA;2026-07;Liguria;cardiologia_B_within_target_percent;93.3;%;905
+AGENAS PNLA;2026-07;Liguria;cardiologia_B_accepted_within_target_percent;56.9;%;905
+AGENAS PNLA;2026-07;Emilia-Romagna;cardiologia_B_mean_first_available_days;3.9;giorni;2375
+AGENAS PNLA;2026-07;Emilia-Romagna;cardiologia_B_mean_accepted_wait_days;11.3;giorni;2375
+AGENAS PNLA;2026-07;Emilia-Romagna;cardiologia_B_within_target_percent;96.3;%;2375
+AGENAS PNLA;2026-07;Emilia-Romagna;cardiologia_B_accepted_within_target_percent;69.8;%;2375
+AGENAS PNLA;2026-07;Toscana;cardiologia_B_mean_first_available_days;5.0;giorni;2372
+AGENAS PNLA;2026-07;Toscana;cardiologia_B_mean_accepted_wait_days;8.0;giorni;2372
+AGENAS PNLA;2026-07;Toscana;cardiologia_B_within_target_percent;92.8;%;2372
+AGENAS PNLA;2026-07;Toscana;cardiologia_B_accepted_within_target_percent;83.0;%;2372
+AGENAS PNLA;2026-07;Umbria;cardiologia_B_mean_first_available_days;6.9;giorni;957
+AGENAS PNLA;2026-07;Umbria;cardiologia_B_mean_accepted_wait_days;7.1;giorni;957
+AGENAS PNLA;2026-07;Umbria;cardiologia_B_within_target_percent;98.9;%;957
+AGENAS PNLA;2026-07;Umbria;cardiologia_B_accepted_within_target_percent;97.3;%;957
+AGENAS PNLA;2026-07;Marche;cardiologia_B_mean_first_available_days;7.8;giorni;1138
+AGENAS PNLA;2026-07;Marche;cardiologia_B_mean_accepted_wait_days;9.1;giorni;1138
+AGENAS PNLA;2026-07;Marche;cardiologia_B_within_target_percent;95.7;%;1138
+AGENAS PNLA;2026-07;Marche;cardiologia_B_accepted_within_target_percent;94.8;%;1138
+AGENAS PNLA;2026-07;Lazio;cardiologia_B_mean_first_available_days;11.1;giorni;2791
+AGENAS PNLA;2026-07;Lazio;cardiologia_B_mean_accepted_wait_days;20.9;giorni;2791
+AGENAS PNLA;2026-07;Lazio;cardiologia_B_within_target_percent;77.0;%;2791
+AGENAS PNLA;2026-07;Lazio;cardiologia_B_accepted_within_target_percent;54.5;%;2791
+AGENAS PNLA;2026-07;Abruzzo;cardiologia_B_mean_first_available_days;7.8;giorni;976
+AGENAS PNLA;2026-07;Abruzzo;cardiologia_B_mean_accepted_wait_days;20.0;giorni;976
+AGENAS PNLA;2026-07;Abruzzo;cardiologia_B_within_target_percent;83.8;%;976
+AGENAS PNLA;2026-07;Abruzzo;cardiologia_B_accepted_within_target_percent;45.2;%;976
+AGENAS PNLA;2026-07;Molise;cardiologia_B_mean_first_available_days;14.9;giorni;65
+AGENAS PNLA;2026-07;Molise;cardiologia_B_mean_accepted_wait_days;38.7;giorni;65
+AGENAS PNLA;2026-07;Molise;cardiologia_B_within_target_percent;63.1;%;65
+AGENAS PNLA;2026-07;Molise;cardiologia_B_accepted_within_target_percent;44.6;%;65
+AGENAS PNLA;2026-07;Campania;cardiologia_B_mean_first_available_days;4.9;giorni;1571
+AGENAS PNLA;2026-07;Campania;cardiologia_B_mean_accepted_wait_days;21.0;giorni;1571
+AGENAS PNLA;2026-07;Campania;cardiologia_B_within_target_percent;96.2;%;1571
+AGENAS PNLA;2026-07;Campania;cardiologia_B_accepted_within_target_percent;62.6;%;1571
+AGENAS PNLA;2026-07;Puglia;cardiologia_B_mean_first_available_days;62.1;giorni;2143
+AGENAS PNLA;2026-07;Puglia;cardiologia_B_mean_accepted_wait_days;101.7;giorni;2143
+AGENAS PNLA;2026-07;Puglia;cardiologia_B_within_target_percent;45.8;%;2143
+AGENAS PNLA;2026-07;Puglia;cardiologia_B_accepted_within_target_percent;35.0;%;2143
+AGENAS PNLA;2026-07;Basilicata;cardiologia_B_mean_first_available_days;2.5;giorni;120
+AGENAS PNLA;2026-07;Basilicata;cardiologia_B_mean_accepted_wait_days;6.2;giorni;120
+AGENAS PNLA;2026-07;Basilicata;cardiologia_B_within_target_percent;100.0;%;120
+AGENAS PNLA;2026-07;Basilicata;cardiologia_B_accepted_within_target_percent;100.0;%;120
+AGENAS PNLA;2026-07;Calabria;cardiologia_B_mean_first_available_days;5.8;giorni;649
+AGENAS PNLA;2026-07;Calabria;cardiologia_B_mean_accepted_wait_days;10.1;giorni;649
+AGENAS PNLA;2026-07;Calabria;cardiologia_B_within_target_percent;96.3;%;649
+AGENAS PNLA;2026-07;Calabria;cardiologia_B_accepted_within_target_percent;86.7;%;649
+AGENAS PNLA;2026-07;Sicilia;cardiologia_B_mean_first_available_days;17.6;giorni;2601
+AGENAS PNLA;2026-07;Sicilia;cardiologia_B_mean_accepted_wait_days;54.2;giorni;2601
+AGENAS PNLA;2026-07;Sicilia;cardiologia_B_within_target_percent;76.8;%;2601
+AGENAS PNLA;2026-07;Sicilia;cardiologia_B_accepted_within_target_percent;46.5;%;2601
+AGENAS PNLA;2026-07;Sardegna;cardiologia_B_mean_first_available_days;6.4;giorni;583
+AGENAS PNLA;2026-07;Sardegna;cardiologia_B_mean_accepted_wait_days;7.8;giorni;583
+AGENAS PNLA;2026-07;Sardegna;cardiologia_B_within_target_percent;99.3;%;583
+AGENAS PNLA;2026-07;Sardegna;cardiologia_B_accepted_within_target_percent;99.1;%;583
+AGENAS PNLA;2026-08;Piemonte;cardiologia_B_mean_first_available_days;4.9;giorni;1796
+AGENAS PNLA;2026-08;Piemonte;cardiologia_B_mean_accepted_wait_days;6.3;giorni;1796
+AGENAS PNLA;2026-08;Piemonte;cardiologia_B_within_target_percent;98.1;%;1796
+AGENAS PNLA;2026-08;Piemonte;cardiologia_B_accepted_within_target_percent;96.5;%;1796
+AGENAS PNLA;2026-08;Valle d'Aosta;cardiologia_B_mean_first_available_days;5.6;giorni;67
+AGENAS PNLA;2026-08;Valle d'Aosta;cardiologia_B_mean_accepted_wait_days;10.1;giorni;67
+AGENAS PNLA;2026-08;Valle d'Aosta;cardiologia_B_within_target_percent;94.0;%;67
+AGENAS PNLA;2026-08;Valle d'Aosta;cardiologia_B_accepted_within_target_percent;71.6;%;67
+AGENAS PNLA;2026-08;Lombardia;cardiologia_B_mean_first_available_days;4.0;giorni;1953
+AGENAS PNLA;2026-08;Lombardia;cardiologia_B_mean_accepted_wait_days;8.5;giorni;1953
+AGENAS PNLA;2026-08;Lombardia;cardiologia_B_within_target_percent;93.8;%;1953
+AGENAS PNLA;2026-08;Lombardia;cardiologia_B_accepted_within_target_percent;81.6;%;1953
+AGENAS PNLA;2026-08;P.A. Bolzano;cardiologia_B_mean_first_available_days;4.6;giorni;544
+AGENAS PNLA;2026-08;P.A. Bolzano;cardiologia_B_mean_accepted_wait_days;14.5;giorni;544
+AGENAS PNLA;2026-08;P.A. Bolzano;cardiologia_B_within_target_percent;97.1;%;544
+AGENAS PNLA;2026-08;P.A. Bolzano;cardiologia_B_accepted_within_target_percent;55.0;%;544
+AGENAS PNLA;2026-08;P.A. Trento;cardiologia_B_mean_first_available_days;15.2;giorni;297
+AGENAS PNLA;2026-08;P.A. Trento;cardiologia_B_mean_accepted_wait_days;16.2;giorni;297
+AGENAS PNLA;2026-08;P.A. Trento;cardiologia_B_within_target_percent;35.0;%;297
+AGENAS PNLA;2026-08;P.A. Trento;cardiologia_B_accepted_within_target_percent;30.3;%;297
+AGENAS PNLA;2026-08;Veneto;cardiologia_B_mean_first_available_days;5.2;giorni;2228
+AGENAS PNLA;2026-08;Veneto;cardiologia_B_mean_accepted_wait_days;9.0;giorni;2228
+AGENAS PNLA;2026-08;Veneto;cardiologia_B_within_target_percent;94.6;%;2228
+AGENAS PNLA;2026-08;Veneto;cardiologia_B_accepted_within_target_percent;78.6;%;2228
+AGENAS PNLA;2026-08;Friuli-Venezia Giulia;cardiologia_B_mean_first_available_days;4.9;giorni;1069
+AGENAS PNLA;2026-08;Friuli-Venezia Giulia;cardiologia_B_mean_accepted_wait_days;9.8;giorni;1069
+AGENAS PNLA;2026-08;Friuli-Venezia Giulia;cardiologia_B_within_target_percent;94.1;%;1069
+AGENAS PNLA;2026-08;Friuli-Venezia Giulia;cardiologia_B_accepted_within_target_percent;72.4;%;1069
+AGENAS PNLA;2026-08;Liguria;cardiologia_B_mean_first_available_days;4.4;giorni;745
+AGENAS PNLA;2026-08;Liguria;cardiologia_B_mean_accepted_wait_days;13.5;giorni;745
+AGENAS PNLA;2026-08;Liguria;cardiologia_B_within_target_percent;89.5;%;745
+AGENAS PNLA;2026-08;Liguria;cardiologia_B_accepted_within_target_percent;54.9;%;745
+AGENAS PNLA;2026-08;Emilia-Romagna;cardiologia_B_mean_first_available_days;4.6;giorni;2062
+AGENAS PNLA;2026-08;Emilia-Romagna;cardiologia_B_mean_accepted_wait_days;11.9;giorni;2062
+AGENAS PNLA;2026-08;Emilia-Romagna;cardiologia_B_within_target_percent;95.4;%;2062
+AGENAS PNLA;2026-08;Emilia-Romagna;cardiologia_B_accepted_within_target_percent;70.0;%;2062
+AGENAS PNLA;2026-08;Toscana;cardiologia_B_mean_first_available_days;5.3;giorni;2055
+AGENAS PNLA;2026-08;Toscana;cardiologia_B_mean_accepted_wait_days;9.1;giorni;2055
+AGENAS PNLA;2026-08;Toscana;cardiologia_B_within_target_percent;92.3;%;2055
+AGENAS PNLA;2026-08;Toscana;cardiologia_B_accepted_within_target_percent;78.3;%;2055
+AGENAS PNLA;2026-08;Umbria;cardiologia_B_mean_first_available_days;7.2;giorni;845
+AGENAS PNLA;2026-08;Umbria;cardiologia_B_mean_accepted_wait_days;7.4;giorni;845
+AGENAS PNLA;2026-08;Umbria;cardiologia_B_within_target_percent;98.7;%;845
+AGENAS PNLA;2026-08;Umbria;cardiologia_B_accepted_within_target_percent;96.6;%;845
+AGENAS PNLA;2026-08;Marche;cardiologia_B_mean_first_available_days;7.8;giorni;1023
+AGENAS PNLA;2026-08;Marche;cardiologia_B_mean_accepted_wait_days;9.2;giorni;1023
+AGENAS PNLA;2026-08;Marche;cardiologia_B_within_target_percent;95.8;%;1023
+AGENAS PNLA;2026-08;Marche;cardiologia_B_accepted_within_target_percent;94.1;%;1023
+AGENAS PNLA;2026-08;Lazio;cardiologia_B_mean_first_available_days;12.8;giorni;2022
+AGENAS PNLA;2026-08;Lazio;cardiologia_B_mean_accepted_wait_days;20.5;giorni;2022
+AGENAS PNLA;2026-08;Lazio;cardiologia_B_within_target_percent;62.3;%;2022
+AGENAS PNLA;2026-08;Lazio;cardiologia_B_accepted_within_target_percent;43.7;%;2022
+AGENAS PNLA;2026-08;Abruzzo;cardiologia_B_mean_first_available_days;8.3;giorni;821
+AGENAS PNLA;2026-08;Abruzzo;cardiologia_B_mean_accepted_wait_days;18.4;giorni;821
+AGENAS PNLA;2026-08;Abruzzo;cardiologia_B_within_target_percent;80.6;%;821
+AGENAS PNLA;2026-08;Abruzzo;cardiologia_B_accepted_within_target_percent;44.3;%;821
+AGENAS PNLA;2026-08;Molise;cardiologia_B_mean_first_available_days;14.9;giorni;66
+AGENAS PNLA;2026-08;Molise;cardiologia_B_mean_accepted_wait_days;49.4;giorni;66
+AGENAS PNLA;2026-08;Molise;cardiologia_B_within_target_percent;48.5;%;66
+AGENAS PNLA;2026-08;Molise;cardiologia_B_accepted_within_target_percent;21.2;%;66
+AGENAS PNLA;2026-08;Campania;cardiologia_B_mean_first_available_days;5.9;giorni;978
+AGENAS PNLA;2026-08;Campania;cardiologia_B_mean_accepted_wait_days;21.9;giorni;978
+AGENAS PNLA;2026-08;Campania;cardiologia_B_within_target_percent;89.2;%;978
+AGENAS PNLA;2026-08;Campania;cardiologia_B_accepted_within_target_percent;47.8;%;978
+AGENAS PNLA;2026-08;Puglia;cardiologia_B_mean_first_available_days;46.8;giorni;1683
+AGENAS PNLA;2026-08;Puglia;cardiologia_B_mean_accepted_wait_days;77.3;giorni;1683
+AGENAS PNLA;2026-08;Puglia;cardiologia_B_within_target_percent;42.1;%;1683
+AGENAS PNLA;2026-08;Puglia;cardiologia_B_accepted_within_target_percent;30.5;%;1683
+AGENAS PNLA;2026-08;Basilicata;cardiologia_B_mean_first_available_days;2.0;giorni;60
+AGENAS PNLA;2026-08;Basilicata;cardiologia_B_mean_accepted_wait_days;5.2;giorni;60
+AGENAS PNLA;2026-08;Basilicata;cardiologia_B_within_target_percent;100.0;%;60
+AGENAS PNLA;2026-08;Basilicata;cardiologia_B_accepted_within_target_percent;100.0;%;60
+AGENAS PNLA;2026-08;Calabria;cardiologia_B_mean_first_available_days;6.2;giorni;508
+AGENAS PNLA;2026-08;Calabria;cardiologia_B_mean_accepted_wait_days;12.1;giorni;508
+AGENAS PNLA;2026-08;Calabria;cardiologia_B_within_target_percent;95.9;%;508
+AGENAS PNLA;2026-08;Calabria;cardiologia_B_accepted_within_target_percent;81.5;%;508
+AGENAS PNLA;2026-08;Sicilia;cardiologia_B_mean_first_available_days;15.3;giorni;2006
+AGENAS PNLA;2026-08;Sicilia;cardiologia_B_mean_accepted_wait_days;49.1;giorni;2006
+AGENAS PNLA;2026-08;Sicilia;cardiologia_B_within_target_percent;65.5;%;2006
+AGENAS PNLA;2026-08;Sicilia;cardiologia_B_accepted_within_target_percent;41.7;%;2006
+AGENAS PNLA;2026-08;Sardegna;cardiologia_B_mean_first_available_days;7.1;giorni;472
+AGENAS PNLA;2026-08;Sardegna;cardiologia_B_mean_accepted_wait_days;9.1;giorni;472
+AGENAS PNLA;2026-08;Sardegna;cardiologia_B_within_target_percent;98.7;%;472
+AGENAS PNLA;2026-08;Sardegna;cardiologia_B_accepted_within_target_percent;98.5;%;472
+AGENAS DM 77, fig. 6;2026-06-30;Italia;case_meetings;72;%;1470
+AGENAS DM 77, fig. 6;2026-06-30;Italia;shared_record;56;%;1470
+AGENAS DM 77, fig. 6;2026-06-30;Italia;shared_calendar;44;%;1470
+Regione Lazio, SIES;2024-06/2025-05;Policlinico Tor Vergata;triage_to_visit;132.7;minuti;45452
+Regione Lazio, SIES;2024-06/2025-05;Policlinico Tor Vergata;visit_to_discharge;937.8;minuti;45452
+Regione Lazio, SIES;2024-06/2025-05;Policlinico Tor Vergata;visit_to_admission;2377.1;minuti;9562
