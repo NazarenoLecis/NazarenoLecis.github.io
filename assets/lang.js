@@ -6,6 +6,7 @@
   var originalText = new WeakMap();
   var originalTitle = document.title;
   var articlePages = {
+    "/articoli/riforma-sanitaria.html": "/en/articoli/riforma-sanitaria.html",
     "/articoli/calendario-scolastico-vacanze-estive.html": "/en/articoli/calendario-scolastico-vacanze-estive.html",
     "/articoli/occupazione-salari-laureati-almalaurea.html": "/en/articoli/occupazione-salari-laureati-almalaurea.html"
   };
@@ -25,6 +26,10 @@
     }
   };
   var text = {
+    "Quanto costerebbe riformare la sanità italiana?": "How much would it cost to reform healthcare in Italy?",
+    "Poliambulatori, assistenza a casa e assicurazione integrativa. Simula i costi per Stato, imprese e famiglie.": "Local clinics, home care and supplementary insurance. Estimate the cost to government, employers and households.",
+    "8 dicembre 2026": "8 December 2026",
+    "Quanto costerebbe riformare la sanità? Leggi l’articolo e prova il simulatore": "How much would healthcare reform cost? Read the article and try the simulator",
     "Articoli": "Articles",
     "Leggi gli articoli": "Read the articles",
     "Dashboard": "Dashboard",
