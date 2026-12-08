@@ -6,6 +6,7 @@
   var originalText = new WeakMap();
   var originalTitle = document.title;
   var articlePages = {
+    "/dashboard/riforma-sanitaria/": "/en/dashboard/riforma-sanitaria/",
     "/articoli/riforma-sanitaria.html": "/en/articoli/riforma-sanitaria.html",
     "/articoli/calendario-scolastico-vacanze-estive.html": "/en/articoli/calendario-scolastico-vacanze-estive.html",
     "/articoli/occupazione-salari-laureati-almalaurea.html": "/en/articoli/occupazione-salari-laureati-almalaurea.html"
@@ -26,6 +27,9 @@
     }
   };
   var text = {
+    "Riforma della sanità": "Healthcare reform",
+    "Apri la dashboard Riforma della sanità": "Open the Healthcare reform dashboard",
+    "Le proposte di Nazareno Lecis. Simula costi, personale, assistenza domiciliare e rimborsi assicurativi.": "Nazareno Lecis’s proposals. Model costs, staffing, home care and insurance reimbursement.",
     "Quanto costerebbe riformare la sanità italiana?": "How much would it cost to reform healthcare in Italy?",
     "Poliambulatori, assistenza a casa e assicurazione integrativa. Simula i costi per Stato, imprese e famiglie.": "Local clinics, home care and supplementary insurance. Estimate the cost to government, employers and households.",
     "8 dicembre 2026": "8 December 2026",
@@ -3725,11 +3729,16 @@
   }
 
   function canTranslateCurrentPage() {
+    if (normalisedPathname().endsWith("/dashboard/riforma-sanitaria/index.html")) return false;
     return isStaticPage() || isDashboardPage();
   }
 
+  function localisedPagePath(path) {
+    return path.replace(/(\/dashboard\/riforma-sanitaria\/)index\.html$/, "$1");
+  }
+
   function currentArticleTarget(language) {
-    var path = window.location.pathname;
+    var path = localisedPagePath(window.location.pathname);
     var italian = Object.keys(articlePages).find(function (item) {
       return path.endsWith(item);
     });
@@ -3753,7 +3762,7 @@
     }
     if (url.origin !== window.location.origin) return originalHref;
 
-    var path = url.pathname;
+    var path = localisedPagePath(url.pathname);
     var italian = Object.keys(articlePages).find(function (item) {
       return path.endsWith(item);
     });

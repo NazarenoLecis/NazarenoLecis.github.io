@@ -55,6 +55,10 @@
   }
 
   function note(indicator) {
+    if (indicator.domain === "community" && indicator.latestDM77) {
+      return t("Rilevazioni al 31 dicembre 2025 e al 30 giugno 2026. AGENAS include le strutture CIS ed extra-CIS. I servizi attivi sono quelli dichiarati nell’ultima rilevazione del periodo selezionato.",
+               "Observations on 31 December 2025 and 30 June 2026. AGENAS includes CIS and extra-CIS sites. Services refer to the last observation of the selected period.");
+    }
     if (!english()) return indicator.note;
     var notes = {
       expenditure: "Public expenditure, total expenditure and government/compulsory financing schemes have different definitions. PPP international dollars are at current prices. Dividing overall public expenditure by the population aged 65+ is demographic normalisation, not actual expenditure on older people. The 2000=100 index is not real growth. Real euro expenditure uses 2015 prices. Numerator and denominator refer to the same year.",
@@ -98,10 +102,16 @@
     var sourceLine = element("span", "dashboard-credit-source");
     sourceLine.appendChild(element("strong", "", t("Fonte: ", "Source: ")));
     var anchor = element("a", "", indicator.source.indexOf("fse") === 0 ? "Ministero della Salute / DTD, FSE" : indicator.source === "ons_2025" ? "Osservatorio Nazionale Screening" : indicator.source === "dm77_2025" ? "AGENAS DM 77" : indicator.source === "pne_concentration" ? "AGENAS PNE 2025" : indicator.source === "nsg_core_2024" ? "Ministero della Salute, NSG" : indicator.source.indexOf("SH.") === 0 ? "WHO GHED / World Bank" : "Eurostat");
-    anchor.href = indicator.source_url;
+    anchor.href = indicator.latestDM77 && card.state.year !== "2025" ? indicator.latestDM77 : indicator.source_url;
     anchor.target = "_blank";
     anchor.rel = "noopener";
     sourceLine.appendChild(anchor);
+    if (indicator.latestDM77 && card.state.view === "series" && card.state.year !== "2025") {
+      var prior = element("a", "", "2025");
+      prior.href = indicator.source_url;
+      sourceLine.appendChild(document.createTextNode(" 2026 / "));
+      sourceLine.appendChild(prior);
+    }
     sourceLine.appendChild(document.createTextNode(t(". Elaborazione di Nazareno Lecis.", ". Processing by Nazareno Lecis.")));
     card.credit.appendChild(sourceLine);
     card.credit.appendChild(element("br"));
@@ -234,11 +244,40 @@
     return fetch(urls[index], {cache:"no-cache",signal:controller.signal}).then(function (response) { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); }).finally(function () { clearTimeout(timeout); }).catch(function (error) { if (index + 1 < urls.length) return load(urls,index+1); throw error; });
   }
 
+  function appendCommunityRelease(payload, release) {
+    if (!release || release.period !== "2026-06-30" || release.community.length !== 22) return;
+    if (payload.rows.some(function (r) { return r.metric === "community_full" && r.year >= 2026; })) return;
+    var fields = {community_planned:"planned", community_any_service:"any", community_full:"full",
+                  community_hospital_active:"hospitals", community_hospital_beds:"beds"};
+    var additions = [];
+    Object.keys(fields).forEach(function (metric) {
+      var baseline = payload.rows.filter(function (r) { return r.metric === metric && r.year === 2025; });
+      var column = fields[metric];
+      baseline.forEach(function (r) {
+        var item = release.community.find(function (area) { return area.geo === r.geo; });
+        if (!item || item.prior[column] !== r.value || !Number.isInteger(item[column])) return;
+        additions.push({metric:metric, geo:r.geo, territory:r.territory, territory_en:r.territory_en,
+          year:2026, period:release.period, value:item[column], numerator:item[column], denominator:null,
+          source:"dm77_2026_h1", extracted_at:release.version});
+      });
+    });
+    if (additions.length !== 110) return;
+    payload.rows.push.apply(payload.rows, additions);
+    payload.indicators.filter(function (i) { return fields[i.id]; }).forEach(function (indicator) {
+      indicator.period = [2025, 2026];
+      indicator.latestDM77 = release.sources.report.url;
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     renderSectionNames();
     var urls = ["https://data.nazarenolecis.com/sanita-italia/health-system.json?v=20261010", "../../data/sanita-italia/health-system.json?v=20261010"];
     if (location.hostname === "localhost" || location.hostname === "127.0.0.1") urls.reverse();
-    load(urls,0).then(function (payload) {
+    var extra = "sanita-italia/riforma-sanitaria-evidenze-v1.json";
+    var evidence = load(["../../data/" + extra, "https://data.nazarenolecis.com/" + extra], 0).catch(function () { return null; });
+    Promise.all([load(urls, 0), evidence]).then(function (responses) {
+      var payload = responses[0];
+      appendCommunityRelease(payload, responses[1]);
       dataset = payload;
       definitions.forEach(makeCard);
       window.dispatchEvent(new CustomEvent("sanita-extra-data-ready", {detail:payload}));

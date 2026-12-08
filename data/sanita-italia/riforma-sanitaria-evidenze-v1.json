@@ -1,0 +1,435 @@
+{
+  "version": "2026-12-08",
+  "period": "2026-06-30",
+  "priorPeriod": "2025-12-31",
+  "community": [
+    {
+      "geo": "Abruzzo",
+      "planned": 45,
+      "any": 40,
+      "full": 40,
+      "hospitals": 11,
+      "beds": 280,
+      "palliative": 9,
+      "standard": 71,
+      "prior": {
+        "planned": 42,
+        "any": 2,
+        "full": 1,
+        "hospitals": 6,
+        "beds": 103
+      }
+    },
+    {
+      "geo": "Basilicata",
+      "planned": 19,
+      "any": 15,
+      "full": 15,
+      "hospitals": 4,
+      "beds": 75,
+      "palliative": 6,
+      "standard": 100,
+      "prior": {
+        "planned": 19,
+        "any": 0,
+        "full": 0,
+        "hospitals": 0,
+        "beds": 0
+      }
+    },
+    {
+      "geo": "Calabria",
+      "planned": 78,
+      "any": 51,
+      "full": 49,
+      "hospitals": 12,
+      "beds": 192,
+      "palliative": 6,
+      "standard": 33,
+      "prior": {
+        "planned": 63,
+        "any": 2,
+        "full": 0,
+        "hospitals": 1,
+        "beds": 10
+      }
+    },
+    {
+      "geo": "Campania",
+      "planned": 177,
+      "any": 136,
+      "full": 136,
+      "hospitals": 26,
+      "beds": 467,
+      "palliative": 45,
+      "standard": 81,
+      "prior": {
+        "planned": 168,
+        "any": 39,
+        "full": 0,
+        "hospitals": 1,
+        "beds": 10
+      }
+    },
+    {
+      "geo": "Emilia-Romagna",
+      "planned": 184,
+      "any": 166,
+      "full": 86,
+      "hospitals": 38,
+      "beds": 662,
+      "palliative": 44,
+      "standard": 98,
+      "prior": {
+        "planned": 187,
+        "any": 143,
+        "full": 15,
+        "hospitals": 24,
+        "beds": 377
+      }
+    },
+    {
+      "geo": "Friuli-Venezia Giulia",
+      "planned": 32,
+      "any": 31,
+      "full": 24,
+      "hospitals": 10,
+      "beds": 218,
+      "palliative": 15,
+      "standard": 100,
+      "prior": {
+        "planned": 32,
+        "any": 30,
+        "full": 0,
+        "hospitals": 5,
+        "beds": 124
+      }
+    },
+    {
+      "geo": "Lazio",
+      "planned": 143,
+      "any": 129,
+      "full": 122,
+      "hospitals": 33,
+      "beds": 619,
+      "palliative": 138,
+      "standard": 100,
+      "prior": {
+        "planned": 145,
+        "any": 96,
+        "full": 6,
+        "hospitals": 3,
+        "beds": 45
+      }
+    },
+    {
+      "geo": "Liguria",
+      "planned": 33,
+      "any": 32,
+      "full": 32,
+      "hospitals": 10,
+      "beds": 180,
+      "palliative": 25,
+      "standard": 100,
+      "prior": {
+        "planned": 34,
+        "any": 22,
+        "full": 4,
+        "hospitals": 2,
+        "beds": 29
+      }
+    },
+    {
+      "geo": "Lombardia",
+      "planned": 212,
+      "any": 197,
+      "full": 189,
+      "hospitals": 62,
+      "beds": 1170,
+      "palliative": 911,
+      "standard": 100,
+      "prior": {
+        "planned": 207,
+        "any": 150,
+        "full": 22,
+        "hospitals": 30,
+        "beds": 444
+      }
+    },
+    {
+      "geo": "Marche",
+      "planned": 46,
+      "any": 44,
+      "full": 29,
+      "hospitals": 7,
+      "beds": 135,
+      "palliative": 25,
+      "standard": 100,
+      "prior": {
+        "planned": 46,
+        "any": 43,
+        "full": 1,
+        "hospitals": 0,
+        "beds": 0
+      }
+    },
+    {
+      "geo": "Molise",
+      "planned": 13,
+      "any": 5,
+      "full": 5,
+      "hospitals": 2,
+      "beds": 35,
+      "palliative": 1,
+      "standard": 35,
+      "prior": {
+        "planned": 13,
+        "any": 2,
+        "full": 2,
+        "hospitals": 2,
+        "beds": 35
+      }
+    },
+    {
+      "geo": "P.A. Bolzano",
+      "planned": 12,
+      "any": 7,
+      "full": 7,
+      "hospitals": 2,
+      "beds": 30,
+      "palliative": 9,
+      "standard": 100,
+      "prior": {
+        "planned": 12,
+        "any": 0,
+        "full": 0,
+        "hospitals": 0,
+        "beds": 0
+      }
+    },
+    {
+      "geo": "P.A. Trento",
+      "planned": 13,
+      "any": 12,
+      "full": 12,
+      "hospitals": 4,
+      "beds": 66,
+      "palliative": 3,
+      "standard": 55,
+      "prior": {
+        "planned": 13,
+        "any": 5,
+        "full": 0,
+        "hospitals": 3,
+        "beds": 43
+      }
+    },
+    {
+      "geo": "Piemonte",
+      "planned": 103,
+      "any": 86,
+      "full": 80,
+      "hospitals": 22,
+      "beds": 408,
+      "palliative": 32,
+      "standard": 75,
+      "prior": {
+        "planned": 96,
+        "any": 36,
+        "full": 5,
+        "hospitals": 1,
+        "beds": 24
+      }
+    },
+    {
+      "geo": "Puglia",
+      "planned": 161,
+      "any": 68,
+      "full": 67,
+      "hospitals": 8,
+      "beds": 115,
+      "palliative": 84,
+      "standard": 100,
+      "prior": {
+        "planned": 121,
+        "any": 3,
+        "full": 0,
+        "hospitals": 7,
+        "beds": 92
+      }
+    },
+    {
+      "geo": "Sardegna",
+      "planned": 91,
+      "any": 67,
+      "full": 67,
+      "hospitals": 18,
+      "beds": 311,
+      "palliative": 13,
+      "standard": 84,
+      "prior": {
+        "planned": 79,
+        "any": 41,
+        "full": 0,
+        "hospitals": 2,
+        "beds": 30
+      }
+    },
+    {
+      "geo": "Sicilia",
+      "planned": 153,
+      "any": 144,
+      "full": 125,
+      "hospitals": 30,
+      "beds": 469,
+      "palliative": 132,
+      "standard": 100,
+      "prior": {
+        "planned": 154,
+        "any": 12,
+        "full": 2,
+        "hospitals": 4,
+        "beds": 48
+      }
+    },
+    {
+      "geo": "Toscana",
+      "planned": 156,
+      "any": 116,
+      "full": 74,
+      "hospitals": 29,
+      "beds": 603,
+      "palliative": 26,
+      "standard": 71,
+      "prior": {
+        "planned": 159,
+        "any": 79,
+        "full": 2,
+        "hospitals": 17,
+        "beds": 379
+      }
+    },
+    {
+      "geo": "Umbria",
+      "planned": 25,
+      "any": 20,
+      "full": 20,
+      "hospitals": 11,
+      "beds": 212,
+      "palliative": 12,
+      "standard": 100,
+      "prior": {
+        "planned": 22,
+        "any": 8,
+        "full": 2,
+        "hospitals": 8,
+        "beds": 156
+      }
+    },
+    {
+      "geo": "Valle d'Aosta",
+      "planned": 4,
+      "any": 4,
+      "full": 4,
+      "hospitals": 1,
+      "beds": 20,
+      "palliative": 2,
+      "standard": 100,
+      "prior": {
+        "planned": 4,
+        "any": 4,
+        "full": 1,
+        "hospitals": 0,
+        "beds": 0
+      }
+    },
+    {
+      "geo": "Veneto",
+      "planned": 102,
+      "any": 100,
+      "full": 100,
+      "hospitals": 62,
+      "beds": 1230,
+      "palliative": 48,
+      "standard": 99,
+      "prior": {
+        "planned": 99,
+        "any": 64,
+        "full": 3,
+        "hospitals": 47,
+        "beds": 972
+      }
+    },
+    {
+      "geo": "Italia",
+      "planned": 1802,
+      "any": 1470,
+      "full": 1283,
+      "hospitals": 402,
+      "beds": 7497,
+      "palliative": 1586,
+      "standard": 86,
+      "prior": {
+        "planned": 1715,
+        "any": 781,
+        "full": 66,
+        "hospitals": 163,
+        "beds": 2921
+      }
+    }
+  ],
+  "home65": {
+    "2019": 640969,
+    "2020": 645898,
+    "2021": 663729,
+    "2022": 839483,
+    "2023": 1175351,
+    "2024": 1546443,
+    "2025": 1625785
+  },
+  "nurses": {
+    "2022": 6.8106,
+    "2023": 6.8269,
+    "2024": 6.916
+  },
+  "waiting": {
+    "first": {
+      "2025": 76.9,
+      "2026": 78.6
+    },
+    "diagnostics": {
+      "2025": 83.3,
+      "2026": 85.0
+    }
+  },
+  "breast150": {
+    "2019": 76,
+    "2024": 85,
+    "2025": 89
+  },
+  "sources": {
+    "report": {
+      "url": "https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf",
+      "sha256": "b06152c8a09cf7a9ddf710a72e5c4d25e116a1045cf2e5474e500540695e3edc",
+      "reference": "DM 77/2022, I semestre 2026, tabelle 1, 7, 8, 11 e figura 19"
+    },
+    "attese": {
+      "url": "https://www.agenas.gov.it/images/2026/Bollettino_LA_numero_1.pdf",
+      "sha256": "ff0ad8ae6df6630d2bbc79cddeeeb3875159cc0569e2c936cfb4c3227aeb4022",
+      "reference": "PNLA, Bollettino 1, pp. 2, 5–6, gennaio-settembre 2025 e 2026"
+    },
+    "pne": {
+      "url": "https://pne.agenas.it/assets/documentation/report/agenas_pne_report_2026.pdf",
+      "sha256": "c121fe74be9f93d5bb2def78e063a7282868111c1888a83373c6b01683804fde",
+      "reference": "PNE 2026, figura 22, chirurgia del tumore maligno della mammella"
+    },
+    "prior": {
+      "url": "https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf",
+      "reference": "dm77_2025"
+    },
+    "nurses": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?lang=EN&sinceTimePeriod=2000&geo=IT&unit=P_HTHAB",
+      "reference": "hlth_rs_prs2"
+    }
+  }
+}

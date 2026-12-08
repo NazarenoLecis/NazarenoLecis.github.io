@@ -1,0 +1,282 @@
+﻿indicatore;territorio;periodo;valore;unita;fonte
+community_planned;Abruzzo;2025-12-31;42;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;Abruzzo;2026-06-30;45;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;Abruzzo;2025-12-31;2;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;Abruzzo;2026-06-30;40;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;Abruzzo;2025-12-31;1;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;Abruzzo;2026-06-30;40;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;Abruzzo;2025-12-31;6;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;Abruzzo;2026-06-30;11;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;Abruzzo;2025-12-31;103;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;Abruzzo;2026-06-30;280;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;Abruzzo;2026-06-30;9;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;Abruzzo;2026-06-30;71;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_planned;Basilicata;2025-12-31;19;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;Basilicata;2026-06-30;19;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;Basilicata;2025-12-31;0;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;Basilicata;2026-06-30;15;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;Basilicata;2025-12-31;0;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;Basilicata;2026-06-30;15;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;Basilicata;2025-12-31;0;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;Basilicata;2026-06-30;4;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;Basilicata;2025-12-31;0;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;Basilicata;2026-06-30;75;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;Basilicata;2026-06-30;6;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;Basilicata;2026-06-30;100;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_planned;Calabria;2025-12-31;63;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;Calabria;2026-06-30;78;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;Calabria;2025-12-31;2;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;Calabria;2026-06-30;51;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;Calabria;2025-12-31;0;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;Calabria;2026-06-30;49;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;Calabria;2025-12-31;1;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;Calabria;2026-06-30;12;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;Calabria;2025-12-31;10;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;Calabria;2026-06-30;192;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;Calabria;2026-06-30;6;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;Calabria;2026-06-30;33;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_planned;Campania;2025-12-31;168;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;Campania;2026-06-30;177;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;Campania;2025-12-31;39;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;Campania;2026-06-30;136;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;Campania;2025-12-31;0;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;Campania;2026-06-30;136;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;Campania;2025-12-31;1;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;Campania;2026-06-30;26;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;Campania;2025-12-31;10;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;Campania;2026-06-30;467;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;Campania;2026-06-30;45;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;Campania;2026-06-30;81;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_planned;Emilia-Romagna;2025-12-31;187;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;Emilia-Romagna;2026-06-30;184;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;Emilia-Romagna;2025-12-31;143;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;Emilia-Romagna;2026-06-30;166;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;Emilia-Romagna;2025-12-31;15;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;Emilia-Romagna;2026-06-30;86;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;Emilia-Romagna;2025-12-31;24;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;Emilia-Romagna;2026-06-30;38;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;Emilia-Romagna;2025-12-31;377;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;Emilia-Romagna;2026-06-30;662;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;Emilia-Romagna;2026-06-30;44;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;Emilia-Romagna;2026-06-30;98;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_planned;Friuli-Venezia Giulia;2025-12-31;32;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;Friuli-Venezia Giulia;2026-06-30;32;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;Friuli-Venezia Giulia;2025-12-31;30;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;Friuli-Venezia Giulia;2026-06-30;31;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;Friuli-Venezia Giulia;2025-12-31;0;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;Friuli-Venezia Giulia;2026-06-30;24;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;Friuli-Venezia Giulia;2025-12-31;5;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;Friuli-Venezia Giulia;2026-06-30;10;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;Friuli-Venezia Giulia;2025-12-31;124;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;Friuli-Venezia Giulia;2026-06-30;218;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;Friuli-Venezia Giulia;2026-06-30;15;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;Friuli-Venezia Giulia;2026-06-30;100;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_planned;Lazio;2025-12-31;145;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;Lazio;2026-06-30;143;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;Lazio;2025-12-31;96;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;Lazio;2026-06-30;129;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;Lazio;2025-12-31;6;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;Lazio;2026-06-30;122;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;Lazio;2025-12-31;3;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;Lazio;2026-06-30;33;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;Lazio;2025-12-31;45;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;Lazio;2026-06-30;619;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;Lazio;2026-06-30;138;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;Lazio;2026-06-30;100;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_planned;Liguria;2025-12-31;34;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;Liguria;2026-06-30;33;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;Liguria;2025-12-31;22;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;Liguria;2026-06-30;32;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;Liguria;2025-12-31;4;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;Liguria;2026-06-30;32;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;Liguria;2025-12-31;2;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;Liguria;2026-06-30;10;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;Liguria;2025-12-31;29;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;Liguria;2026-06-30;180;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;Liguria;2026-06-30;25;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;Liguria;2026-06-30;100;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_planned;Lombardia;2025-12-31;207;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;Lombardia;2026-06-30;212;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;Lombardia;2025-12-31;150;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;Lombardia;2026-06-30;197;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;Lombardia;2025-12-31;22;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;Lombardia;2026-06-30;189;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;Lombardia;2025-12-31;30;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;Lombardia;2026-06-30;62;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;Lombardia;2025-12-31;444;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;Lombardia;2026-06-30;1170;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;Lombardia;2026-06-30;911;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;Lombardia;2026-06-30;100;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_planned;Marche;2025-12-31;46;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;Marche;2026-06-30;46;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;Marche;2025-12-31;43;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;Marche;2026-06-30;44;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;Marche;2025-12-31;1;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;Marche;2026-06-30;29;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;Marche;2025-12-31;0;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;Marche;2026-06-30;7;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;Marche;2025-12-31;0;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;Marche;2026-06-30;135;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;Marche;2026-06-30;25;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;Marche;2026-06-30;100;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_planned;Molise;2025-12-31;13;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;Molise;2026-06-30;13;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;Molise;2025-12-31;2;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;Molise;2026-06-30;5;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;Molise;2025-12-31;2;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;Molise;2026-06-30;5;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;Molise;2025-12-31;2;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;Molise;2026-06-30;2;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;Molise;2025-12-31;35;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;Molise;2026-06-30;35;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;Molise;2026-06-30;1;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;Molise;2026-06-30;35;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_planned;P.A. Bolzano;2025-12-31;12;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;P.A. Bolzano;2026-06-30;12;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;P.A. Bolzano;2025-12-31;0;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;P.A. Bolzano;2026-06-30;7;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;P.A. Bolzano;2025-12-31;0;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;P.A. Bolzano;2026-06-30;7;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;P.A. Bolzano;2025-12-31;0;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;P.A. Bolzano;2026-06-30;2;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;P.A. Bolzano;2025-12-31;0;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;P.A. Bolzano;2026-06-30;30;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;P.A. Bolzano;2026-06-30;9;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;P.A. Bolzano;2026-06-30;100;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_planned;P.A. Trento;2025-12-31;13;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;P.A. Trento;2026-06-30;13;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;P.A. Trento;2025-12-31;5;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;P.A. Trento;2026-06-30;12;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;P.A. Trento;2025-12-31;0;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;P.A. Trento;2026-06-30;12;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;P.A. Trento;2025-12-31;3;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;P.A. Trento;2026-06-30;4;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;P.A. Trento;2025-12-31;43;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;P.A. Trento;2026-06-30;66;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;P.A. Trento;2026-06-30;3;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;P.A. Trento;2026-06-30;55;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_planned;Piemonte;2025-12-31;96;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;Piemonte;2026-06-30;103;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;Piemonte;2025-12-31;36;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;Piemonte;2026-06-30;86;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;Piemonte;2025-12-31;5;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;Piemonte;2026-06-30;80;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;Piemonte;2025-12-31;1;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;Piemonte;2026-06-30;22;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;Piemonte;2025-12-31;24;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;Piemonte;2026-06-30;408;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;Piemonte;2026-06-30;32;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;Piemonte;2026-06-30;75;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_planned;Puglia;2025-12-31;121;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;Puglia;2026-06-30;161;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;Puglia;2025-12-31;3;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;Puglia;2026-06-30;68;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;Puglia;2025-12-31;0;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;Puglia;2026-06-30;67;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;Puglia;2025-12-31;7;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;Puglia;2026-06-30;8;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;Puglia;2025-12-31;92;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;Puglia;2026-06-30;115;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;Puglia;2026-06-30;84;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;Puglia;2026-06-30;100;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_planned;Sardegna;2025-12-31;79;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;Sardegna;2026-06-30;91;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;Sardegna;2025-12-31;41;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;Sardegna;2026-06-30;67;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;Sardegna;2025-12-31;0;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;Sardegna;2026-06-30;67;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;Sardegna;2025-12-31;2;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;Sardegna;2026-06-30;18;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;Sardegna;2025-12-31;30;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;Sardegna;2026-06-30;311;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;Sardegna;2026-06-30;13;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;Sardegna;2026-06-30;84;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_planned;Sicilia;2025-12-31;154;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;Sicilia;2026-06-30;153;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;Sicilia;2025-12-31;12;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;Sicilia;2026-06-30;144;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;Sicilia;2025-12-31;2;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;Sicilia;2026-06-30;125;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;Sicilia;2025-12-31;4;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;Sicilia;2026-06-30;30;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;Sicilia;2025-12-31;48;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;Sicilia;2026-06-30;469;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;Sicilia;2026-06-30;132;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;Sicilia;2026-06-30;100;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_planned;Toscana;2025-12-31;159;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;Toscana;2026-06-30;156;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;Toscana;2025-12-31;79;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;Toscana;2026-06-30;116;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;Toscana;2025-12-31;2;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;Toscana;2026-06-30;74;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;Toscana;2025-12-31;17;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;Toscana;2026-06-30;29;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;Toscana;2025-12-31;379;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;Toscana;2026-06-30;603;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;Toscana;2026-06-30;26;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;Toscana;2026-06-30;71;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_planned;Umbria;2025-12-31;22;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;Umbria;2026-06-30;25;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;Umbria;2025-12-31;8;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;Umbria;2026-06-30;20;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;Umbria;2025-12-31;2;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;Umbria;2026-06-30;20;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;Umbria;2025-12-31;8;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;Umbria;2026-06-30;11;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;Umbria;2025-12-31;156;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;Umbria;2026-06-30;212;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;Umbria;2026-06-30;12;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;Umbria;2026-06-30;100;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_planned;Valle d'Aosta;2025-12-31;4;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;Valle d'Aosta;2026-06-30;4;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;Valle d'Aosta;2025-12-31;4;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;Valle d'Aosta;2026-06-30;4;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;Valle d'Aosta;2025-12-31;1;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;Valle d'Aosta;2026-06-30;4;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;Valle d'Aosta;2025-12-31;0;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;Valle d'Aosta;2026-06-30;1;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;Valle d'Aosta;2025-12-31;0;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;Valle d'Aosta;2026-06-30;20;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;Valle d'Aosta;2026-06-30;2;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;Valle d'Aosta;2026-06-30;100;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_planned;Veneto;2025-12-31;99;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;Veneto;2026-06-30;102;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;Veneto;2025-12-31;64;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;Veneto;2026-06-30;100;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;Veneto;2025-12-31;3;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;Veneto;2026-06-30;100;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;Veneto;2025-12-31;47;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;Veneto;2026-06-30;62;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;Veneto;2025-12-31;972;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;Veneto;2026-06-30;1230;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;Veneto;2026-06-30;48;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;Veneto;2026-06-30;99;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_planned;Italia;2025-12-31;1715;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_planned;Italia;2026-06-30;1802;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_any_service;Italia;2025-12-31;781;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_any_service;Italia;2026-06-30;1470;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_full;Italia;2025-12-31;66;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_full;Italia;2026-06-30;1283;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_active;Italia;2025-12-31;163;strutture;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_active;Italia;2026-06-30;402;strutture;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+community_hospital_beds;Italia;2025-12-31;2921;posti letto;https://www.agenas.gov.it/images/Report_Nazionale_DM77_II_semestre_2025_-_080426.pdf
+community_hospital_beds;Italia;2026-06-30;7497;posti letto;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom;Italia;2026-06-30;1586;unità;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+ucp_dom_standard;Italia;2026-06-30;86;% dello standard;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+home65;Italia;2019;640969;assistiti 65+;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+home65;Italia;2020;645898;assistiti 65+;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+home65;Italia;2021;663729;assistiti 65+;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+home65;Italia;2022;839483;assistiti 65+;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+home65;Italia;2023;1175351;assistiti 65+;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+home65;Italia;2024;1546443;assistiti 65+;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+home65;Italia;2025;1625785;assistiti 65+;https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf
+nurses;Italia;2022;6,8106;per 1.000 abitanti;https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?lang=EN&sinceTimePeriod=2000&geo=IT&unit=P_HTHAB
+nurses;Italia;2023;6,8269;per 1.000 abitanti;https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?lang=EN&sinceTimePeriod=2000&geo=IT&unit=P_HTHAB
+nurses;Italia;2024;6,916;per 1.000 abitanti;https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/hlth_rs_prs2?lang=EN&sinceTimePeriod=2000&geo=IT&unit=P_HTHAB
+breast150;Italia;2019;76;% interventi in centri con almeno 150 interventi;https://pne.agenas.it/assets/documentation/report/agenas_pne_report_2026.pdf
+breast150;Italia;2024;85;% interventi in centri con almeno 150 interventi;https://pne.agenas.it/assets/documentation/report/agenas_pne_report_2026.pdf
+breast150;Italia;2025;89;% interventi in centri con almeno 150 interventi;https://pne.agenas.it/assets/documentation/report/agenas_pne_report_2026.pdf
+first;Italia;2025-01/2025-09;76,9;% prenotazioni nei tempi;https://www.agenas.gov.it/images/2026/Bollettino_LA_numero_1.pdf
+first;Italia;2026-01/2026-09;78,6;% prenotazioni nei tempi;https://www.agenas.gov.it/images/2026/Bollettino_LA_numero_1.pdf
+diagnostics;Italia;2025-01/2025-09;83,3;% prenotazioni nei tempi;https://www.agenas.gov.it/images/2026/Bollettino_LA_numero_1.pdf
+diagnostics;Italia;2026-01/2026-09;85,0;% prenotazioni nei tempi;https://www.agenas.gov.it/images/2026/Bollettino_LA_numero_1.pdf

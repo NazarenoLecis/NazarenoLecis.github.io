@@ -151,6 +151,8 @@ function init(data) {
   const error = root.querySelector('#rs-error');
   const exportButton = root.querySelector('[data-do="csv"]');
   const reference = scenario(data);
+  const referenceBudget = simulate(data, reference).budget;
+  const difference = root.querySelector('[data-difference]');
   let values = { ...reference };
   let result;
   // Carry the current selection across the site's native IT / EN page switch.
@@ -173,6 +175,12 @@ function init(data) {
     if (invalid) return;
     values = Object.fromEntries(Object.entries(fields).map(([k, f]) => [k, f.valueAsNumber]));
     result = simulate(data, values);
+    if (difference) {
+      const delta = result.budget - referenceBudget;
+      const amount = fmt(Math.abs(delta));
+      const sign = Math.abs(delta) < .05 ? '' : delta < 0 ? '−' : '+';
+      difference.textContent = sign + t(amount + ' mln €', '€' + amount + 'm');
+    }
     for (const node of outputs) {
       node.textContent = fmtValue(result[node.dataset.value], node.dataset.format);
     }
@@ -233,14 +241,17 @@ function init(data) {
     if (k === 'csv') download(data, values, result);
     else if (k === 'savings') set(data.savingsExample);
     else if (k === 'zero') set({ bedDays: 0, edVisits: 0, duplicates: 0, extraHours: 0 });
+    else if (k === 'staffFull') set({ staffed: 1283 });
+    else if (k === 'staffAll') set({ staffed: data.observed.plannedClinics });
     else if (k === 'nohome') set({ users: 0 });
     else if (k === 'home') set(Object.fromEntries(Object.entries(reference)
       .filter(([id]) => data.parameters[id].group === 'home')));
     else set(scenario(data, +k));
   }));
   document.addEventListener('click', e => {
-    const target = e.target.closest('.language-switch button')?.dataset.lang;
-    if (!target || target === lang) return;
+    const switchingPage = e.target.closest('[data-reform-link]');
+    const target = switchingPage ? lang : e.target.closest('.language-switch button')?.dataset.lang;
+    if (!target || (!switchingPage && target === lang)) return;
     try { sessionStorage.setItem(storageKey, JSON.stringify({values, lang: target, time: Date.now()})); } catch {}
   }, true);
   set(values);
