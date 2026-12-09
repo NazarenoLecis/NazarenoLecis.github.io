@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { scenario, simulate } from '../assets/riforma-sanitaria-model.js';
 
-const file = new URL('../data/sanita-italia/riforma-sanitaria-v3.json', import.meta.url);
+const file = new URL('../data/sanita-italia/riforma-sanitaria-v4.json', import.meta.url);
 const data = JSON.parse(readFileSync(file, 'utf8'));
 const run = (changes = {}, index = 1) => simulate(data, { ...scenario(data, index), ...changes });
 const near = (a, b) => assert.ok(Math.abs(a - b) < 0.00001, a + ' != ' + b);
@@ -11,7 +11,7 @@ const near = (a, b) => assert.ok(Math.abs(a - b) < 0.00001, a + ' != ' + b);
 test('three scenarios include home care and residential cover (EUR millions)', () => {
   const expected = [[5495.711739, 5862.225165, 1617.724], [15528.149444, 16526.863541, 4557.795],
     [40776.107906, 42478.680410, 11760.624]];
-  assert.equal(Object.keys(data.parameters).length, 87);
+  assert.equal(Object.keys(data.parameters).length, 95);
   expected.forEach(([budget, total, start], index) => {
     const z = run({}, index);
     near(z.budget, budget);
@@ -158,4 +158,63 @@ test('residential claims replace private payments and only the premium loading a
   near(run({ltcCap: 0}).premiums, none.premiums);
   near(run({tax: 100}).ltcEmployeeMonth, 0);
   near(run({lossRatio: 100}).total, run({lossRatio: 100, ltcUsers: 0}).total);
+});
+
+test('recognition fills vacancies and reduces full degrees without changing ongoing payroll', () => {
+  const base = run();
+  const recognised = run({recognisedNurses: 1000, bridgeSetup: 2});
+  assert.equal(recognised.recognisedUsed, 1000);
+  assert.equal(recognised.nurseHires, base.nurseHires);
+  assert.equal(recognised.nurseGap, base.nurseGap - 1000);
+  assert.equal(recognised.fewerEntrants, 1250);
+  assert.equal(recognised.nurseIntake, base.nurseIntake - 1250);
+  near(recognised.budget, base.budget);
+  near(recognised.start - base.start, 2 + recognised.nurseTraining - base.nurseTraining);
+  const remaining = run({qualifiedNurses: base.nurseHires - 1, recognisedNurses: 90000});
+  assert.equal(remaining.recognisedUsed, 1);
+  assert.equal(remaining.nurseReady, base.nurseHires);
+  assert.equal(remaining.nurseIntake, 0);
+});
+
+test('record keeping, assigned tasks and supervision share only actual scheduled reviews', () => {
+  const base = run();
+  const values = {reviewCases: 100000, digitalMinutes: 3, aideMinutes: 4, supervisionMinutes: 1};
+  const allForCare = run(values);
+  const mixed = run({...values, rosterShare: 50});
+  near(mixed.recordsHours, 5000);
+  near(mixed.aideHours, 400000 / 60);
+  near(mixed.supervisionHours, 100000 / 60);
+  near(mixed.netNurseHours, 10000);
+  near(mixed.rosterHours, 5000);
+  near(mixed.patientHours, 5000);
+  near(allForCare.patientHours, 10000);
+  near(allForCare.nurses, base.nurses);
+  near(mixed.nurses - base.nurses, -5000 / 1450);
+  near(mixed.aideFte, (400000 / 60) / 1450);
+  near(mixed.aidePayroll, mixed.aideFte * 44000 * 1.15 / 1e6);
+  near(mixed.budget - base.budget, mixed.aidePayroll - 5000 * base.nurseHour / 1e6);
+  near(allForCare.budget - base.budget, allForCare.aidePayroll);
+  near(mixed.assistants, base.assistants);
+  near(mixed.allHome, base.allHome);
+  near(mixed.savings, base.savings);
+  const atCap = run({...values, reviewCases: 10000000});
+  assert.equal(atCap.reviewsUsed, atCap.reviewLimit);
+  assert.equal(atCap.reviewLimit, 7662720);
+  const rework = run({reviewCases: 600, digitalMinutes: -3, supervisionMinutes: 8});
+  near(rework.rosterHours, -30);
+  near(rework.supervisionHours, 0);
+  near(rework.patientHours, 0);
+  near(rework.nurses - base.nurses, 30 / 1450);
+  const supervision = run({reviewCases: 600, aideMinutes: 1, supervisionMinutes: 3});
+  near(supervision.netNurseHours, -20);
+  near(supervision.aideHours, 10);
+  near(run({...values, reviewCases: 0}).aidePayroll, 0);
+});
+
+test('the archived v3 dataset still produces the original headline totals', () => {
+  const old = JSON.parse(readFileSync(new URL('../data/sanita-italia/riforma-sanitaria-v3.json', import.meta.url), 'utf8'));
+  const r = simulate(old, scenario(old));
+  near(r.budget, run().budget);
+  near(r.start, run().start);
+  assert.ok(Object.values(r).every(Number.isFinite));
 });

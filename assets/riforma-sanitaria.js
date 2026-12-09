@@ -1,4 +1,4 @@
-import { scenario, simulate } from './riforma-sanitaria-model.js?v=20261208-6';
+import { scenario, simulate } from './riforma-sanitaria-model.js?v=20261209-1';
 
 const root = document.querySelector('.rs');
 const lang = document.documentElement.lang === 'en' ? 'en' : 'it';
@@ -19,14 +19,14 @@ const groups = {
   savings: t('Risparmi di cassa', 'Cash savings'),
   setup: t('Investimenti e avvio', 'Investment and setup')
 };
-const key = 'sanita-italia/riforma-sanitaria-v3.json';
-const storageKey = 'rs:2026-12-08.3';
+const key = 'sanita-italia/riforma-sanitaria-v4.json';
+const storageKey = 'rs:2026-12-09.4';
 const all = selector => [...root.querySelectorAll(selector)];
 const form = root.querySelector('#rs-fields');
 const status = root.querySelector('#rs-status');
 
 function validate(data) {
-  if (!data.assumptions?.staffCostBasis || data.version !== '2026-12-08.3' || Object.keys(data.parameters).length !== 87) return false;
+  if (!data.assumptions?.staffCostBasis || data.version !== '2026-12-09.4' || Object.keys(data.parameters).length !== 95) return false;
   const inputs = Object.values(data.parameters);
   if (!inputs.every(p => Object.hasOwn(groups, p.group) && p[lang]?.length === 2 &&
       p.values.length === 3 && p.values.every(n => Number.isFinite(n) && n >= p.min && n <= p.max))) return false;
@@ -118,6 +118,17 @@ function download(data, values, result) {
   csv.push([groups.network, t('Infermieri', 'Nurses'), number(result.nurses), 'FTE'],
     [groups.network, t('OSS', 'Care assistants'), number(result.assistants), 'FTE']);
   for (const [id, label, unit] of [
+    ['recognisedUsed', t('Infermieri assunti con qualifica estera riconosciuta','Nurses hired with recognised overseas qualifications'), t('persone','people')],
+    ['fewerEntrants', t('Iscrizioni iniziali in meno grazie a questi assunti','Fewer initial degree entrants due to these hires'), t('iscritti','entrants')],
+    ['reviewsUsed', t('Controlli interessati','Eligible reviews selected'), t('controlli/anno','reviews/year')],
+    ['recordsHours', t('Tempo infermieristico recuperato nella documentazione','Nurse time recovered on records'), 'h'],
+    ['aideHours', t('Ore lavorate dagli assistenti infermieri','Nursing assistant hours'), 'h'],
+    ['supervisionHours', t('Ore infermieristiche aggiuntive per la supervisione','Additional nursing supervision'), 'h'],
+    ['netNurseHours', t('Ore infermieristiche recuperate al netto della supervisione','Net nursing time recovered'), 'h'],
+    ['rosterHours', t('Riduzione delle ore infermieristiche da assumere','Reduction in additional nursing hours to recruit'), 'h'],
+    ['patientHours', t('Tempo infermieristico in più per i pazienti','Extra nurse time with patients'), 'h'],
+    ['aideFte', t('Assistenti infermieri necessari','Nursing assistants required'), 'FTE'],
+    ['aideEmployerCost', t('Assistente infermiere, costo aziendale dopo l’aumento','Nursing assistant, employer cost after pay rise'), t('euro annui a tempo pieno','EUR/year per full-time post')],
     ['ossEmployerCost', t('OSS, costo aziendale dopo l’aumento','Care assistant, employer cost after pay rise'), t('euro annui a tempo pieno','EUR/year per full-time post')],
     ['nurseEmployerCost', t('Infermiere, costo aziendale dopo l’aumento','Nurse, employer cost after pay rise'), t('euro annui a tempo pieno','EUR/year per full-time post')],
     ['ossHour', t('OSS, costo aziendale per ora','Care assistant, hourly employer cost'), t('euro/ora','EUR/hour')],
@@ -290,6 +301,9 @@ function init(data) {
   buttons.forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.do;
     if (k === 'csv') download(data, values, result);
+    else if (k === 'recognitionExample') set({ recognisedNurses: 1000 });
+    else if (k === 'reviewExample') set({ reviewCases: 100000, digitalMinutes: 3, aideMinutes: 4, supervisionMinutes: 1, rosterShare: 50 });
+    else if (k === 'resetReviews') set({ reviewCases: 0, digitalMinutes: 0, aideMinutes: 0, supervisionMinutes: 1, rosterShare: 0 });
     else if (k === 'savings') set(data.savingsExample);
     else if (k === 'zero') set({ bedDays: 0, edVisits: 0, duplicates: 0, extraHours: 0 });
     else if (k === 'staffFull') set({ staffed: 1283 });
