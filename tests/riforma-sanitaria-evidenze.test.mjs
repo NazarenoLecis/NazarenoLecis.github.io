@@ -75,9 +75,10 @@ test('the hospital cost charts reproduce the published CSV in each language', ()
         const labels = [...item.matchAll(/<b>([^<]+)<\/b>/g)].map(match => match[1]);
         assert.deepEqual(labels, [low, median, high].map(x => format.format(Number(x))));
       }
-      const example = page.split('id="esempio-acquisti"')[1].split('</section>')[0];
-      assert.match(example, /data-purchase-result="net">(?:25\.000 €|€25,000)</);
-      assert.doesNotMatch(example, /data-quick|data-value/);
+      const policy = page.split('<section id="efficienza-ospedali"')[1].split('</section>')[0];
+      assert.deepEqual([...policy.matchAll(/<h4 id="ospedali-([^"]+)"/g)].map(match => match[1]),
+        ['acquisti', 'sale', 'dimissioni', 'volumi', 'budget']);
+      assert.doesNotMatch(policy, /<input|<button|data-quick|data-value/);
     }
   }
 });
