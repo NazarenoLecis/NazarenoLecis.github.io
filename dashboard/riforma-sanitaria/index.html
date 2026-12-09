@@ -18,9 +18,9 @@
   <link rel="stylesheet" href="../../assets/base.css">
   <link rel="stylesheet" href="../../assets/layout.css">
   <link rel="stylesheet" href="../../assets/components.css">
-  <link rel="stylesheet" href="../../assets/riforma-sanitaria.css?v=20261208-6">
+  <link rel="stylesheet" href="../../assets/riforma-sanitaria.css?v=20261209-3">
   <script defer src="../../assets/theme.js?v=20261208-riforma"></script>
-  <script defer src="../../assets/riforma-territori.js?v=20261209-2"></script>
+  <script defer src="../../assets/riforma-territori.js?v=20261209-3"></script>
   <script type="module" src="../../assets/riforma-sanitaria.js?v=20261209-1"></script>
 </head>
 <body>
@@ -47,6 +47,7 @@
 <a href="#turni">Personale e domicilio</a>
 <a href="#copertura">Ore a domicilio</a>
 <a href="#formazione">Assunzioni e formazione</a>
+<a href="#efficienza-ospedali">Efficienza degli ospedali</a>
 <a href="#organizzazione-infermieri">Come impiegare il tempo degli infermieri</a>
 <a href="#ccnl">CCNL e stipendi</a>
 <a href="#digitale">Fascicolo e prenotazioni</a>
@@ -290,6 +291,37 @@
 <dl class="rs-lines"><div><dt>Persone con entrambi gli aiuti disponibili ad aderire</dt><dd><span data-value="overlap" data-format="n">225.000</span></dd></div><div><dt>Mesi considerati per persona</dt><dd><span data-value="concurrentMonths" data-format="n">6</span></dd></div><div><dt>Minore assegno per aderente nell’anno</dt><dd><span data-value="perFamily" data-format="euro">0,00</span> €</dd></div><div><dt>Fondi destinati ai servizi, milioni di euro</dt><dd><span data-value="converted" data-format="one">0,0</span></dd></div><div><dt>Spesa pubblica prima della conversione, mld €</dt><dd><span data-value="healthBudget" data-format="bn">15,53</span></dd></div><div><dt>Spesa pubblica aggiuntiva netta, mld €</dt><dd><span data-value="budget" data-format="bn">15,53</span></dd></div></dl>
 <p class="rs-hint">Con una quota del 20% si sposterebbero <span data-value="exampleConverted" data-format="one">148,9</span> milioni l’anno. L’importo riduce la spesa pubblica aggiuntiva e il denaro versato alle famiglie nella stessa misura. Il costo complessivo delle cure rimane invariato. In partenza la quota è zero perché mancano dati sull’adesione.</p>
 <p>Per esempio, se aderiscono 225.000 persone per sei mesi e ciascuna converte il 20% dell’indennità, la famiglia riceve 661,84 euro in meno nell’anno. Nel complesso si potrebbero destinare ai servizi circa 149 milioni. La quota di aderenti è un’ipotesi.</p>
+</section>
+<h2 id="efficienza-ospedali">Efficienza degli ospedali</h2>
+<p>C.R.E.A. Sanità ha analizzato i costi dei ricoveri di 67 strutture pubbliche nel 2022. Fra le sole aziende ospedaliere, il costo massimo era 2,9 volte il minimo. Il punto DRG misura l’attività pesando i ricoveri ordinari per acuti in base alle risorse previste dalle tariffe nazionali. I presidi delle aziende sanitarie locali e gli ospedali privati sono esclusi.</p>
+<figure class="rs-figure rs-hospital-costs" aria-labelledby="titolo-costi-ospedali">
+<div class="rs-figtitle" id="titolo-costi-ospedali">Quanto costa un punto di attività ospedaliera</div>
+<p class="rs-caption">Euro per punto DRG, anno 2022. La linea va dal minimo al massimo, il punto indica la mediana. Tutte le righe usano la stessa scala. Importi arrotondati all’euro.</p>
+<ul><li data-provider="azienda_ospedaliera"><strong>Aziende ospedaliere</strong>
+<div class="rs-cost-track" aria-hidden="true"><i style="left:19.3316%;width:36.9780%"></i><b style="left:31.5244%"></b></div>
+<div class="rs-cost-values"><span>Minimo <b>4.833</b></span><span>Mediana <b>7.881</b></span><span>Massimo <b>14.077</b></span></div></li>
+<li data-provider="policlinico_universitario"><strong>Policlinici universitari</strong>
+<div class="rs-cost-track" aria-hidden="true"><i style="left:23.1756%;width:68.5528%"></i><b style="left:32.1928%"></b></div>
+<div class="rs-cost-values"><span>Minimo <b>5.794</b></span><span>Mediana <b>8.048</b></span><span>Massimo <b>22.932</b></span></div></li>
+<li data-provider="irccs_pubblico"><strong>Istituti pubblici di ricovero e cura a carattere scientifico (IRCCS)</strong>
+<div class="rs-cost-track" aria-hidden="true"><i style="left:25.5564%;width:73.5500%"></i><b style="left:34.0184%"></b></div>
+<div class="rs-cost-values"><span>Minimo <b>6.389</b></span><span>Mediana <b>8.505</b></span><span>Massimo <b>24.777</b></span></div></li></ul>
+<div class="rs-cost-axis" aria-hidden="true"><span>0 €</span><span>25.000 €</span></div>
+<figcaption>Elaborazione di Nazareno Lecis. <a href="https://www.creasanita.it/wp-content/uploads/2003/05/crea_rapporto-2024.pdf#page=258">C.R.E.A. Sanità, 20° Rapporto Sanità, cap. 5c, tab. 5c.2</a>. <a href="../../data/sanita-italia/riforma-sanitaria-efficienza-ospedali-v1.csv" download>Scarica i dati in CSV</a>.</figcaption>
+</figure>
+<p>Nella mia proposta la Regione confronta reparti con funzioni analoghe e verifica la gravità dei casi, gli obblighi di emergenza e la didattica. Incrocia costo e volumi con attese, complicanze e riammissioni. La direzione e i clinici controllano i prezzi di forniture equivalenti e ricostruiscono le cause delle sedute operatorie saltate. <a href="https://pne.agenas.it/">Indicatori clinici AGENAS</a>.</p>
+<p>Dopo dodici mesi misurerei i pazienti operati in più e i giorni di attesa recuperati. Calcolerei separatamente le spese eliminate, per esempio acquisti o turni esterni, al netto di quanto è costato l’intervento. Il conto nazionale può recepire ogni risparmio documentato una sola volta.</p>
+<p>Gli autori calcolano cosa sarebbe successo nel 2022 se tutte le strutture sopra la mediana dell’intero campione fossero scese a quel livello. Attribuendo tutto lo scarto a inefficienza, la spesa per i ricoveri delle 67 strutture sarebbe stata inferiore di <strong>2,8 miliardi di euro (16,7%)</strong>. È uno scenario teorico riferito a quel campione. Per inserire un risparmio nel conto della riforma chiederei alle singole aziende quale spesa possono eliminare e a quale costo. <a href="https://www.creasanita.it/wp-content/uploads/2003/05/crea_rapporto-2024.pdf#page=259">Stima di C.R.E.A. Sanità, cap. 5c</a>.</p>
+<section class="rs-card rs-procurement" id="esempio-acquisti" aria-labelledby="titolo-esempio-acquisti">
+<h3 id="titolo-esempio-acquisti">Quanto si risparmia su una fornitura?</h3>
+<p>Un ospedale compra 2.000 dispositivi l’anno. In questo esempio il prezzo scende da 100 a 85 euro a pezzo, a parità di quantità, qualità e servizi inclusi. Gestire la nuova fornitura costa 5.000 euro in più all’anno.</p>
+<div data-purchase-controls hidden><div class="rs-field-grid"><label>Pezzi acquistati all’anno<input type="number" data-purchase="units" min="0" step="1" value="2000" required></label>
+<label>Prezzo attuale per pezzo (€)<input type="number" data-purchase="before" min="0" step="0.01" value="100" required></label>
+<label>Nuovo prezzo per pezzo (€)<input type="number" data-purchase="after" min="0" step="0.01" value="85" required></label>
+<label>Costi aggiuntivi annui (€)<input type="number" data-purchase="costs" min="0" step="0.01" value="5000" required></label></div></div>
+<dl class="rs-lines" aria-live="polite" aria-atomic="true"><div><dt>Minore spesa per la fornitura</dt><dd data-purchase-result="gross">30.000 €</dd></div>
+<div><dt>Risparmio netto annuo</dt><dd data-purchase-result="net">25.000 €</dd></div></dl>
+<p class="rs-hint" data-purchase-error hidden>Inserisci una quantità intera e importi in euro maggiori o uguali a zero, con al massimo due decimali.</p><p class="rs-hint">Il netto è la quantità per la differenza di prezzo, meno i costi aggiuntivi. Un valore negativo indica una maggiore spesa. L’esempio riguarda un solo contratto.</p>
 </section>
 <section id="conto" class="rs-card"><div class="eyebrow">La tua simulazione</div><h2>Il conto della riforma</h2><div class="rs-actions rs-js"><button type="button" data-do="savings">Prova 200 milioni di risparmi</button><button type="button" data-do="zero">Azzera i risparmi</button><button type="button" data-do="1">Ripristina tutto</button></div><div class="rs-totals" aria-live="polite"><div><span>Spesa pubblica annua</span><strong><span data-value="budget" data-format="bn">15,53</span> mld €</strong></div><div><span>Spesa annua complessiva</span><strong><span data-value="total" data-format="bn">16,53</span> mld €</strong></div><div><span>Costi di avvio</span><strong><span data-value="start" data-format="bn">4,56</span> mld €</strong></div></div><p class="rs-hint">Il totale comprende la spesa pubblica. L’avvio è separato. Tutti gli importi sono aggiuntivi rispetto alle attività già finanziate.</p><p class="rs-hint">La spesa pubblica aggiuntiva equivale al <span data-value="publicShare" data-format="euro">11,03</span>% dei 140,8 miliardi di spesa sanitaria pubblica rilevati da <a href="https://www.istat.it/wp-content/uploads/2026/07/Istat-Audizione-Commissione-Affari-Sociali_07-luglio-2026.pdf">Istat</a> nel 2025. Il confronto serve a dare un ordine di grandezza.</p>
 <h3>Come si compone la spesa pubblica lorda</h3><p class="rs-hint">Milioni di euro all’anno, prima dei risparmi</p><ul class="rs-bars"><li data-bar="raises"><span>Aumenti al personale in servizio</span><div aria-hidden="true"><i style="width:35.482%"></i></div><b>2.573,1</b></li><li data-bar="statePremiums"><span>Quota pubblica dei premi</span><div aria-hidden="true"><i style="width:32.507%"></i></div><b>2.357,4</b></li><li data-bar="allHome"><span>Assistenza a domicilio</span><div aria-hidden="true"><i style="width:100.000%"></i></div><b>7.251,9</b></li><li data-bar="clinicStaff operations aidePayroll"><span>Poliambulatori e 116117</span><div aria-hidden="true"><i style="width:21.357%"></i></div><b>1.548,8</b></li><li data-bar="shortages specialistPay"><span>Indennità e incarichi</span><div aria-hidden="true"><i style="width:4.573%"></i></div><b>331,6</b></li><li data-bar="mental nutrition"><span>Salute mentale e nutrizione</span><div aria-hidden="true"><i style="width:5.329%"></i></div><b>386,5</b></li><li data-bar="prevention stateCover"><span>Prevenzione e permessi pubblici</span><div aria-hidden="true"><i style="width:5.077%"></i></div><b>368,2</b></li><li data-bar="waiting"><span>Liste d’attesa</span><div aria-hidden="true"><i style="width:4.137%"></i></div><b>300,0</b></li><li data-bar="digital referrals oversight"><span>Digitale, reti e vigilanza</span><div aria-hidden="true"><i style="width:5.663%"></i></div><b>410,7</b></li></ul><p class="rs-hint">Elaborazione di Nazareno Lecis. I costi storici per addetto sono modificabili. Le altre spese unitarie sono ipotesi, non offerte contrattuali.</p>

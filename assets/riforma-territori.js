@@ -196,3 +196,36 @@
   render();
   panel.querySelector('[data-doc-controls]').hidden = false;
 })();
+
+// Annual savings for one contract, keeping quantities and specifications fixed.
+(() => {
+  const panel = document.getElementById('esempio-acquisti');
+  if (!panel) return;
+  const italian = document.documentElement.lang === 'it';
+  const money = new Intl.NumberFormat(italian ? 'it-IT' : 'en-GB', {
+    style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2,
+    useGrouping: 'always'
+  });
+  const controls = panel.querySelector('[data-purchase-controls]');
+  const inputs = [...controls.querySelectorAll('input')];
+  const grossOutput = panel.querySelector('[data-purchase-result="gross"]');
+  const netOutput = panel.querySelector('[data-purchase-result="net"]');
+  const error = panel.querySelector('[data-purchase-error]');
+  const read = key => controls.querySelector('[data-purchase="' + key + '"]').valueAsNumber;
+  function render() {
+    const units = read('units');
+    const oldPrice = Math.round(read('before') * 100);
+    const newPrice = Math.round(read('after') * 100);
+    const overhead = Math.round(read('costs') * 100);
+    const gross = units * (oldPrice - newPrice);
+    const net = gross - overhead;
+    const valid = inputs.every(field => field.validity.valid)
+      && [units, oldPrice, newPrice, overhead, gross, net].every(Number.isSafeInteger);
+    grossOutput.textContent = valid ? money.format(gross / 100) : '—';
+    netOutput.textContent = valid ? money.format(net / 100) : '—';
+    error.hidden = valid;
+  }
+  controls.addEventListener('input', render);
+  render();
+  controls.hidden = false;
+})();
