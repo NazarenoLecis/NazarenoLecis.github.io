@@ -154,6 +154,7 @@ test('staffing, nursing time and setup can be explored on all four pages', () =>
       for (const id of ['fewerEntrants','aidePayroll','bridgeSetup','rosterHours','patientHours']) {
         assert.ok(page.includes('data-value="' + id + '"'));
       }
+      assert.doesNotMatch(page, /87 (ipotesi|parametri|parameters|model inputs)/);
       assert.ok(page.includes('data-bar="clinicStaff operations aidePayroll"'));
       assert.ok(page.includes('riforma-sanitaria.js?v=20261209-1'));
     }
