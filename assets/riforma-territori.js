@@ -156,3 +156,43 @@
   render();
   panel.querySelector('[data-booking-inputs]').hidden = false;
 })();
+
+// Compare documentation on two shifts with the same duration and care workload.
+(() => {
+  const panel = document.getElementById('documentazione-turno');
+  if (!panel) return;
+  const italian = document.documentElement.lang === 'it';
+  const format = new Intl.NumberFormat(italian ? 'it-IT' : 'en-GB', { maximumFractionDigits: 2 });
+  const hourField = panel.querySelector('[data-doc="hours"]');
+  const beforeField = panel.querySelector('[data-doc="before"]');
+  const afterField = panel.querySelector('[data-doc="after"]');
+  function render() {
+    const shiftMinutes = hourField.valueAsNumber * 60;
+    const change = beforeField.valueAsNumber - afterField.valueAsNumber;
+    for (const field of [hourField, beforeField, afterField]) {
+      field.labels[0].querySelector('output').textContent = format.format(field.valueAsNumber);
+    }
+    for (const field of [beforeField, afterField]) {
+      const share = field.valueAsNumber;
+      const key = field.dataset.doc;
+      panel.querySelector('[data-doc-bar="' + key + '"]').style.width = share + '%';
+      panel.querySelector('[data-doc-total="' + key + '"]').textContent = format.format(shiftMinutes * share / 100) + ' min';
+    }
+    const label = change < 0
+      ? (italian ? 'Tempo aggiuntivo per turno' : 'Extra time required per shift')
+      : (italian ? 'Tempo recuperato per turno' : 'Time gained per shift');
+    panel.querySelector('[data-doc-caption]').textContent = label;
+    const share = Math.abs(change);
+    panel.querySelector('[data-doc-result]').textContent =
+      format.format(shiftMinutes * share / 100) + ' min (' + format.format(share) + '%)';
+  }
+  panel.querySelector('[data-doc-example]').addEventListener('click', () => {
+    hourField.value = 8;
+    beforeField.value = 25;
+    afterField.value = 20;
+    render();
+  });
+  panel.addEventListener('input', render);
+  render();
+  panel.querySelector('[data-doc-controls]').hidden = false;
+})();

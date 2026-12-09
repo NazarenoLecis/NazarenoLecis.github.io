@@ -34,7 +34,7 @@ test('both languages and both pages present the same evidence, including the no-
       ['introduzione', 'contesto', 'problemi', 'soluzioni']);
     for (const page of [article, read(locale + 'dashboard/riforma-sanitaria/index.html')]) {
       assert.match(page, /class="rs-credit">.*Nazareno Lecis/);
-      assert.equal((page.match(/<figure /g) || []).length, 13);
+      assert.equal((page.match(/<figure /g) || []).length, 14);
       assert.equal((page.match(/data-quick=/g) || []).length, 49);
       assert.equal((page.match(/id="rs-fields"/g) || []).length, 1);
       for (const r of data.community) {
@@ -157,6 +157,26 @@ test('staffing, nursing time and setup can be explored on all four pages', () =>
       assert.doesNotMatch(page, /87 (ipotesi|parametri|parameters|model inputs)/);
       assert.ok(page.includes('data-bar="clinicStaff operations aidePayroll"'));
       assert.ok(page.includes('riforma-sanitaria.js?v=20261209-1'));
+    }
+  }
+});
+
+test('nursing documentation evidence and shift comparison work independently of the national budget', () => {
+  for (const locale of ['', 'en/']) {
+    for (const pagePath of ['articoli/riforma-sanitaria.html','dashboard/riforma-sanitaria/index.html']) {
+      const page = read(locale + pagePath);
+      for (const key of ['tempo-documentazione','documentazione-infermieristica','documentazione-turno']) {
+        assert.equal(page.split('id="' + key + '"').length - 1, 1);
+      }
+      for (const source of ['27556651','29895467','10.1111/phn.70042','2026/1/e86078','PMC12373461']) {
+        assert.ok(page.includes(source));
+      }
+      const figure = page.split('id="documentazione-turno"')[1].split('</figure>')[0];
+      assert.doesNotMatch(figure, /data-quick|data-value/);
+      assert.match(figure, /data-doc-controls hidden/);
+      assert.equal((figure.match(/>120 min</g) || []).length, 2);
+      assert.match(figure, /data-doc-result>0 min \(0%\)/);
+      assert.match(figure, /24 (minuti|minut(es)?)/);
     }
   }
 });
