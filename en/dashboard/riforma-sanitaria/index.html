@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="../../../assets/base.css">
   <link rel="stylesheet" href="../../../assets/layout.css">
   <link rel="stylesheet" href="../../../assets/components.css">
-  <link rel="stylesheet" href="../../../assets/riforma-sanitaria.css?v=20261208-6">
+  <link rel="stylesheet" href="../../../assets/riforma-sanitaria.css?v=20261209-3">
   <script defer src="../../../assets/theme.js?v=20261208-riforma"></script>
   <script defer src="../../../assets/riforma-territori.js?v=20261209-2"></script>
   <script type="module" src="../../../assets/riforma-sanitaria.js?v=20261209-1"></script>
@@ -47,6 +47,7 @@
 <a href="#turni">Staff and home care</a>
 <a href="#copertura">Home care hours</a>
 <a href="#formazione">Hiring and training</a>
+<a href="#efficienza-ospedali">Hospital efficiency</a>
 <a href="#organizzazione-infermieri">How nurses spend their time</a>
 <a href="#ccnl">Pay bargaining</a>
 <a href="#digitale">Health records and booking</a>
@@ -290,6 +291,36 @@
 <dl class="rs-lines"><div><dt>Eligible people willing to participate</dt><dd><span data-value="overlap" data-format="n">225,000</span></dd></div><div><dt>Months counted per person</dt><dd><span data-value="concurrentMonths" data-format="n">6</span></dd></div><div><dt>Annual cash reduction per participant</dt><dd><span data-value="perFamily" data-format="euro">0.00</span> €</dd></div><div><dt>Funding redirected, € million</dt><dd><span data-value="converted" data-format="one">0.0</span></dd></div><div><dt>Public spending before conversion, €bn</dt><dd><span data-value="healthBudget" data-format="bn">15.53</span></dd></div><div><dt>Net additional public spending, €bn</dt><dd><span data-value="budget" data-format="bn">15.53</span></dd></div></dl>
 <p class="rs-hint">At 20%, €<span data-value="exampleConverted" data-format="one">148.9</span> million a year would shift from cash to services. Net public outlay and cash received by households fall by the same amount. Total care costs are unchanged. The default is zero because participation is unknown.</p>
 <p>For example, if 225,000 people take part for six months and each redirects 20% of the allowance, each household receives €661.84 less during the year. About €149 million could then fund care. Participation is hypothetical.</p>
+</section>
+<section id="efficienza-ospedali" class="rs-hospital-policy" aria-labelledby="titolo-efficienza"><h2 id="titolo-efficienza">Hospital efficiency</h2>
+<p>In 2022 the most expensive public hospital trust studied by C.R.E.A. Sanità spent 2.9 times as much per DRG point as the least expensive. A DRG point weights an acute inpatient admission by the resources implied by national tariffs. The full sample of 67 public providers also includes university and research hospitals. It excludes hospitals run by local health authorities and private hospitals. Case severity, emergency cover and teaching can contribute to gaps that the weights leave unexplained.</p>
+<figure class="rs-figure rs-hospital-costs" aria-labelledby="titolo-costi-ospedali">
+<div class="rs-figtitle" id="titolo-costi-ospedali">What one weighted unit of hospital activity costs</div>
+<p class="rs-caption">Euros per DRG point, 2022. The line runs from the minimum to the maximum. The dot marks the median. All rows use the same scale. Figures are rounded to the nearest euro.</p>
+<ul><li data-provider="azienda_ospedaliera"><strong>Public hospital trusts</strong>
+<div class="rs-cost-track" aria-hidden="true"><i style="left:19.3316%;width:36.9780%"></i><b style="left:31.5244%"></b></div>
+<div class="rs-cost-values"><span>Minimum <b>4,833</b></span><span>Median <b>7,881</b></span><span>Maximum <b>14,077</b></span></div></li>
+<li data-provider="policlinico_universitario"><strong>University hospitals</strong>
+<div class="rs-cost-track" aria-hidden="true"><i style="left:23.1756%;width:68.5528%"></i><b style="left:32.1928%"></b></div>
+<div class="rs-cost-values"><span>Minimum <b>5,794</b></span><span>Median <b>8,048</b></span><span>Maximum <b>22,932</b></span></div></li>
+<li data-provider="irccs_pubblico"><strong>Public research hospitals (IRCCS)</strong>
+<div class="rs-cost-track" aria-hidden="true"><i style="left:25.5564%;width:73.5500%"></i><b style="left:34.0184%"></b></div>
+<div class="rs-cost-values"><span>Minimum <b>6,389</b></span><span>Median <b>8,505</b></span><span>Maximum <b>24,777</b></span></div></li></ul>
+<div class="rs-cost-axis" aria-hidden="true"><span>€0</span><span>€25,000</span></div>
+<figcaption>Chart by Nazareno Lecis. <a href="https://www.creasanita.it/wp-content/uploads/2003/05/crea_rapporto-2024.pdf#page=258">C.R.E.A. Sanità, 20th Health Report, chapter 5c, table 5c.2</a>. <a href="../../../data/sanita-italia/riforma-sanitaria-efficienza-ospedali-v1.csv" download>Download the data (CSV)</a>.</figcaption>
+</figure>
+<h3>What to change and how to check the result</h3>
+<h4 id="ospedali-acquisti">Hospitals can pay different prices for the same device</h4>
+<p>Hospitals ordering on their own may pay more for the same device. The regional procurement body compares prices, volumes and included services, pools equivalent orders and invites competing bids. It checks invoices, quality and delivery after purchase. <a href="https://pubmed.ncbi.nlm.nih.gov/28013109/">Study of 44 Italian public hospitals</a>.</p>
+<h4 id="ospedali-sale">A booked theatre can sit idle</h4>
+<p>When the team, patient preparation and recovery bed are booked separately, surgery may be postponed at the last minute. The theatre manager checks all three before confirming the date and leaves room for emergencies. The department records reasons for cancellations, staffed theatre hours, completed procedures and waiting times. <a href="https://onlinelibrary.wiley.com/doi/full/10.1111/pan.15093">Italian study of cancellations in paediatric surgery</a>.</p>
+<h4 id="ospedali-dimissioni">Patients can spend days in hospital waiting for the next stage of care</h4>
+<p>If rehabilitation, a residential placement or home care starts late, a medically fit patient still occupies an acute bed. The ward and community team plan the handover from admission and confirm support before discharge. I would track days spent waiting, 30-day readmissions and community care costs. <a href="https://cris.unibo.it/retrieve/e1dcb333-7642-7715-e053-1705fe0a6cc9/1472-6963-14-128.pdf#page=5">Survey of 58 Italian hospitals</a>.</p>
+<h4 id="ospedali-volumi">Splitting complex surgery across small caseloads carries a cost</h4>
+<p>When complex surgery is spread across many sites, each must still provide staff and equipment. The region concentrates planned procedures at experienced centres with capacity and keeps follow-up and emergency care local. It checks total pathway costs, outcomes, travel times and waits. <a href="https://pne.agenas.it/assets/documentation/report/agenas_pne_report_2026.pdf#page=7">AGENAS activity and outcomes, 2025 data</a>.</p>
+<h4 id="ospedali-budget">An overall budget can hide the source of a cost gap</h4>
+<p>Rolling forward last year’s spending without examining it can perpetuate an excessive price. The region explicitly funds essential standby services and compares departments treating similar patients with similar responsibilities. A persistent gap triggers a review of individual costs, a named lead and a specific change. Spending, activity, waits and outcomes are published after twelve months. <a href="https://www.grins.it/sites/default/files/2025-12/Il_finanziamento_e_la_spesa_sanitaria_in_italia.pdf#page=18">How Italian hospital trusts are funded, 2025</a>.</p>
+<p>If the same team treats more patients, the benefit can be seen in the waiting list. If the hospital pays less for supplies or external shifts while delivering the same care, spending falls. The cost of reorganisation and any costs shifted to another service must be deducted from the saving.</p>
 </section>
 <section id="conto" class="rs-card"><div class="eyebrow">Your simulation</div><h2>The cost of reform</h2><div class="rs-actions rs-js"><button type="button" data-do="savings">Try €200m in savings</button><button type="button" data-do="zero">Clear savings</button><button type="button" data-do="1">Reset everything</button></div><div class="rs-totals" aria-live="polite"><div><span>Annual public spending</span><strong>€<span data-value="budget" data-format="bn">15.53</span>bn</strong></div><div><span>Total annual spending</span><strong>€<span data-value="total" data-format="bn">16.53</span>bn</strong></div><div><span>One-off costs</span><strong>€<span data-value="start" data-format="bn">4.56</span>bn</strong></div></div><p class="rs-hint">The total includes public spending. Setup costs are separate. All amounts are incremental to funded services.</p><p class="rs-hint">The increase in public spending is <span data-value="publicShare" data-format="euro">11.03</span>% of the €140.8 billion in public healthcare spending reported by <a href="https://www.istat.it/wp-content/uploads/2026/07/Istat-Audizione-Commissione-Affari-Sociali_07-luglio-2026.pdf">Istat</a> for 2025. This comparison illustrates the scale of the proposal.</p>
 <h3>Where the gross public spending goes</h3><p class="rs-hint">€m per year before savings</p><ul class="rs-bars"><li data-bar="raises"><span>Existing staff pay rises</span><div aria-hidden="true"><i style="width:35.482%"></i></div><b>2,573.1</b></li><li data-bar="statePremiums"><span>Public share of premiums</span><div aria-hidden="true"><i style="width:32.507%"></i></div><b>2,357.4</b></li><li data-bar="allHome"><span>Home care</span><div aria-hidden="true"><i style="width:100.000%"></i></div><b>7,251.9</b></li><li data-bar="clinicStaff operations aidePayroll"><span>Clinics and helpline</span><div aria-hidden="true"><i style="width:21.357%"></i></div><b>1,548.8</b></li><li data-bar="shortages specialistPay"><span>Allowances and specialist pay</span><div aria-hidden="true"><i style="width:4.573%"></i></div><b>331.6</b></li><li data-bar="mental nutrition"><span>Mental health and nutrition</span><div aria-hidden="true"><i style="width:5.329%"></i></div><b>386.5</b></li><li data-bar="prevention stateCover"><span>Prevention and public leave cover</span><div aria-hidden="true"><i style="width:5.077%"></i></div><b>368.2</b></li><li data-bar="waiting"><span>Waiting lists</span><div aria-hidden="true"><i style="width:4.137%"></i></div><b>300.0</b></li><li data-bar="digital referrals oversight"><span>IT, referrals and regulation</span><div aria-hidden="true"><i style="width:5.663%"></i></div><b>410.7</b></li></ul><p class="rs-hint">Calculations by Nazareno Lecis. Historical costs per worker are editable. Other unit costs are illustrative budget assumptions.</p>

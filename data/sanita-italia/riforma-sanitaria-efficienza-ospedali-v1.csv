@@ -1,0 +1,4 @@
+year,provider_type,min_eur_per_drg_point,median_eur_per_drg_point,max_eur_per_drg_point,source_url
+2022,azienda_ospedaliera,4832.9,7881.1,14077.4,https://www.creasanita.it/wp-content/uploads/2003/05/crea_rapporto-2024.pdf
+2022,policlinico_universitario,5793.9,8048.2,22932.1,https://www.creasanita.it/wp-content/uploads/2003/05/crea_rapporto-2024.pdf
+2022,irccs_pubblico,6389.1,8504.6,24776.6,https://www.creasanita.it/wp-content/uploads/2003/05/crea_rapporto-2024.pdf

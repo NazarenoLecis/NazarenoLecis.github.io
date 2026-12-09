@@ -344,3 +344,15 @@ html[data-theme="light"] .rs-figure { --neutral-bar: #716861; }
   .rs-plan .rs-lines dd { flex-shrink: 1; min-width: fit-content; }
   .rs .rs-plan .rs-coverage .rs-rails li { grid-template-columns: 3.1em minmax(0,1fr) 3.4em; gap: .6em; }
 }
+
+.rs-hospital-costs li + li { margin-top: 1.25em; }
+.rs-cost-track { position: relative; margin: .55em 0; height: 6px; background: var(--line); }
+.rs-cost-track i, .rs-cost-track b { position: absolute; }
+.rs-cost-track i { height: 100%; background: var(--neutral-bar); }
+.rs-cost-track b { top: 50%; width: 13px; height: 13px; border: 2px solid var(--panel); border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%); }
+.rs-cost-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5em; font-size: .92em; }
+.rs-cost-values b { display: block; }
+.rs-cost-axis { display: flex; justify-content: space-between; margin-top: 1em; padding-top: .2em; border-top: 1px solid var(--line); color: var(--muted); font-size: .92em; }
+.rs-hospital-policy p { max-width: 75ch; }
+.rs-hospital-policy h4 { margin: 1.5em 0 .45em; font-size: 1.15em; line-height: 1.3; }
+.rs-hospital-policy h4 + p { margin-top: .4em; }

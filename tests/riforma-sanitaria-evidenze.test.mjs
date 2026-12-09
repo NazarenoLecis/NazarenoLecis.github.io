@@ -34,7 +34,7 @@ test('both languages and both pages present the same evidence, including the no-
       ['introduzione', 'contesto', 'problemi', 'soluzioni']);
     for (const page of [article, read(locale + 'dashboard/riforma-sanitaria/index.html')]) {
       assert.match(page, /class="rs-credit">.*Nazareno Lecis/);
-      assert.equal((page.match(/<figure /g) || []).length, 14);
+      assert.equal((page.match(/<figure /g) || []).length, 15);
       assert.equal((page.match(/data-quick=/g) || []).length, 49);
       assert.equal((page.match(/id="rs-fields"/g) || []).length, 1);
       for (const r of data.community) {
@@ -52,6 +52,33 @@ test('both languages and both pages present the same evidence, including the no-
         const label = (v / 1e6).toFixed(2).replace('.', locale ? '.' : ',');
         assert.ok(page.includes('<b>' + label + '</b>') && page.includes('<span>' + year + '</span>'));
       }
+    }
+  }
+});
+
+test('the hospital cost charts reproduce the published CSV in each language', () => {
+  const file = 'riforma-sanitaria-efficienza-ospedali-v1.csv';
+  const rows = read('data/sanita-italia/' + file).trim().split('\n').slice(1);
+  assert.equal(rows.length, 3);
+  for (const locale of ['', 'en/']) {
+    const format = new Intl.NumberFormat(locale ? 'en-GB' : 'it-IT', {
+      maximumFractionDigits: 0, useGrouping: 'always'
+    });
+    for (const path of ['articoli/riforma-sanitaria.html', 'dashboard/riforma-sanitaria/index.html']) {
+      const page = read(locale + path);
+      const chart = page.split('<figure class="rs-figure rs-hospital-costs"')[1].split('</figure>')[0];
+      for (const row of rows) {
+        const [year, type, low, median, high, source] = row.split(',');
+        assert.equal(year, '2022');
+        assert.ok(chart.includes(source) && chart.includes(file));
+        const item = chart.split('data-provider="' + type + '"')[1].split('</li>')[0];
+        const labels = [...item.matchAll(/<b>([^<]+)<\/b>/g)].map(match => match[1]);
+        assert.deepEqual(labels, [low, median, high].map(x => format.format(Number(x))));
+      }
+      const policy = page.split('<section id="efficienza-ospedali"')[1].split('</section>')[0];
+      assert.deepEqual([...policy.matchAll(/<h4 id="ospedali-([^"]+)"/g)].map(match => match[1]),
+        ['acquisti', 'sale', 'dimissioni', 'volumi', 'budget']);
+      assert.doesNotMatch(policy, /<input|<button|data-quick|data-value/);
     }
   }
 });
