@@ -5,7 +5,7 @@ import { scenario, simulate } from '../assets/riforma-sanitaria-model.js';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const data = JSON.parse(read('data/sanita-italia/riforma-sanitaria-evidenze-v1.json'));
-const model = JSON.parse(read('data/sanita-italia/riforma-sanitaria-v3.json'));
+const model = JSON.parse(read('data/sanita-italia/riforma-sanitaria-v4.json'));
 const italy = data.community.find(r => r.geo === 'Italia');
 const regions = data.community.filter(r => r !== italy);
 
@@ -35,7 +35,7 @@ test('both languages and both pages present the same evidence, including the no-
     for (const page of [article, read(locale + 'dashboard/riforma-sanitaria/index.html')]) {
       assert.match(page, /class="rs-credit">.*Nazareno Lecis/);
       assert.equal((page.match(/<figure /g) || []).length, 13);
-      assert.equal((page.match(/data-quick=/g) || []).length, 41);
+      assert.equal((page.match(/data-quick=/g) || []).length, 49);
       assert.equal((page.match(/id="rs-fields"/g) || []).length, 1);
       for (const r of data.community) {
         const name = locale && r.geo === 'Italia' ? 'Italy' : r.geo;
@@ -136,6 +136,26 @@ test('short stays are an illustrative insurance benefit separate from the nation
       }
       const simulator = page.split('id="simulatore"')[1].split('</section>')[0];
       assert.match(simulator, /href="#soggiorni"/);
+    }
+  }
+});
+
+test('staffing, nursing time and setup can be explored on all four pages', () => {
+  for (const locale of ['', 'en/']) {
+    for (const path of ['articoli/riforma-sanitaria.html','dashboard/riforma-sanitaria/index.html']) {
+      const page = read(locale + path);
+      for (const id of ['titoli-esteri','organizzazione-infermieri']) {
+        assert.equal(page.split('id="' + id + '"').length - 1, 1);
+      }
+      for (const id of ['recognisedNurses','reviewCases','digitalMinutes','aideMinutes',
+          'supervisionMinutes','rosterShare','aideCost','bridgeSetup']) {
+        assert.equal(page.split('data-quick="' + id + '"').length - 1, 1);
+      }
+      for (const id of ['fewerEntrants','aidePayroll','bridgeSetup','rosterHours','patientHours']) {
+        assert.ok(page.includes('data-value="' + id + '"'));
+      }
+      assert.ok(page.includes('data-bar="clinicStaff operations aidePayroll"'));
+      assert.ok(page.includes('riforma-sanitaria.js?v=20261209-1'));
     }
   }
 });

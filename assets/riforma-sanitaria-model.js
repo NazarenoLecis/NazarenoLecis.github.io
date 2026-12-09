@@ -27,7 +27,20 @@ export function simulate(data, x) {
   const reviewHours = a.weeklyReviews * a.nurseMinutes / 60 + a.coordinationHours;
   const released = groups * 52 * (a.weeklyReviews * pct(a.replacedPercent)
     * a.physicianMinutes / 60 - a.coordinationHours);
-  const clinicNurses = (shifts * a.nurseHours + groups * reviewHours) * 52 / x.hours;
+  // Only scheduled chronic-care reviews can release time. Keep clinic cover,
+  // home calls and travel outside the calculation. A negative net means rework.
+  const reviewLimit = groups * a.weeklyReviews * 52;
+  const reviewsUsed = Math.min(x.reviewCases ?? 0, reviewLimit);
+  const recordsHours = reviewsUsed * (x.digitalMinutes ?? 0) / 60;
+  const aideHours = reviewsUsed * (x.aideMinutes ?? 0) / 60;
+  const supervisionHours = aideHours > 0 ? reviewsUsed * (x.supervisionMinutes ?? 0) / 60 : 0;
+  const netNurseHours = recordsHours + aideHours - supervisionHours;
+  const rosterHours = netNurseHours > 0 ? netNurseHours * pct(x.rosterShare ?? 0) : netNurseHours;
+  const patientHours = netNurseHours - rosterHours;
+  const clinicNurses = ((shifts * a.nurseHours + groups * reviewHours) * 52 - rosterHours) / x.hours;
+  const aideFte = aideHours / x.hours;
+  const aideEmployerCost = (x.aideCost ?? 0) * (1 + pct(x.payRise));
+  const aidePayroll = aideFte * aideEmployerCost / M;
   const clinicOss = shifts * a.ossHours * 52 / x.hours;
   const clinicStaff = (clinicNurses * nurse + clinicOss * oss) / M;
   // The target is unmet personal care need. A nurse visits a subset of the
@@ -71,11 +84,14 @@ export function simulate(data, x) {
   const hires = (fte, full, part) => Math.ceil(fte * (full + part) / (full + part * pct(x.partTime)));
   const nurseHires = hires(nurses, d.nursesFull, d.nursesPart);
   const ossHires = hires(assistants, d.ossFull, d.ossPart);
-  const nurseReady = Math.min(nurseHires, x.qualifiedNurses);
+  const otherNursesReady = Math.min(nurseHires, x.qualifiedNurses);
+  const recognisedUsed = Math.min(nurseHires - otherNursesReady, x.recognisedNurses ?? 0);
+  const nurseReady = otherNursesReady + recognisedUsed;
   const ossReady = Math.min(ossHires, x.qualifiedOss);
   const nurseGap = nurseHires - nurseReady;
   const ossGap = ossHires - ossReady;
   const nurseIntake = Math.ceil(100 * nurseGap / x.success);
+  const fewerEntrants = Math.ceil(100 * (nurseGap + recognisedUsed) / x.success) - nurseIntake;
   const ossIntake = Math.ceil(100 * ossGap / x.success);
   const nurseCohorts = x.years - a.nurseYears + 1;
   const ossCohorts = x.years - a.ossYears + 1;
@@ -146,7 +162,7 @@ export function simulate(data, x) {
   const testSavings = x.duplicates * x.perTest / M;
   const hoursSaved = x.extraHours * x.perHour / M;
   const savings = hospitalSavings + edSavings + testSavings + hoursSaved;
-  const services = raises + clinicStaff + allHome + operations + referrals + shortages
+  const services = raises + clinicStaff + aidePayroll + allHome + operations + referrals + shortages
     + specialistPay + mental + nutrition + waiting + digital + prevention + x.regulator;
   const gross = services + stateCover + subsidy + stateEmployer;
   // A cash transfer is a financing source, not a reduction in resources used.
@@ -163,9 +179,12 @@ export function simulate(data, x) {
   const total = healthBudget + privatePremiums + privateCover - displaced;
   const facilities = newClinics * x.building / M;
   const backlog = x.backlog * x.extraFee;
-  const start = facilities + x.digital + x.hospitals + x.equipment + backlog + x.onboarding + training;
+  const bridgeSetup = x.bridgeSetup ?? 0;
+  const start = bridgeSetup + facilities + x.digital + x.hospitals + x.equipment + backlog + x.onboarding + training;
 
   return {
+    recognisedUsed, fewerEntrants, reviewsUsed, reviewLimit, recordsHours, aideHours, supervisionHours,
+    netNurseHours, rosterHours, patientHours, aideFte, aideEmployerCost, aidePayroll, bridgeSetup,
     specialistGap, specialistIntake, specialistAnnual, specialistCohorts, specialistTraining,
     overlap, concurrentMonths, perFamily, converted, exampleConverted, healthBudget,
     served, nursingRecipients, ossCalls, nurseCalls, ossContact, nurseContact, ossTravel, nurseTravel,
