@@ -29,7 +29,7 @@
   };
   var text = {
     "Un solo regime per chi lavora in proprio": "One tax regime for the self-employed in Italy",
-    "Equità fiscale e incentivi alla crescita. Una proposta per unificare ordinario e forfettario, con due opzioni per l’IVA.": "Tax fairness and incentives to grow. A proposal for a single regime for the self-employed, with two options for VAT.",
+    "IVA e spese documentate oppure spese a forfait e franchigia IVA. In entrambi i casi si paga l’anno dopo, senza acconti.": "VAT and documented expenses or a standard expense allowance with a VAT exemption. Both would end advance payments.",
     "11 dicembre 2026": "11 December 2026",
     "Riforma della sanità": "Healthcare reform",
     "Apri la dashboard Riforma della sanità": "Open the Healthcare reform dashboard",
