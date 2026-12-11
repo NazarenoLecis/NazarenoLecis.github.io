@@ -49,7 +49,7 @@
           <a href="#problemi">Problemi</a>
           <a href="#proposta">Regime unico</a>
           <a href="#iva">Le due alternative</a>
-          <a href="#calcoli">Simulazioni</a>
+          <a href="#calcoli">Incassi, spese e netto</a>
           <a href="#evasione">Evasione e controlli</a>
           <a href="#costi">Limiti della proposta</a>
           <a href="#costo-stato">Costo per lo Stato</a>
@@ -164,10 +164,10 @@
       </section>
 
       <section aria-labelledby="calcoli">
-        <h2 id="calcoli">Il confronto a 50.000 e 100.000 euro di incassi</h2>
+        <h2 id="calcoli">Quanto resta a 50.000 e 100.000 euro di incassi</h2>
         <p>Considero un professionista che lavora per imprese che detraggono interamente l’IVA. A parità di compenso, il cliente sostiene quindi lo stesso costo nelle due alternative. Ipotizzo che tutte le prestazioni e gli acquisti dell’anno siano pagati entro dicembre e che si applichi l’<a class="citation" id="richiamo-aliquota-iva" href="#fonte-aliquota-iva" title="Vai alla fonte · Unione europea · Your Europe">aliquota IVA del 22%</a> quando dovuta.</p>
 
-        <p>Chi incassa 50.000 euro di compensi paga ai fornitori 12.200 euro, di cui 2.200 di IVA. A 100.000 euro di compensi paga 18.300 euro, di cui 3.300 di IVA. Ipotizzo gli stessi acquisti nelle due alternative. Con l’IVA le spese sono documentate e interamente deducibili e l’IVA sugli acquisti è interamente detraibile. Con la franchigia tutta la spesa, IVA compresa, rimane a carico del professionista.</p>
+        <p>Confronto cinque importi di spesa sia a 50.000 sia a 100.000 euro di compensi incassati, esclusa l’eventuale IVA. Tutte le spese sono acquisti per l’attività, pagati nell’anno e soggetti a IVA al 22%. Nella prima alternativa il professionista deduce l’intero prezzo al netto dell’IVA e recupera tutta l’IVA sugli acquisti. Nella seconda paga al fornitore la stessa fattura, IVA compresa, e applica la deduzione a forfait.</p>
 
         <p>Nel forfait il fisco riconosce una <strong>quota fissa annua di 1.000 euro</strong>, più il 10% dei primi 50.000 euro incassati e il 15% della sola parte eccedente. La quota fissa e le percentuali sono quelle della simulazione. La deduzione determina l’imponibile. Per sapere quanto resta sul conto occorre sottrarre la somma effettivamente pagata ai fornitori.</p>
 
@@ -175,20 +175,66 @@
 
         <p>Le tabelle mostrano quanto resta degli incassi di un anno una volta pagato tutto ciò che si deve per quell’anno. Ipotizzo che il professionista versi per intero i contributi dovuti e li deduca una sola volta.</p>
 
+        <h3 id="spese-effettive">Quanto resta se cambiano le spese?</h3>
+        <p>Un traduttore che lavora da casa può spendere poco in software e servizi. Una falegnameria paga anche il legname, le vernici e i trasporti. Gli importi delle tabelle sono esempi di spesa annua. Ogni riga confronta gli stessi acquisti nelle due alternative.</p>
+
         <figure class="calculation">
           <table>
-            <caption>Compensi incassati nell’anno per 50.000 €, IVA esclusa</caption>
+            <caption>Compensi incassati nell’anno per 50.000 euro, IVA esclusa</caption>
+            <thead>
+              <tr><th scope="col">Spesa pagata<br>IVA inclusa</th><th scope="col">Netto con spese<br>documentate</th><th scope="col">Netto<br>a forfait</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">2.440</th><td>26.920</td><td>28.470</td></tr>
+              <tr><th scope="row">6.100</th><td>25.412,50</td><td>24.810</td></tr>
+              <tr><th scope="row">12.200</th><td>22.900</td><td>18.710</td></tr>
+              <tr><th scope="row">18.300</th><td>20.212,50</td><td>12.610</td></tr>
+              <tr><th scope="row">30.500</th><td>14.437,50</td><td>410</td></tr>
+            </tbody>
+          </table>
+          <figcaption>Importi in euro. Dal compenso sono già stati sottratti i costi a carico del professionista, i contributi e l’IRPEF lorda. A questo livello di incassi, il forfait riconosce 6.000 euro di spese in ciascuna riga.</figcaption>
+        </figure>
+
+        <p>Prendiamo chi paga <strong>6.100 euro ai fornitori</strong>. Con le spese documentate recupera 1.100 euro di IVA e deduce gli altri 5.000. Su 50.000 euro di compensi versa 11.250 euro di contributi e 8.337,50 euro di IRPEF. Gli restano <strong>25.412,50 euro</strong>. Con il forfait deduce 6.000 euro, versa 11.000 euro di contributi e 8.090 euro di IRPEF. I fornitori gli sono costati tutti i 6.100 euro. Gli restano <strong>24.810 euro</strong>.</p>
+
+        <figure class="calculation">
+          <table>
+            <caption>Compensi incassati nell’anno per 100.000 euro, IVA esclusa</caption>
+            <thead>
+              <tr><th scope="col">Spesa pagata<br>IVA inclusa</th><th scope="col">Netto con spese<br>documentate</th><th scope="col">Netto<br>a forfait</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">2.440</th><td>49.695</td><td>55.838,75</td></tr>
+              <tr><th scope="row">6.100</th><td>48.412,50</td><td>52.178,75</td></tr>
+              <tr><th scope="row">12.200</th><td>46.275</td><td>46.078,75</td></tr>
+              <tr><th scope="row">18.300</th><td>44.137,50</td><td>39.978,75</td></tr>
+              <tr><th scope="row">30.500</th><td>39.862,50</td><td>27.778,75</td></tr>
+            </tbody>
+          </table>
+          <figcaption>Importi in euro. A 100.000 euro di compensi il forfait riconosce 13.500 euro di spese in ciascuna riga.</figcaption>
+        </figure>
+
+        <p>Con gli stessi acquisti e <strong>100.000 euro di compensi</strong>, il forfait riconosce 13.500 euro di spese. Dopo contributi e IRPEF rimangono 52.178,75 euro, contro 48.412,50 con le spese documentate. Se a parità di incassi la spesa sale a 30.500 euro, con le spese documentate restano 39.862,50 euro e con il forfait 27.778,75.</p>
+
+        <p>Con queste ipotesi, i due regimi lasciano lo stesso netto quando le spese effettive, IVA inclusa, sono circa <strong>5.076 euro su 50.000</strong> di compensi e <strong>11.898 euro su 100.000</strong>. Sotto questi importi resta di più con il forfait. Sopra, la deduzione delle spese effettive e il recupero dell’IVA sugli acquisti lasciano più soldi al professionista.</p>
+
+        <h3 id="dettaglio-calcoli">Il calcolo di imposte, contributi e IVA</h3>
+        <p>Riprendo due righe delle tabelle per mostrare i singoli versamenti. Parto da quanto paga il cliente e sottraggo le fatture dei fornitori, il saldo IVA, i contributi e l’IRPEF.</p>
+
+        <figure class="calculation">
+          <table>
+            <caption>Compensi di 50.000 € e spese di 12.200 € IVA inclusa</caption>
             <thead>
               <tr><th scope="col">Voce</th><th scope="col">Spese<br>documentate</th><th scope="col">Deduzione<br>a forfait</th></tr>
             </thead>
             <tbody>
               <tr><th scope="row">Totale pagato dal cliente</th><td>61.000 €</td><td>50.000 €</td></tr>
               <tr><th scope="row">Spesa effettiva, IVA inclusa</th><td>12.200 €</td><td>12.200 €</td></tr>
-              <tr><th scope="row">IVA sugli acquisti recuperabile</th><td>2200 €</td><td>0 €</td></tr>
+              <tr><th scope="row">IVA sugli acquisti recuperabile</th><td>2.200 €</td><td>0 €</td></tr>
               <tr><th scope="row">Costo effettivo dopo il recupero IVA</th><td>10.000 €</td><td>12.200 €</td></tr>
               <tr><th scope="row">Saldo IVA da versare</th><td>8.800 €</td><td>0 €</td></tr>
-              <tr><th scope="row">Quota fissa annua</th><td><abbr title="Non applicabile">—</abbr></td><td>1000 €</td></tr>
-              <tr><th scope="row">10% sui primi 50.000 €</th><td><abbr title="Non applicabile">—</abbr></td><td>5000 €</td></tr>
+              <tr><th scope="row">Quota fissa annua</th><td><abbr title="Non applicabile">—</abbr></td><td>1.000 €</td></tr>
+              <tr><th scope="row">10% sui primi 50.000 €</th><td><abbr title="Non applicabile">—</abbr></td><td>5.000 €</td></tr>
               <tr><th scope="row">15% sulla parte oltre 50.000 €</th><td><abbr title="Non applicabile">—</abbr></td><td>0 €</td></tr>
               <tr><th scope="row">Deduzione per il calcolo del reddito</th><td>10.000 €</td><td>6.000 €</td></tr>
               <tr><th scope="row">Reddito fiscale prima dei contributi</th><td>40.000 €</td><td>44.000 €</td></tr>
@@ -206,19 +252,19 @@
 
         <figure class="calculation">
           <table>
-            <caption>Compensi incassati nell’anno per 100.000 €, IVA esclusa</caption>
+            <caption>Compensi di 100.000 € e spese di 18.300 € IVA inclusa</caption>
             <thead>
               <tr><th scope="col">Voce</th><th scope="col">Spese<br>documentate</th><th scope="col">Deduzione<br>a forfait</th></tr>
             </thead>
             <tbody>
               <tr><th scope="row">Totale pagato dal cliente</th><td>122.000 €</td><td>100.000 €</td></tr>
               <tr><th scope="row">Spesa effettiva, IVA inclusa</th><td>18.300 €</td><td>18.300 €</td></tr>
-              <tr><th scope="row">IVA sugli acquisti recuperabile</th><td>3300 €</td><td>0 €</td></tr>
+              <tr><th scope="row">IVA sugli acquisti recuperabile</th><td>3.300 €</td><td>0 €</td></tr>
               <tr><th scope="row">Costo effettivo dopo il recupero IVA</th><td>15.000 €</td><td>18.300 €</td></tr>
               <tr><th scope="row">Saldo IVA da versare</th><td>18.700 €</td><td>0 €</td></tr>
-              <tr><th scope="row">Quota fissa annua</th><td><abbr title="Non applicabile">—</abbr></td><td>1000 €</td></tr>
-              <tr><th scope="row">10% sui primi 50.000 €</th><td><abbr title="Non applicabile">—</abbr></td><td>5000 €</td></tr>
-              <tr><th scope="row">15% sulla parte oltre 50.000 €</th><td><abbr title="Non applicabile">—</abbr></td><td>7500 €</td></tr>
+              <tr><th scope="row">Quota fissa annua</th><td><abbr title="Non applicabile">—</abbr></td><td>1.000 €</td></tr>
+              <tr><th scope="row">10% sui primi 50.000 €</th><td><abbr title="Non applicabile">—</abbr></td><td>5.000 €</td></tr>
+              <tr><th scope="row">15% sulla parte oltre 50.000 €</th><td><abbr title="Non applicabile">—</abbr></td><td>7.500 €</td></tr>
               <tr><th scope="row">Deduzione per il calcolo del reddito</th><td>15.000 €</td><td>13.500 €</td></tr>
               <tr><th scope="row">Reddito fiscale prima dei contributi</th><td>85.000 €</td><td>86.500 €</td></tr>
               <tr><th scope="row">Contributi</th><td>21.250 €</td><td>21.625 €</td></tr>
@@ -232,10 +278,6 @@
           </table>
           <figcaption>Con spese documentate la deduzione è di 15.000 euro. Con il forfait sono 1.000 euro fissi, 5.000 sui primi 50.000 e 7.500 sui successivi 50.000. I 3.300 euro di IVA sugli acquisti restano a carico di chi lavora in franchigia.</figcaption>
         </figure>
-
-        <p>Per calcolare quanto resta al professionista parto da quanto paga il cliente. Sottraggo le somme pagate ai fornitori, l’eventuale saldo IVA, i contributi e l’IRPEF lorda. Le spese riconosciute dal fisco servono a calcolare il reddito e possono essere diverse da quanto si è speso davvero.</p>
-
-        <p>Nei due esempi resta di più a chi deduce le spese documentate e recupera l’IVA sugli acquisti. <strong>A parità di incassi, con meno spese il risultato può invertirsi.</strong> Se lo stesso professionista incassa 50.000 euro e spende solo 2.440 euro IVA inclusa, con l’IVA ne recupera 440 e deduce 2.000 euro di costi. Gli restano 26.920 euro. Nel forfait sostiene tutti i 2.440 euro, mantiene la deduzione di 6.000 euro e gli restano 28.470 euro.</p>
 
         <h3 id="primi-anni">I versamenti nei primi tre anni</h3>
         <p>Riprendiamo il caso di chi incassa 50.000 euro di compensi ogni anno e paga 12.200 euro ai fornitori, IVA compresa, in entrambe le alternative. <strong>Il primo versamento al fisco e alla previdenza arriva nel secondo anno</strong> e riguarda il primo. Se incassi e spese rimangono uguali, nel terzo anno versa la stessa cifra per il secondo.</p>
@@ -266,7 +308,9 @@
 
         <p><strong>Con il forfait</strong> incassa 5.000 euro e paga tutti i 1.220 euro di spese. Il fisco riconosce 1.500 euro, dati da 1.000 euro fissi più il 10% di 5.000. Sui 3.500 euro di reddito versa 875 euro di contributi. Sui 2.625 euro rimanenti paga 866,25 euro di IRPEF lorda. Sul conto restano <strong>2.038,75 euro</strong> (5.000 − 1.220 − 875 − 866,25).</p>
 
-        <p>Le ritenute sullo stipendio si scomputano dall’IRPEF complessiva. In questa simulazione la differenza tra le due alternative è di 28,75 euro, prima di eventuali detrazioni e addizionali. Anche con pochi incarichi i contributi sono proporzionati al reddito riconosciuto per quell’attività. Il reddito aggiuntivo segue gli scaglioni IRPEF ordinari dal primo anno e ogni anno si versa il saldo dell’anno precedente, senza acconti.</p>
+        <p>A 1.220 euro di spese effettive il forfait lascia 28,75 euro in più. Se le spese per le stesse traduzioni salgono a 2.440 euro IVA inclusa, con le spese documentate deduce 2.000 euro, versa 750 euro di contributi e 742,50 di IRPEF aggiuntiva. Gli restano <strong>1.507,50 euro</strong>. Con il forfait la deduzione rimane di 1.500 euro, i versamenti sono gli stessi di prima e gli restano <strong>818,75 euro</strong>.</p>
+
+        <p>Le ritenute sullo stipendio si scomputano dall’IRPEF complessiva. Il reddito della seconda attività segue gli scaglioni ordinari dal primo anno. Ogni anno si versa il saldo dell’anno precedente, senza acconti.</p>
 
         <h3>Un lavoro per un cliente privato</h3>
         <p>Un privato paga 1.000 euro per un lavoro che richiede 610 euro di materiali. Ipotizziamo che entrambe le operazioni siano soggette all’IVA al 22% nel regime ordinario e che l’IVA sui materiali sia interamente detraibile.</p>

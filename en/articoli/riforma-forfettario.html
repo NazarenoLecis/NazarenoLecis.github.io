@@ -49,7 +49,7 @@
           <a href="#problemi">Problems</a>
           <a href="#proposta">A single regime</a>
           <a href="#iva">Two alternatives</a>
-          <a href="#calcoli">Examples</a>
+          <a href="#calcoli">Receipts, costs and take-home income</a>
           <a href="#evasione">Tax evasion and audits</a>
           <a href="#costi">Limitations</a>
           <a href="#costo-stato">Fiscal estimate</a>
@@ -164,10 +164,10 @@
       </section>
 
       <section aria-labelledby="calcoli">
-        <h2 id="calcoli">Comparing €50,000 and €100,000 in annual receipts</h2>
+        <h2 id="calcoli">How much is left on €50,000 or €100,000 in receipts?</h2>
         <p>Consider a professional working for business clients that can deduct all input VAT. For a given fee, the client bears the same cost under both alternatives. Assume all fees and purchases are paid by December and that the <a class="citation" id="richiamo-aliquota-iva" href="#fonte-aliquota-iva" title="Go to source · European Union · Your Europe">VAT rate is 22%</a> where applicable.</p>
 
-        <p>At €50,000 in fees the professional pays suppliers €12,200, including €2,200 in VAT. At €100,000 the outlay is €18,300, including €3,300 in VAT. Both alternatives assume exactly the same purchases. Under ordinary VAT, documented business expenses are fully deductible in this example and all input VAT can be recovered. Under the exemption the professional bears the entire outlay, including VAT.</p>
+        <p>I use the same five spending levels at €50,000 and €100,000 in fees received, excluding any VAT. All purchases are for the business, paid during the year and subject to 22% VAT. Under the first alternative, the professional deducts the price before VAT and recovers the full input VAT. Under the second, the professional pays the same supplier invoice, including VAT, and claims the standard expense allowance.</p>
 
         <p>Under the allowance, the tax authority recognises <strong>a fixed €1,000 per year</strong>, plus 10% of the first €50,000 in receipts and 15% of receipts above that threshold. The amounts and rates are assumptions for the simulation. The allowance determines taxable income. To work out how much cash is left, I subtract the amount actually paid to suppliers.</p>
 
@@ -175,9 +175,55 @@
 
         <p>The tables show how much of one year’s receipts the professional keeps after settling all liabilities for that year. I assume the professional pays the contributions in full and deducts them only once.</p>
 
+        <h3 id="spese-effettive">How much is left when expenses change?</h3>
+        <p>A translator working from home might spend little on software and services. A woodworking business also pays for timber, varnish and transport. The amounts below are illustrative annual costs. Each row compares the same purchases under both alternatives.</p>
+
         <figure class="calculation">
           <table>
-            <caption>Annual fees of €50,000, excluding VAT</caption>
+            <caption>Annual fees before VAT of €50,000</caption>
+            <thead>
+              <tr><th scope="col">Actual spending<br>including VAT</th><th scope="col">Net with<br>documented costs</th><th scope="col">Net with<br>the allowance</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">2,440</th><td>26,920</td><td>28,470</td></tr>
+              <tr><th scope="row">6,100</th><td>25,412.50</td><td>24,810</td></tr>
+              <tr><th scope="row">12,200</th><td>22,900</td><td>18,710</td></tr>
+              <tr><th scope="row">18,300</th><td>20,212.50</td><td>12,610</td></tr>
+              <tr><th scope="row">30,500</th><td>14,437.50</td><td>410</td></tr>
+            </tbody>
+          </table>
+          <figcaption>Amounts in euros. Each net figure is after the costs borne by the professional, contributions and gross income tax. At this level of receipts the standard expense allowance is €6,000 in every row.</figcaption>
+        </figure>
+
+        <p>Take someone who <strong>pays suppliers €6,100</strong>. With documented costs, they recover €1,100 in VAT and deduct the remaining €5,000. On €50,000 in fees they pay €11,250 in contributions and €8,337.50 in income tax, leaving <strong>€25,412.50</strong>. With the €6,000 allowance they pay €11,000 in contributions and €8,090 in income tax. They bear the full €6,100 supplier bill and keep <strong>€24,810</strong>.</p>
+
+        <figure class="calculation">
+          <table>
+            <caption>Annual fees before VAT of €100,000</caption>
+            <thead>
+              <tr><th scope="col">Actual spending<br>including VAT</th><th scope="col">Net with<br>documented costs</th><th scope="col">Net with<br>the allowance</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">2,440</th><td>49,695</td><td>55,838.75</td></tr>
+              <tr><th scope="row">6,100</th><td>48,412.50</td><td>52,178.75</td></tr>
+              <tr><th scope="row">12,200</th><td>46,275</td><td>46,078.75</td></tr>
+              <tr><th scope="row">18,300</th><td>44,137.50</td><td>39,978.75</td></tr>
+              <tr><th scope="row">30,500</th><td>39,862.50</td><td>27,778.75</td></tr>
+            </tbody>
+          </table>
+          <figcaption>Amounts in euros. With €100,000 in fees, the expense allowance is €13,500 in every row.</figcaption>
+        </figure>
+
+        <p>With the same purchases and <strong>€100,000 in fees</strong>, the allowance rises to €13,500. After contributions and income tax the professional keeps €52,178.75, compared with €48,412.50 under documented expenses. If spending rises to €30,500 at the same fees, documented expenses leave €39,862.50 and the allowance leaves €27,778.75.</p>
+
+        <p>Under these assumptions the two alternatives leave the same amount when spending, including VAT, reaches about <strong>€5,076 on €50,000</strong> in fees and <strong>€11,898 on €100,000</strong>. Below those amounts the allowance leaves more. Above them, the expense deduction and input VAT recovery leave more with the professional.</p>
+
+        <h3 id="dettaglio-calcoli">Income tax, contributions and VAT in detail</h3>
+        <p>The next two examples break down the payments for two rows above. I start with what the client pays and subtract supplier invoices, net VAT due, contributions and income tax.</p>
+
+        <figure class="calculation">
+          <table>
+            <caption>€50,000 in fees and €12,200 in purchases including VAT</caption>
             <thead>
               <tr><th scope="col">Item</th><th scope="col">Documented<br>expenses</th><th scope="col">Standard<br>allowance</th></tr>
             </thead>
@@ -206,7 +252,7 @@
 
         <figure class="calculation">
           <table>
-            <caption>Annual fees of €100,000, excluding VAT</caption>
+            <caption>€100,000 in fees and €18,300 in purchases including VAT</caption>
             <thead>
               <tr><th scope="col">Item</th><th scope="col">Documented<br>expenses</th><th scope="col">Standard<br>allowance</th></tr>
             </thead>
@@ -232,10 +278,6 @@
           </table>
           <figcaption>With documented expenses the deduction is €15,000. The allowance is the fixed €1,000, €5,000 on the first €50,000 and €7,500 on the next €50,000. The professional operating under the exemption bears all €3,300 in input VAT.</figcaption>
         </figure>
-
-        <p>To calculate how much is left, I start with the amount paid by the client and subtract payments to suppliers, any net VAT due, contributions and gross IRPEF. The expenses recognised for tax purposes determine taxable income and can differ from the amount actually spent.</p>
-
-        <p>In both examples the professional keeps more by deducting documented expenses and recovering input VAT. <strong>Lower costs can reverse the result at the same level of receipts.</strong> Take the same €50,000 in fees with just €2,440 in purchases including VAT. Under ordinary VAT, the professional recovers €440, deducts €2,000 in costs and keeps €26,920. Under the exemption the professional pays all €2,440, retains the €6,000 allowance and keeps €28,470.</p>
 
         <h3 id="primi-anni">Payments over the first three years</h3>
         <p>Take annual fees of €50,000 and payments to suppliers of €12,200 including VAT in both alternatives. <strong>The first payment to the tax and social security authorities falls in year two</strong> and settles year one. With unchanged receipts and expenses, the same amount falls due in year three for year two.</p>
@@ -266,7 +308,9 @@
 
         <p><strong>With the standard allowance</strong>, the translator receives €5,000 and bears the entire €1,220 outlay. The deduction is €1,500, made up of the fixed €1,000 plus 10% of €5,000. Contributions on €3,500 come to €875. Gross IRPEF on the remaining €2,625 is €866.25. Cash left is <strong>€2,038.75</strong> (€5,000 − €1,220 − €875 − €866.25).</p>
 
-        <p>Tax withheld from the salary is credited against total IRPEF. The two alternatives differ by €28.75 in this example, before tax credits and local surtaxes. Someone taking on a few assignments pays contributions in proportion to the income recognised for that activity. The ordinary income tax bands apply from the outset. Each year only the previous year’s balance is payable, with no advances.</p>
+        <p>At €1,220 in actual costs the allowance leaves €28.75 more. If the same translation assignments cost €2,440 including VAT, documented expenses give a €2,000 deduction. The translator pays €750 in contributions and €742.50 in additional income tax, keeping <strong>€1,507.50</strong>. With the allowance the deduction stays at €1,500 and the tax and contributions stay the same, leaving <strong>€818.75</strong>.</p>
+
+        <p>Tax withheld from the salary is credited against total income tax. The ordinary income tax bands apply to income from the side activity from the first year. Each year the worker pays the previous year’s balance in arrears.</p>
 
         <h3>A job for a household</h3>
         <p>A household pays €1,000 for a job requiring €610 in materials. Assume that under ordinary VAT rules both transactions are taxable at 22% and that VAT on the materials is fully deductible.</p>
