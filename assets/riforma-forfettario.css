@@ -1,0 +1,61 @@
+/* Article on the tax treatment of self-employment. */
+.forfettario {
+  --accent: var(--orange);
+  --anchor-gap: 104px;
+  max-width: 800px;
+  margin-inline: auto;
+  padding: clamp(32px, 5vw, 72px) 0 64px;
+  font-size: clamp(1.055rem, 1.45vw, 1.16rem);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+html[data-theme="light"] .forfettario { --accent: #ad390c; }
+.forfettario [id] { scroll-margin-top: var(--anchor-gap); }
+.forfettario .article-header { padding-bottom: 22px; margin-bottom: 1.6em; border-bottom: 1px solid var(--line); }
+.forfettario h1, .forfettario h2, .forfettario h3 { line-height: 1.13; text-wrap: balance; }
+.forfettario h1 { margin: .24em 0; font-size: clamp(2.35rem, 5.6vw, 4.25rem); letter-spacing: -.054em; }
+.forfettario h2 { margin: 1.65em 0 .55em; font-size: clamp(1.68rem, 3.35vw, 2.4rem); letter-spacing: -.038em; }
+.forfettario h3 { margin: 1.5em 0 .55em; font-size: clamp(1.4rem, 2.4vw, 1.7rem); letter-spacing: -.025em; }
+.forfettario p { margin: 1em 0; }
+.forfettario .lead { font-size: clamp(1.15rem, 2.1vw, 1.38rem); line-height: 1.55; margin: .9em 0; }
+.forfettario .byline, .forfettario .author, .forfettario figcaption { color: var(--muted); font-size: .945rem; line-height: 1.56; }
+.forfettario .byline, .forfettario .contents { font-weight: 700; }
+.forfettario a { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+.forfettario a:hover { text-decoration-thickness: 2px; }
+.forfettario a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.forfettario .contents { display: flex; flex-wrap: wrap; font-size: 1rem; }
+.forfettario .contents a { padding: 5px 0; margin-right: 1.27em; }
+.forfettario .calculation { margin: 1.8em 0; border-top: 3px solid var(--orange); }
+.forfettario table { border-collapse: collapse; width: 100%; line-height: 1.4; font-size: clamp(.9rem, 2.3vw, 1.05rem); font-variant-numeric: tabular-nums; }
+.forfettario caption { padding: 1em 0; text-align: left; font-weight: 720; }
+.forfettario td, .forfettario th { text-align: right; padding: .78em .6em; border-bottom: 1px solid var(--line); }
+.forfettario th:first-child { text-align: left; padding-left: 0; }
+.forfettario th:not(:first-child), .forfettario td { white-space: nowrap; }
+.forfettario th:last-child, .forfettario td:last-child { padding-right: 0; }
+.forfettario tbody th { font-weight: 460; }
+.forfettario thead th { color: var(--muted); border-top: 1px solid var(--line); }
+.forfettario tfoot td { color: var(--accent); font-weight: 750; }
+.forfettario figcaption { margin-top: 1em; }
+.forfettario #fonti { margin-top: 2.5em; border-top: 1px solid var(--line); }
+.forfettario #fonti h2 { margin-top: 1em; }
+.forfettario #fonti ul { padding-left: 1.1em; font-size: 1rem; line-height: 1.6; }
+.forfettario #fonti li { margin-bottom: .82em; }
+.forfettario #fonti li::marker { color: var(--muted); }
+@media (max-width: 900px) {
+  .forfettario { --anchor-gap: 160px; }
+  .site-header .header-tools, .site-header .header-inner > .sun { grid-area: 1 / 2; }
+  .site-header .nav { min-width: 0; }
+}
+@media (max-width: 550px) {
+  .forfettario { padding-inline: 6px; }
+  .forfettario td, .forfettario th { padding: .75em .32em; }
+  .forfettario .contents a { margin-right: 1.05em; }
+  .forfettario .calculation { margin-inline: -3px; }
+}
+@media (max-width: 365px) {
+  .forfettario table { font-size: .82rem; }
+  .forfettario .contents a { margin-right: .9em; }
+  .site-header .brand { gap: 6px; }
+  .site-header .brand-tag { font-size: .68rem; }
+  .site-header .brand-name { font-size: .88rem; }
+}
