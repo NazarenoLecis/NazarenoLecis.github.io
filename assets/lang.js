@@ -29,7 +29,7 @@
   };
   var text = {
     "Un solo regime per chi lavora in proprio": "One tax regime for the self-employed in Italy",
-    "Quanto pagherebbe chi incassa 50.000 o 100.000 euro e cosa cambierebbe per chi ha già uno stipendio.": "How much tax would you pay on €50,000 or €100,000 in receipts? What if you also earn a salary?",
+    "Equità fiscale e incentivi alla crescita. Una proposta per unificare ordinario e forfettario, con due opzioni per l’IVA.": "Tax fairness and incentives to grow. A proposal for a single regime for the self-employed, with two options for VAT.",
     "11 dicembre 2026": "11 December 2026",
     "Riforma della sanità": "Healthcare reform",
     "Apri la dashboard Riforma della sanità": "Open the Healthcare reform dashboard",
