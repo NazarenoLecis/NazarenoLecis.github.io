@@ -307,3 +307,40 @@ test('without JavaScript the family and public cost comparisons match both scena
     }
   }
 });
+
+test('winter plan keeps the evidence and the illustrative flu budget separate from model totals', () => {
+  const people65 = 14_821_000;
+  const additionalDoses = people65 * 10 / 100;
+  const oneSeason = additionalDoses * 20 / 1e6;
+  for (const locale of ['', 'en/']) {
+    const number = (v, digits = 0) => new Intl.NumberFormat(locale ? 'en-GB' : 'it-IT', {
+      minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: 'always'
+    }).format(v);
+    const pages = ['articoli/riforma-sanitaria.html', 'dashboard/riforma-sanitaria/index.html'];
+    const plans = pages.map(path => {
+      const page = read(locale + path);
+      const parts = page.split('<h3 id="piano-inverno">');
+      assert.equal(parts.length, 2);
+      assert.ok(page.includes('href="#piano-inverno"'));
+      const plan = parts[1].split('<h3')[0];
+      for (const target of ['ricoveri-inverno', 'tirocini-inverno', 'domicilio']) {
+        assert.ok(plan.includes('href="#' + target + '"') && page.includes('id="' + target + '"'));
+      }
+      const panels = plan.split('<details>');
+      assert.equal(panels.length, 4);
+      assert.ok(panels[0].includes(number(49.81,2) + '%'));
+      assert.ok(panels[0].includes('articolo-32') && panels[0].includes('2023/14'));
+      assert.ok(panels[1].includes('vaccination-multi-model-analysis.pdf'));
+      assert.ok(panels[1].includes(number(5.8,1) + '%'));
+      assert.ok(panels[2].includes(number(0.62,2)) && panels[2].includes(number(0.46,2)));
+      assert.ok(panels[3].includes(number(additionalDoses)) && panels[3].includes(number(oneSeason,1)));
+      assert.doesNotMatch(plan, /data-(?:value|quick|bar)=|<input/);
+      const sources = page.split('<section id="fonti">')[1];
+      for (const [,url] of plan.matchAll(/href="(https:[^"]+)"/g)) {
+        assert.ok(sources.includes(url), url);
+      }
+      return plan.trim();
+    });
+    assert.equal(plans[0], plans[1]);
+  }
+});
