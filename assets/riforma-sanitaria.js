@@ -1,4 +1,4 @@
-import { scenario, simulate } from './riforma-sanitaria-model.js?v=20261209-1';
+import { scenario, simulate } from './riforma-sanitaria-model.js?v=20261211-5';
 
 const root = document.querySelector('.rs');
 const lang = document.documentElement.lang === 'en' ? 'en' : 'it';
@@ -14,25 +14,27 @@ const groups = {
   network: t('Personale, ambulatori e ospedali', 'Staff, clinics and hospitals'),
   home: t('Cure palliative e domicilio', 'Palliative and home care'),
   skills: t('Specializzazioni, formazione e salute mentale', 'Specialties, training and mental health'),
+  placements: t('Tirocini di Infermieristica e OSS', 'Nursing and care assistant placements'),
   care: t('Liste di attesa, digitale e prevenzione', 'Waiting lists, digital tools and prevention'),
   insurance: t('Assicurazione integrativa', 'Supplementary insurance'),
   savings: t('Risparmi di cassa', 'Cash savings'),
   setup: t('Investimenti e avvio', 'Investment and setup')
 };
-const key = 'sanita-italia/riforma-sanitaria-v4.json';
-const storageKey = 'rs:2026-12-09.4';
+const key = 'sanita-italia/riforma-sanitaria-v5.json';
+const storageKey = 'rs:2026-12-11.5';
 const all = selector => [...root.querySelectorAll(selector)];
 const form = root.querySelector('#rs-fields');
 const status = root.querySelector('#rs-status');
 
 function validate(data) {
-  if (!data.assumptions?.staffCostBasis || data.version !== '2026-12-09.4' || Object.keys(data.parameters).length !== 95) return false;
+  if (!data.assumptions?.staffCostBasis || data.version !== '2026-12-11.5' || Object.keys(data.parameters).length !== 102) return false;
   const inputs = Object.values(data.parameters);
   if (!inputs.every(p => Object.hasOwn(groups, p.group) && p[lang]?.length === 2 &&
       p.values.length === 3 && p.values.every(n => Number.isFinite(n) && n >= p.min && n <= p.max))) return false;
   const r = simulate(data, scenario(data));
-  return Object.values(r).every(Number.isFinite) && Math.abs(r.budget - 15528.149444) < 0.00001
-    && Math.abs(r.total - 16526.863541) < 0.00001 && Math.abs(r.start - 4557.795) < .00001
+  return Object.values(r).every(Number.isFinite) && Math.abs(r.budget - 15735.649444) < 0.00001
+    && Math.abs(r.total - 16526.863541) < 0.00001 && Math.abs(r.start - 5179.501) < .00001
+    && r.placementNet === 207.5 && Math.abs(r.placementSetup - 621.706) < .00001
     && r.served === 900000 && r.ossWork === 216000000 && r.converted === 0 && r.ltcClaims === 3600;
 }
 
@@ -48,17 +50,16 @@ async function loadData() {
     return data;
   }
 
-  // A slow primary request is still useful. Start the local copy after 1.5 s
-  // (immediately on failure) and keep both alive until one validates.
+  // The local version is deployed with the interface. Use the mirror if slow.
   let startFallback;
   const fallback = new Promise(resolve => { startFallback = resolve; });
   const timer = setTimeout(startFallback, 1500);
-  const primary = read('https://data.nazarenolecis.com/' + key);
+  const primary = read(new URL('../data/' + key, import.meta.url));
   primary.catch(() => startFallback());
   try {
     return await Promise.any([
       primary,
-      fallback.then(() => read(new URL('../data/' + key, import.meta.url)))
+      fallback.then(() => read('https://data.nazarenolecis.com/' + key))
     ]);
   } finally {
     clearTimeout(timer);
@@ -111,13 +112,21 @@ function download(data, values, result) {
     const z = simulate(data, { ...values, payRise: rise });
     ['services', 'budget', 'total'].forEach((id, i) => csv.push([
       t('Aumento ', 'Pay rise ') + rise + '%',
-      root.querySelector('.rs-compare').rows[0].cells[i + 1].textContent.replace('¹',''),
+      root.querySelector('[data-raise]').closest('table').rows[0].cells[i + 1].textContent.replace('¹',''),
       number(z[id]), t('milioni di euro annui', 'EUR million/year')
     ]));
   }
   csv.push([groups.network, t('Infermieri', 'Nurses'), number(result.nurses), 'FTE'],
     [groups.network, t('OSS', 'Care assistants'), number(result.assistants), 'FTE']);
   for (const [id, label, unit] of [
+    ['nursingGrant', t('Indennità per studente di Infermieristica','Placement allowance per nursing student'), t('€ per triennio','€ per degree')],
+    ['ossGrant', t('Indennità per allievo OSS','Placement allowance per care assistant trainee'), t('€ per corso','€ per course')],
+    ['nursingOrdinary', t('Indennità lorde, corsi ordinari di Infermieristica','Gross allowances, ordinary nursing intake'), t('milioni di € annui','€ million/year')],
+    ['ossOrdinary', t('Indennità lorde, corsi ordinari OSS','Gross allowances, ordinary care assistant intake'), t('milioni di € annui','€ million/year')],
+    ['placementGross', t('Indennità ordinarie prima delle coperture','Ordinary allowances before existing funding'), t('milioni di € annui','€ million/year')],
+    ['placementOffset', t('Indennità ordinarie già coperte','Existing funding applied to ordinary placements'), t('milioni di € annui','€ million/year')],
+    ['nursingRollout', t('Indennità, posti aggiuntivi di Infermieristica','Allowances for extra nursing places'), t('milioni di € sul piano','€ million over rollout')],
+    ['ossRollout', t('Indennità, posti aggiuntivi OSS','Allowances for extra care assistant places'), t('milioni di € sul piano','€ million over rollout')],
     ['recognisedUsed', t('Infermieri assunti con qualifica estera riconosciuta','Nurses hired with recognised overseas qualifications'), t('persone','people')],
     ['fewerEntrants', t('Iscrizioni iniziali in meno grazie a questi assunti','Fewer initial degree entrants due to these hires'), t('iscritti','entrants')],
     ['reviewsUsed', t('Controlli interessati','Eligible reviews selected'), t('controlli/anno','reviews/year')],

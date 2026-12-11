@@ -107,6 +107,21 @@ export function simulate(data, x) {
   const specialistAnnual = Math.ceil(specialistIntake / specialistCohorts);
   const specialistTraining = specialistIntake * x.specialistYears * x.tuition / M;
   const training = nurseTraining + ossTraining + specialistTraining;
+  // Ordinary cohorts recur annually. At steady state each intake generates a
+  // full course of certified hours across overlapping classes. The extra
+  // initial intakes are instead funded once, using unrounded cohort totals.
+  const placementRate = x.placementRate ?? 0;
+  const nursingGrant = placementRate * (x.nursingHoursPaid ?? 0);
+  const ossGrant = placementRate * (x.ossHoursPaid ?? 0);
+  const nursingOrdinary = nursingGrant * (x.regularNursing ?? 0) / M;
+  const ossOrdinary = ossGrant * (x.regularOss ?? 0) / M;
+  const placementGross = nursingOrdinary + ossOrdinary;
+  const placementOffset = Math.min(placementGross, x.placementCredit ?? 0);
+  const placementNet = placementGross - placementOffset;
+  const tutorCost = x.tutorCost ?? 0;
+  const nursingRollout = nursingGrant * nurseIntake / M;
+  const ossRollout = ossGrant * ossIntake / M;
+  const placementSetup = nursingRollout + ossRollout;
   const palWork = additional * x.hours;
   const nurseHomeTotal = nurseWork + palWork;
   const nurseTotalHours = nurses * x.hours;
@@ -163,8 +178,8 @@ export function simulate(data, x) {
   const hoursSaved = x.extraHours * x.perHour / M;
   const savings = hospitalSavings + edSavings + testSavings + hoursSaved;
   const services = raises + clinicStaff + aidePayroll + allHome + operations + referrals + shortages
-    + specialistPay + mental + nutrition + waiting + digital + prevention + x.regulator;
-  const gross = services + stateCover + subsidy + stateEmployer;
+    + specialistPay + mental + nutrition + waiting + digital + prevention + x.regulator + tutorCost;
+  const gross = services + stateCover + subsidy + stateEmployer + placementNet;
   // A cash transfer is a financing source, not a reduction in resources used.
   // Never offset more than the value of the daily help actually provided.
   const overlap = ossCalls ? Math.round(served * pct(x.matched)) : 0;
@@ -176,13 +191,20 @@ export function simulate(data, x) {
   const exampleConverted = overlap * transferValue(20) / M;
   const healthBudget = gross - savings;
   const budget = healthBudget - converted;
-  const total = healthBudget + privatePremiums + privateCover - displaced;
+  // The new payment to students is matched by a household receipt. No
+  // placement hours are deducted from staff requirements or booked as savings.
+  const total = healthBudget - placementNet + privatePremiums + privateCover - displaced;
   const facilities = newClinics * x.building / M;
   const backlog = x.backlog * x.extraFee;
   const bridgeSetup = x.bridgeSetup ?? 0;
-  const start = bridgeSetup + facilities + x.digital + x.hospitals + x.equipment + backlog + x.onboarding + training;
+  const start = bridgeSetup + facilities + x.digital + x.hospitals + x.equipment + backlog + x.onboarding + training + placementSetup;
 
   return {
+    placementRate, nursingGrant, ossGrant, nursingOrdinary, ossOrdinary, placementGross,
+    placementOffset, placementNet, tutorCost, placementBudget: placementNet + tutorCost,
+    nursingRollout, ossRollout, placementSetup,
+    regularNursing: x.regularNursing ?? 0, regularOss: x.regularOss ?? 0,
+    nursingHoursPaid: x.nursingHoursPaid ?? 0, ossHoursPaid: x.ossHoursPaid ?? 0,
     recognisedUsed, fewerEntrants, reviewsUsed, reviewLimit, recordsHours, aideHours, supervisionHours,
     netNurseHours, rosterHours, patientHours, aideFte, aideEmployerCost, aidePayroll, bridgeSetup,
     specialistGap, specialistIntake, specialistAnnual, specialistCohorts, specialistTraining,

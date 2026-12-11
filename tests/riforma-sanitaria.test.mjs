@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { scenario, simulate } from '../assets/riforma-sanitaria-model.js';
 
-const file = new URL('../data/sanita-italia/riforma-sanitaria-v4.json', import.meta.url);
+const file = new URL('../data/sanita-italia/riforma-sanitaria-v5.json', import.meta.url);
 const data = JSON.parse(readFileSync(file, 'utf8'));
 const run = (changes = {}, index = 1) => simulate(data, { ...scenario(data, index), ...changes });
 const near = (a, b) => assert.ok(Math.abs(a - b) < 0.00001, a + ' != ' + b);
 
 test('three scenarios include home care and residential cover (EUR millions)', () => {
-  const expected = [[5495.711739, 5862.225165, 1617.724], [15528.149444, 16526.863541, 4557.795],
-    [40776.107906, 42478.680410, 11760.624]];
-  assert.equal(Object.keys(data.parameters).length, 95);
+  const expected = [[5703.211739, 5862.225165, 1806.5945], [15735.649444, 16526.863541, 5179.501],
+    [40983.607906, 42478.680410, 13469.34275]];
+  assert.equal(Object.keys(data.parameters).length, 102);
   expected.forEach(([budget, total, start], index) => {
     const z = run({}, index);
     near(z.budget, budget);
@@ -44,8 +44,8 @@ test('shared nurses are bounded, the ANT comparison and unused hours are not exp
   near(run({users: 0}).budget, r.budget - r.intensive - r.home + r.palliativeNurses);
   near(run({catchment: 15000}).home, r.home);
   near(run({catchment: 15000}).newClinics, 2128);
-  near(run({payRise: 10}).budget, 14327.534909);
-  near(run({payRise: 20}).budget, 16728.763979);
+  near(run({payRise: 10}).budget, 14535.034909);
+  near(run({payRise: 20}).budget, 16936.263979);
 });
 
 test('actual savings affect annual expenditure once, setup costs remain separate', () => {
@@ -112,7 +112,8 @@ test('headcounts, qualification times and retention set multi-year intakes only 
   near(z.training, (193580 + 26593 * 3 + 12500 * 2) * 5000 / 1e6);
   const ready = run({qualifiedOss: 200000, qualifiedNurses: 50000, readySpecialists: 10000});
   near(ready.training, 0);
-  near(ready.start, z.start - z.training);
+  near(ready.start, z.start - z.training - z.placementSetup);
+  near(ready.placementSetup, 0);
   near(ready.budget, z.budget);
   near(run({success: 100}).nurseIntake, z.nurseHires);
   near(run({years: 3}).nurseAnnual, z.nurseIntake);
@@ -169,7 +170,7 @@ test('recognition fills vacancies and reduces full degrees without changing ongo
   assert.equal(recognised.fewerEntrants, 1250);
   assert.equal(recognised.nurseIntake, base.nurseIntake - 1250);
   near(recognised.budget, base.budget);
-  near(recognised.start - base.start, 2 + recognised.nurseTraining - base.nurseTraining);
+  near(recognised.start - base.start, 2 + recognised.nurseTraining - base.nurseTraining - 1250 * 7000 / 1e6);
   const remaining = run({qualifiedNurses: base.nurseHires - 1, recognisedNurses: 90000});
   assert.equal(remaining.recognisedUsed, 1);
   assert.equal(remaining.nurseReady, base.nurseHires);
@@ -211,10 +212,46 @@ test('record keeping, assigned tasks and supervision share only actual scheduled
   near(run({...values, reviewCases: 0}).aidePayroll, 0);
 });
 
-test('the archived v3 dataset still produces the original headline totals', () => {
-  const old = JSON.parse(readFileSync(new URL('../data/sanita-italia/riforma-sanitaria-v3.json', import.meta.url), 'utf8'));
-  const r = simulate(old, scenario(old));
-  near(r.budget, run().budget);
-  near(r.start, run().start);
-  assert.ok(Object.values(r).every(Number.isFinite));
+test('the v3 and v4 snapshots still produce their original headline totals', () => {
+  for (const version of [3, 4]) {
+    const url = new URL('../data/sanita-italia/riforma-sanitaria-v' + version + '.json', import.meta.url);
+    const old = JSON.parse(readFileSync(url, 'utf8'));
+    const r = simulate(old, scenario(old));
+    near(r.budget, 15528.149444);
+    near(r.total, 16526.863541);
+    near(r.start, 4557.795);
+    assert.ok(Object.values(r).every(Number.isFinite));
+  }
+});
+
+test('ordinary placements recur, extra places are funded once, and neither replaces staff', () => {
+  const base = run(), zero = run({placementRate: 0});
+  near(base.nursingOrdinary, 20000 * 1400 * 5 / 1e6);
+  near(base.ossOrdinary, 30000 * 450 * 5 / 1e6);
+  near(base.placementNet, 207.5);
+  near(base.placementSetup, (26593 * 1400 + 193580 * 450) * 5 / 1e6);
+  near(base.start - zero.start, 621.706);
+  near(base.budget - zero.budget, 207.5);
+  for (const key of ['total','savings','nurses','assistants','training','nurseTotalHours','ossTotalHours','services']) {
+    near(base[key], zero[key]);
+  }
+  near(run({specialists: 0, years: 10}).placementSetup, base.placementSetup);
+  const extraOnly = run({regularNursing: 0, regularOss: 0});
+  near(extraOnly.placementNet, 0);
+  near(extraOnly.placementSetup, base.placementSetup);
+  near(run({placementRate: 2.5}).placementSetup, base.placementSetup / 2);
+  near(run({placementRate: 3.5, nursingHoursPaid: 0, ossHoursPaid: 400}).placementGross, 42);
+});
+
+test('existing placement funds are capped and extra tutor costs use real resources', () => {
+  const base = run(), withCover = run({placementCredit: 27.5, tutorCost: 10});
+  near(withCover.placementBudget, 190);
+  near(withCover.budget - base.budget, -17.5);
+  near(withCover.total - base.total, 10);
+  near(withCover.start, base.start);
+  const capped = run({placementCredit: 500});
+  near(capped.placementOffset, 207.5);
+  near(capped.placementNet, 0);
+  near(capped.budget, run({placementRate: 0}).budget);
+  near(run({redirect: 20, placementCredit: 500}).total, base.total);
 });

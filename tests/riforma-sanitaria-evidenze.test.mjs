@@ -5,7 +5,7 @@ import { scenario, simulate } from '../assets/riforma-sanitaria-model.js';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const data = JSON.parse(read('data/sanita-italia/riforma-sanitaria-evidenze-v1.json'));
-const model = JSON.parse(read('data/sanita-italia/riforma-sanitaria-v4.json'));
+const model = JSON.parse(read('data/sanita-italia/riforma-sanitaria-v5.json'));
 const italy = data.community.find(r => r.geo === 'Italia');
 const regions = data.community.filter(r => r !== italy);
 
@@ -24,7 +24,8 @@ test('the 2026 release matches the model’s planned sites, while services are a
   const base = simulate(model, x);
   const fewer = simulate(model, {...x, staffed: italy.full});
   assert.equal(Math.round(fewer.budget - base.budget),119);
-  assert.equal(fewer.start - fewer.training, base.start - base.training);
+  const otherSetup = r => r.start - r.training - r.placementSetup;
+  assert.ok(Math.abs(otherSetup(fewer) - otherSetup(base)) < 1e-8);
 });
 
 test('both languages and both pages present the same evidence, including the no-script tables', () => {
@@ -34,8 +35,8 @@ test('both languages and both pages present the same evidence, including the no-
       ['introduzione', 'contesto', 'problemi', 'soluzioni']);
     for (const page of [article, read(locale + 'dashboard/riforma-sanitaria/index.html')]) {
       assert.match(page, /class="rs-credit">.*Nazareno Lecis/);
-      assert.equal((page.match(/<figure /g) || []).length, 15);
-      assert.equal((page.match(/data-quick=/g) || []).length, 49);
+      assert.equal((page.match(/<figure /g) || []).length, 16);
+      assert.equal((page.match(/data-quick=/g) || []).length, 56);
       assert.equal((page.match(/id="rs-fields"/g) || []).length, 1);
       for (const r of data.community) {
         const name = locale && r.geo === 'Italia' ? 'Italy' : r.geo;
@@ -128,9 +129,9 @@ test('the record and booking examples use the existing cost model and separate i
     const article = read(locale + 'articoli/riforma-sanitaria.html');
     const introduction = article.split('<h2 id="introduzione">')[1].split('<h2 id="contesto">')[0];
     assert.match(introduction, /1978/);
-    assert.doesNotMatch(introduction, /200 (chilo|kilo)|15[.,]53/);
+    assert.doesNotMatch(introduction, /200 (chilo|kilo)|15[.,]74/);
     assert.ok(article.indexOf('id="rete"') < article.search(/200 (chilo|kilo)/));
-    assert.match(article.split('<h3 id="scenari">')[1].split('id="simulatore"')[0], /15[.,]53/);
+    assert.match(article.split('<h3 id="scenari">')[1].split('id="simulatore"')[0], /15[.,]74/);
     for (const page of [article, read(locale + 'dashboard/riforma-sanitaria/index.html')]) {
       for (const id of ['digitale','documentazione','prenotazioni','esempio-prenotazione','costi-digitali']) {
         assert.equal(page.split('id="' + id + '"').length - 1, 1);
@@ -183,7 +184,7 @@ test('staffing, nursing time and setup can be explored on all four pages', () =>
       }
       assert.doesNotMatch(page, /87 (ipotesi|parametri|parameters|model inputs)/);
       assert.ok(page.includes('data-bar="clinicStaff operations aidePayroll"'));
-      assert.ok(page.includes('riforma-sanitaria.js?v=20261209-1'));
+      assert.ok(page.includes('riforma-sanitaria.js?v=20261211-5'));
     }
   }
 });
@@ -204,6 +205,72 @@ test('nursing documentation evidence and shift comparison work independently of 
       assert.equal((figure.match(/>120 min</g) || []).length, 2);
       assert.match(figure, /data-doc-result>0 min \(0%\)/);
       assert.match(figure, /24 (minuti|minut(es)?)/);
+    }
+  }
+});
+
+test('winter comparison uses weekly respiratory admissions from the same 514 emergency departments', () => {
+  const csv = 'data/sanita-italia/riforma-sanitaria-ricoveri-respiratori-2025-26.csv';
+  const weeks = read(csv).trim().split('\n').slice(1).map(line => line.split(','));
+  assert.equal(weeks.length, 28);
+  assert.equal(weeks[0][2], '2025-10-13');
+  assert.equal(weeks[27][3], '2026-04-26');
+  const day = 86400000;
+  for (const [i, row] of weeks.entries()) {
+    assert.equal(Date.parse(row[2]), Date.parse(weeks[0][2]) + i * 7 * day);
+    assert.equal(Date.parse(row[3]) - Date.parse(row[2]), 6 * day);
+    assert.equal(row[5], '514');
+    assert.equal(row[8], '2026-12-11');
+  }
+  assert.deepEqual([weeks[12][2], weeks[12][3], weeks[12][6]], ['2026-01-05', '2026-01-11', '5002']);
+  const periods = ['autunno','inverno','primavera'].map(p => weeks.filter(w => w[4] === p));
+  assert.deepEqual(periods.map(group => group.length), [7,13,8]);
+  const sums = periods.map(group => group.reduce((sum,w) => sum + Number(w[6]), 0));
+  assert.deepEqual(sums, [25551,59244,33240]);
+  const means = sums.map((sum,i) => sum / periods[i].length);
+  assert.equal(Math.round(means[1] - means[0]), 907);
+  const change = ((means[1] / means[0] - 1) * 100).toFixed(1);
+  assert.equal(change, '24.9');
+  for (const locale of ['', 'en/']) {
+    const format = new Intl.NumberFormat(locale ? 'en-GB' : 'it-IT', {
+      maximumFractionDigits: 0, useGrouping: 'always'
+    });
+    for (const path of ['articoli/riforma-sanitaria.html','dashboard/riforma-sanitaria/index.html']) {
+      const page = read(locale + path);
+      const chart = page.split('id="ricoveri-inverno">')[1].split('</figure>')[0];
+      assert.ok(chart.includes(csv) && chart.includes(weeks[0][9]));
+      assert.deepEqual([...chart.matchAll(/<b>([^<]+)<\/b>/g)].map(m => m[1]), means.map(n => format.format(n)));
+      const intro = page.split('id="pressione-inverno">')[1].split('<figure')[0];
+      assert.ok(intro.includes((locale ? change : change.replace('.', ',')) + '%'));
+      assert.ok(intro.includes(format.format(5002)));
+      assert.ok(page.includes('href="#tirocini-inverno"'));
+    }
+  }
+});
+
+test('winter schedule and placement controls agree with the reference budget on all pages', () => {
+  const controls = Object.entries(model.parameters).filter(([,p]) => p.group === 'placements');
+  assert.equal(controls.length, 7);
+  const result = simulate(model, scenario(model));
+  for (const locale of ['', 'en/']) {
+    const format = new Intl.NumberFormat(locale ? 'en-GB' : 'it-IT', {
+      minimumFractionDigits: 1, maximumFractionDigits: 1
+    });
+    for (const path of ['articoli/riforma-sanitaria.html','dashboard/riforma-sanitaria/index.html']) {
+      const page = read(locale + path);
+      const placement = page.split('id="tirocini">')[1].split('</section>')[0];
+      assert.ok(placement.includes('id="tirocini-inverno"') && placement.includes('2027/28'));
+      assert.ok(placement.includes('id="indennita-tirocini"'));
+      assert.ok(placement.includes(locale ? '6 Dec – 16 Jan' : '6 dic – 16 gen'));
+      for (const [key, spec] of controls) {
+        const input = placement.split('data-quick="' + key + '"');
+        assert.equal(input.length, 2);
+        assert.ok(input[0].endsWith('value="' + spec.values[1] + '" '));
+      }
+      for (const key of ['placementGross','placementBudget','placementSetup']) {
+        assert.ok(placement.includes('data-value="' + key + '" data-format="one">' + format.format(result[key]) + '</span>'));
+      }
+      assert.equal(page.split('data-value="placementNet"').length - 1, 2);
     }
   }
 });
