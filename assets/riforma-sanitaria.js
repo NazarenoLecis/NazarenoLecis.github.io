@@ -1,4 +1,4 @@
-import { scenario, simulate } from './riforma-sanitaria-model.js?v=20261211-5';
+import { scenario, simulate } from './riforma-sanitaria-model.js?v=20261212-6';
 
 const root = document.querySelector('.rs');
 const lang = document.documentElement.lang === 'en' ? 'en' : 'it';
@@ -20,21 +20,22 @@ const groups = {
   savings: t('Risparmi di cassa', 'Cash savings'),
   setup: t('Investimenti e avvio', 'Investment and setup')
 };
-const key = 'sanita-italia/riforma-sanitaria-v5.json';
-const storageKey = 'rs:2026-12-11.5';
+const key = 'sanita-italia/riforma-sanitaria-v6.json';
+const storageKey = 'rs:2026-12-12.6';
 const all = selector => [...root.querySelectorAll(selector)];
 const form = root.querySelector('#rs-fields');
 const status = root.querySelector('#rs-status');
 
 function validate(data) {
-  if (!data.assumptions?.staffCostBasis || data.version !== '2026-12-11.5' || Object.keys(data.parameters).length !== 102) return false;
+  if (!data.assumptions?.staffCostBasis || data.version !== '2026-12-12.6' || Object.keys(data.parameters).length !== 105) return false;
   const inputs = Object.values(data.parameters);
   if (!inputs.every(p => Object.hasOwn(groups, p.group) && p[lang]?.length === 2 &&
       p.values.length === 3 && p.values.every(n => Number.isFinite(n) && n >= p.min && n <= p.max))) return false;
   const r = simulate(data, scenario(data));
-  return Object.values(r).every(Number.isFinite) && Math.abs(r.budget - 15735.649444) < 0.00001
-    && Math.abs(r.total - 16526.863541) < 0.00001 && Math.abs(r.start - 5179.501) < .00001
-    && r.placementNet === 207.5 && Math.abs(r.placementSetup - 621.706) < .00001
+  return Object.values(r).every(Number.isFinite) && Math.abs(r.budget - 15881.324444) < 0.00001
+    && Math.abs(r.total - 16526.863541) < 0.00001 && Math.abs(r.start - 5537.108682) < .00001
+    && r.placementShare === 50 && r.nursingRate === 9.06 && r.ossRate === 7.37
+    && Math.abs(r.placementNet - 353.175) < .00001 && Math.abs(r.placementSetup - 979.313682) < .00001
     && r.served === 900000 && r.ossWork === 216000000 && r.converted === 0 && r.ltcClaims === 3600;
 }
 
@@ -116,14 +117,36 @@ function download(data, values, result) {
       number(z[id]), t('milioni di euro annui', 'EUR million/year')
     ]));
   }
+  const hourUnit = t('€ lordi per ora', 'gross €/hour');
+  const monthUnit = t('€ lordi nel mese di esempio', 'gross € in example month');
+  const courseUnit = t('€ lordi per corso', 'gross € for full course');
+  for (const share of [50, 60]) {
+    const group = t('Tirocini al ', 'Placements at ') + share + '%';
+    for (const [prefix, profile] of [['nursing', t('Infermieristica','Nursing')], ['oss', t('OSS','Care assistant')]]) {
+      for (const [suffix, unit] of [['Rate', hourUnit], ['Month', monthUnit], ['Grant', courseUnit]]) {
+        csv.push([group, profile, number(result[prefix + suffix + share]), unit]);
+      }
+    }
+    csv.push([group, t('Corsi ordinari', 'Ordinary courses'), number(result['placementGross' + share]), t('milioni di € annui','€ million/year')],
+      [group, t('Posti aggiuntivi', 'Additional places'), number(result['placementSetup' + share]), t('milioni di € sul piano','€ million over rollout')]);
+  }
   csv.push([groups.network, t('Infermieri', 'Nurses'), number(result.nurses), 'FTE'],
     [groups.network, t('OSS', 'Care assistants'), number(result.assistants), 'FTE']);
   for (const [id, label, unit] of [
+    ['nursingFullHourly', t('Infermiere, lordo orario di riferimento','Nurse, reference gross pay'), hourUnit],
+    ['ossFullHourly', t('OSS, lordo orario di riferimento','Care assistant, reference gross pay'), hourUnit],
+    ['nursingRate', t('Infermieristica, indennità oraria','Nursing, placement allowance'), hourUnit],
+    ['ossRate', t('OSS, indennità oraria','Care assistant, placement allowance'), hourUnit],
+    ['nursingMonthHours', t('Infermieristica, ore nel mese di esempio','Nursing, hours in example month'), 'h'],
+    ['ossMonthHours', t('OSS, ore nel mese di esempio','Care assistant, hours in example month'), 'h'],
+    ['nursingMonth', t('Infermieristica, indennità mensile','Nursing, amount for example month'), monthUnit],
+    ['ossMonth', t('OSS, indennità mensile','Care assistant, amount for example month'), monthUnit],
     ['nursingGrant', t('Indennità per studente di Infermieristica','Placement allowance per nursing student'), t('€ per triennio','€ per degree')],
     ['ossGrant', t('Indennità per allievo OSS','Placement allowance per care assistant trainee'), t('€ per corso','€ per course')],
     ['nursingOrdinary', t('Indennità lorde, corsi ordinari di Infermieristica','Gross allowances, ordinary nursing intake'), t('milioni di € annui','€ million/year')],
     ['ossOrdinary', t('Indennità lorde, corsi ordinari OSS','Gross allowances, ordinary care assistant intake'), t('milioni di € annui','€ million/year')],
     ['placementGross', t('Indennità ordinarie prima delle coperture','Ordinary allowances before existing funding'), t('milioni di € annui','€ million/year')],
+    ['placementBudget', t('Spesa pubblica aggiuntiva per i tirocini ordinari','Additional public spending on ordinary placements'), t('milioni di € annui','€ million/year')],
     ['placementOffset', t('Indennità ordinarie già coperte','Existing funding applied to ordinary placements'), t('milioni di € annui','€ million/year')],
     ['nursingRollout', t('Indennità, posti aggiuntivi di Infermieristica','Allowances for extra nursing places'), t('milioni di € sul piano','€ million over rollout')],
     ['ossRollout', t('Indennità, posti aggiuntivi OSS','Allowances for extra care assistant places'), t('milioni di € sul piano','€ million over rollout')],
@@ -280,6 +303,10 @@ function init(data) {
       Object.entries(data.parameters).every(([id, field]) => field.values[i] === values[id]));
     let label = t('Scenario personalizzato', 'Custom scenario');
     buttons.forEach(b => {
+      if (b.dataset.do === 'placement50' || b.dataset.do === 'placement60') {
+        b.setAttribute('aria-pressed', String(b.dataset.do === 'placement' + values.placementShare));
+        return;
+      }
       if (!/^[0-2]$/.test(b.dataset.do)) return;
       const selected = active === +b.dataset.do;
       if (b.closest('.rs-main')) {
@@ -310,6 +337,8 @@ function init(data) {
   buttons.forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.do;
     if (k === 'csv') download(data, values, result);
+    else if (k === 'placement50') set({ placementShare: 50 });
+    else if (k === 'placement60') set({ placementShare: 60 });
     else if (k === 'recognitionExample') set({ recognisedNurses: 1000 });
     else if (k === 'reviewExample') set({ reviewCases: 100000, digitalMinutes: 3, aideMinutes: 4, supervisionMinutes: 1, rosterShare: 50 });
     else if (k === 'resetReviews') set({ reviewCases: 0, digitalMinutes: 0, aideMinutes: 0, supervisionMinutes: 1, rosterShare: 0 });

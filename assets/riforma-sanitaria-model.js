@@ -110,18 +110,46 @@ export function simulate(data, x) {
   // Ordinary cohorts recur annually. At steady state each intake generates a
   // full course of certified hours across overlapping classes. The extra
   // initial intakes are instead funded once, using unrounded cohort totals.
-  const placementRate = x.placementRate ?? 0;
-  const nursingGrant = placementRate * (x.nursingHoursPaid ?? 0);
-  const ossGrant = placementRate * (x.ossHoursPaid ?? 0);
-  const nursingOrdinary = nursingGrant * (x.regularNursing ?? 0) / M;
-  const ossOrdinary = ossGrant * (x.regularOss ?? 0) / M;
-  const placementGross = nursingOrdinary + ossOrdinary;
+  // The occupational benchmarks are fixed gross earnings, independent of
+  // employer costs and of the effective hours used to plan shifts.
+  const placementShare = x.placementShare ?? 0;
+  const placementMonthHours = x.placementMonthHours ?? 0;
+  const nursingGrossPay = x.nursingGrossPay ?? 0;
+  const ossGrossPay = x.ossGrossPay ?? 0;
+  const annualDivisor = (a.placementMonthlyDivisor ?? 156) * 12;
+  const nursingFullHourly = nursingGrossPay * (1 + pct(x.payRise)) / annualDivisor;
+  const ossFullHourly = ossGrossPay * (1 + pct(x.payRise)) / annualDivisor;
+  const nursingHoursPaid = x.nursingHoursPaid ?? 0;
+  const ossHoursPaid = x.ossHoursPaid ?? 0;
+  const nursingMonthHours = Math.min(placementMonthHours, nursingHoursPaid);
+  const ossMonthHours = Math.min(placementMonthHours, ossHoursPaid);
+  const money = n => Math.round((n + Number.EPSILON) * 100) / 100;
+  const rate = (hourly, share) => money(hourly * pct(share));
+  function allowances(share) {
+    // v5 specified one flat amount. Keep archived inputs reproducible.
+    const flat = x.placementShare == null ? x.placementRate ?? 0 : null;
+    const nursingRate = flat ?? rate(nursingFullHourly, share);
+    const ossRate = flat ?? rate(ossFullHourly, share);
+    const nursingMonth = money(nursingRate * nursingMonthHours);
+    const ossMonth = money(ossRate * ossMonthHours);
+    const nursingGrant = money(nursingRate * nursingHoursPaid);
+    const ossGrant = money(ossRate * ossHoursPaid);
+    const nursingOrdinary = nursingGrant * (x.regularNursing ?? 0) / M;
+    const ossOrdinary = ossGrant * (x.regularOss ?? 0) / M;
+    const placementGross = nursingOrdinary + ossOrdinary;
+    const nursingRollout = nursingGrant * nurseIntake / M;
+    const ossRollout = ossGrant * ossIntake / M;
+    return { nursingRate, ossRate, nursingMonth, ossMonth, nursingGrant, ossGrant,
+      nursingOrdinary, ossOrdinary, placementGross, nursingRollout, ossRollout,
+      placementSetup: nursingRollout + ossRollout };
+  }
+  const half = allowances(50);
+  const sixty = allowances(60);
+  const selected = placementShare === 50 ? half : placementShare === 60 ? sixty : allowances(placementShare);
+  const { placementGross, placementSetup } = selected;
   const placementOffset = Math.min(placementGross, x.placementCredit ?? 0);
   const placementNet = placementGross - placementOffset;
   const tutorCost = x.tutorCost ?? 0;
-  const nursingRollout = nursingGrant * nurseIntake / M;
-  const ossRollout = ossGrant * ossIntake / M;
-  const placementSetup = nursingRollout + ossRollout;
   const palWork = additional * x.hours;
   const nurseHomeTotal = nurseWork + palWork;
   const nurseTotalHours = nurses * x.hours;
@@ -200,11 +228,23 @@ export function simulate(data, x) {
   const start = bridgeSetup + facilities + x.digital + x.hospitals + x.equipment + backlog + x.onboarding + training + placementSetup;
 
   return {
-    placementRate, nursingGrant, ossGrant, nursingOrdinary, ossOrdinary, placementGross,
+    ...selected, placementShare, placementMonthHours, nursingMonthHours, ossMonthHours,
+    nursingGrossPay, ossGrossPay, nursingFullHourly, ossFullHourly,
+    nursingRate50: half.nursingRate, nursingRate60: sixty.nursingRate,
+    ossRate50: half.ossRate, ossRate60: sixty.ossRate,
+    nursingMonth50: half.nursingMonth, nursingMonth60: sixty.nursingMonth,
+    ossMonth50: half.ossMonth, ossMonth60: sixty.ossMonth,
+    nursingGrant50: half.nursingGrant, nursingGrant60: sixty.nursingGrant,
+    ossGrant50: half.ossGrant, ossGrant60: sixty.ossGrant,
+    nursingMonthDelta: money(sixty.nursingMonth - half.nursingMonth),
+    nursingGrantDelta: money(sixty.nursingGrant - half.nursingGrant),
+    placementGross50: half.placementGross, placementGross60: sixty.placementGross,
+    placementSetup50: half.placementSetup, placementSetup60: sixty.placementSetup,
+    placementGrossDelta: sixty.placementGross - half.placementGross,
+    placementSetupDelta: sixty.placementSetup - half.placementSetup,
     placementOffset, placementNet, tutorCost, placementBudget: placementNet + tutorCost,
-    nursingRollout, ossRollout, placementSetup,
     regularNursing: x.regularNursing ?? 0, regularOss: x.regularOss ?? 0,
-    nursingHoursPaid: x.nursingHoursPaid ?? 0, ossHoursPaid: x.ossHoursPaid ?? 0,
+    nursingHoursPaid, ossHoursPaid,
     recognisedUsed, fewerEntrants, reviewsUsed, reviewLimit, recordsHours, aideHours, supervisionHours,
     netNurseHours, rosterHours, patientHours, aideFte, aideEmployerCost, aidePayroll, bridgeSetup,
     specialistGap, specialistIntake, specialistAnnual, specialistCohorts, specialistTraining,

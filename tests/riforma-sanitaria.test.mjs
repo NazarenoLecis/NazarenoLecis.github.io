@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { scenario, simulate } from '../assets/riforma-sanitaria-model.js';
 
-const file = new URL('../data/sanita-italia/riforma-sanitaria-v5.json', import.meta.url);
+const file = new URL('../data/sanita-italia/riforma-sanitaria-v6.json', import.meta.url);
 const data = JSON.parse(readFileSync(file, 'utf8'));
 const run = (changes = {}, index = 1) => simulate(data, { ...scenario(data, index), ...changes });
 const near = (a, b) => assert.ok(Math.abs(a - b) < 0.00001, a + ' != ' + b);
 
 test('three scenarios include home care and residential cover (EUR millions)', () => {
-  const expected = [[5703.211739, 5862.225165, 1806.5945], [15735.649444, 16526.863541, 5179.501],
-    [40983.607906, 42478.680410, 13469.34275]];
-  assert.equal(Object.keys(data.parameters).length, 102);
+  const expected = [[5833.366739, 5862.225165, 1916.721167], [15881.324444, 16526.863541, 5537.108682],
+    [41144.522906, 42478.680410, 14530.0399335]];
+  assert.equal(Object.keys(data.parameters).length, 105);
   expected.forEach(([budget, total, start], index) => {
     const z = run({}, index);
     near(z.budget, budget);
@@ -44,8 +44,8 @@ test('shared nurses are bounded, the ANT comparison and unused hours are not exp
   near(run({users: 0}).budget, r.budget - r.intensive - r.home + r.palliativeNurses);
   near(run({catchment: 15000}).home, r.home);
   near(run({catchment: 15000}).newClinics, 2128);
-  near(run({payRise: 10}).budget, 14535.034909);
-  near(run({payRise: 20}).budget, 16936.263979);
+  near(run({payRise: 10}).budget, 14665.189909);
+  near(run({payRise: 20}).budget, 17097.178979);
 });
 
 test('actual savings affect annual expenditure once, setup costs remain separate', () => {
@@ -170,7 +170,7 @@ test('recognition fills vacancies and reduces full degrees without changing ongo
   assert.equal(recognised.fewerEntrants, 1250);
   assert.equal(recognised.nurseIntake, base.nurseIntake - 1250);
   near(recognised.budget, base.budget);
-  near(recognised.start - base.start, 2 + recognised.nurseTraining - base.nurseTraining - 1250 * 7000 / 1e6);
+  near(recognised.start - base.start, 2 + recognised.nurseTraining - base.nurseTraining - 1250 * base.nursingGrant / 1e6);
   const remaining = run({qualifiedNurses: base.nurseHires - 1, recognisedNurses: 90000});
   assert.equal(remaining.recognisedUsed, 1);
   assert.equal(remaining.nurseReady, base.nurseHires);
@@ -212,26 +212,26 @@ test('record keeping, assigned tasks and supervision share only actual scheduled
   near(run({...values, reviewCases: 0}).aidePayroll, 0);
 });
 
-test('the v3 and v4 snapshots still produce their original headline totals', () => {
-  for (const version of [3, 4]) {
+test('the v3, v4 and v5 snapshots still produce their original headline totals', () => {
+  for (const version of [3, 4, 5]) {
     const url = new URL('../data/sanita-italia/riforma-sanitaria-v' + version + '.json', import.meta.url);
     const old = JSON.parse(readFileSync(url, 'utf8'));
     const r = simulate(old, scenario(old));
-    near(r.budget, 15528.149444);
+    near(r.budget, version === 5 ? 15735.649444 : 15528.149444);
     near(r.total, 16526.863541);
-    near(r.start, 4557.795);
+    near(r.start, version === 5 ? 5179.501 : 4557.795);
     assert.ok(Object.values(r).every(Number.isFinite));
   }
 });
 
 test('ordinary placements recur, extra places are funded once, and neither replaces staff', () => {
-  const base = run(), zero = run({placementRate: 0});
-  near(base.nursingOrdinary, 20000 * 1400 * 5 / 1e6);
-  near(base.ossOrdinary, 30000 * 450 * 5 / 1e6);
-  near(base.placementNet, 207.5);
-  near(base.placementSetup, (26593 * 1400 + 193580 * 450) * 5 / 1e6);
-  near(base.start - zero.start, 621.706);
-  near(base.budget - zero.budget, 207.5);
+  const base = run(), zero = run({placementShare: 0});
+  near(base.nursingOrdinary, 20000 * 1400 * 9.06 / 1e6);
+  near(base.ossOrdinary, 30000 * 450 * 7.37 / 1e6);
+  near(base.placementNet, 353.175);
+  near(base.placementSetup, (26593 * 1400 * 9.06 + 193580 * 450 * 7.37) / 1e6);
+  near(base.start - zero.start, 979.313682);
+  near(base.budget - zero.budget, 353.175);
   for (const key of ['total','savings','nurses','assistants','training','nurseTotalHours','ossTotalHours','services']) {
     near(base[key], zero[key]);
   }
@@ -239,19 +239,80 @@ test('ordinary placements recur, extra places are funded once, and neither repla
   const extraOnly = run({regularNursing: 0, regularOss: 0});
   near(extraOnly.placementNet, 0);
   near(extraOnly.placementSetup, base.placementSetup);
-  near(run({placementRate: 2.5}).placementSetup, base.placementSetup / 2);
-  near(run({placementRate: 3.5, nursingHoursPaid: 0, ossHoursPaid: 400}).placementGross, 42);
+  near(run({placementShare: 60}).placementSetup, 1174.753514);
+  near(run({placementShare: 60, nursingHoursPaid: 0, ossHoursPaid: 400}).placementGross, 8.84 * 400 * 30000 / 1e6);
 });
 
 test('existing placement funds are capped and extra tutor costs use real resources', () => {
   const base = run(), withCover = run({placementCredit: 27.5, tutorCost: 10});
-  near(withCover.placementBudget, 190);
+  near(withCover.placementBudget, 335.675);
   near(withCover.budget - base.budget, -17.5);
   near(withCover.total - base.total, 10);
   near(withCover.start, base.start);
   const capped = run({placementCredit: 500});
-  near(capped.placementOffset, 207.5);
+  near(capped.placementOffset, 353.175);
   near(capped.placementNet, 0);
-  near(capped.budget, run({placementRate: 0}).budget);
+  near(capped.budget, run({placementShare: 0}).budget);
   near(run({redirect: 20, placementCredit: 500}).total, base.total);
+});
+
+test('entry pay includes fixed allowances and the thirteenth month once per occupation', () => {
+  const x = scenario(data);
+  const { nursing, oss } = data.assumptions.entryPayComponents;
+  const sum = parts => Object.values(parts).reduce((a,b) => a + b, 0);
+  near(sum(nursing), x.nursingGrossPay);
+  near(sum(oss), x.ossGrossPay);
+  near(x.nursingGrossPay, 24918.93 + 2076.58 + 1000 + 87.79 * 12 + 433.82);
+  near(x.ossGrossPay, 21545.34 + 1795.45 + 43.51 * 12 + 9.55 * 13);
+  const original = run({payRise: 0});
+  near(original.nursingFullHourly, x.nursingGrossPay / (156 * 12));
+  near(original.ossFullHourly, x.ossGrossPay / (156 * 12));
+  assert.deepEqual([original.nursingRate50, original.nursingRate60, original.ossRate50, original.ossRate60],
+    [7.87, 9.45, 6.41, 7.69]);
+  const z = run();
+  near(z.nursingFullHourly, 1.15 * original.nursingFullHourly);
+  near(z.ossFullHourly, 1.15 * original.ossFullHourly);
+  near(run({nursingGrossPay: 40000}).ossRate, z.ossRate);
+  near(run({ossGrossPay: 20000}).nursingRate, z.nursingRate);
+  const costly = run({nurseCost: 70000, ossCost: 50000, hours: 1650, charges: 40});
+  near(costly.nursingRate, z.nursingRate);
+  near(costly.ossRate, z.ossRate);
+});
+
+test('comparing two allowance rates changes the public budget once and keeps care hours unchanged', () => {
+  const a = run(), b = run({placementShare: 60});
+  assert.equal(a.placementShare, 50);
+  for (const [result, share] of [[a,50],[b,60]]) {
+    for (const k of ['nursingRate','ossRate','nursingMonth','ossMonth','nursingGrant','ossGrant','placementGross','placementSetup']) {
+      near(result[k], a[k + share]);
+      near(result[k], b[k + share]);
+    }
+  }
+  assert.deepEqual([a.nursingRate,a.ossRate,b.nursingRate,b.ossRate], [9.06,7.37,10.87,8.84]);
+  assert.deepEqual([a.nursingMonth,b.nursingMonth,a.ossMonth,b.ossMonth], [1268.4,1521.8,1031.8,1237.6]);
+  assert.deepEqual([a.nursingGrant,b.nursingGrant,a.ossGrant,b.ossGrant], [12684,15218,3316.5,3978]);
+  near(a.nursingMonthDelta,253.4);
+  near(a.nursingGrantDelta,2534);
+  near(a.placementGrossDelta,70.525);
+  near(a.placementSetupDelta,195.439832);
+  near(b.budget - a.budget, a.placementGrossDelta);
+  near(b.start - a.start, a.placementSetupDelta);
+  for (const key of ['nurses','assistants','training','savings','total','ossTotalHours','nurseTotalHours']) {
+    near(a[key],b[key]);
+  }
+});
+
+test('a change in the example month leaves annual and rollout costs unchanged', () => {
+  const a = run(), b = run({placementMonthHours: 0}), c = run({placementMonthHours: 80});
+  near(b.nursingMonth,0);
+  near(b.ossMonth,0);
+  near(c.nursingMonth,80 * 9.06);
+  near(c.ossMonth60,80 * 8.84);
+  for (const k of ['budget','total','start','placementGross','nursingGrant','ossGrant']) {
+    near(b[k],a[k]);
+    near(c[k],a[k]);
+  }
+  const short = run({nursingHoursPaid: 20, ossHoursPaid: 0});
+  near(short.nursingMonth,20 * short.nursingRate);
+  near(short.ossMonth,0);
 });
