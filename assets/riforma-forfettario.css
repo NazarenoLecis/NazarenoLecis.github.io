@@ -38,9 +38,47 @@ html[data-theme="light"] .forfettario { --accent: #ad390c; }
 .forfettario figcaption { margin-top: 1em; }
 .forfettario #fonti { margin-top: 2.5em; border-top: 1px solid var(--line); }
 .forfettario #fonti h2 { margin-top: 1em; }
-.forfettario #fonti ul { padding-left: 1.1em; font-size: 1rem; line-height: 1.6; }
-.forfettario #fonti li { margin-bottom: .82em; }
-.forfettario #fonti li::marker { color: var(--muted); }
+.forfettario .citation {
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-underline-offset: .19em;
+  text-decoration-thickness: .085em;
+}
+.forfettario .citation:hover, .forfettario .citation:focus-visible { color: var(--accent); }
+.forfettario .citation:target {
+  background: var(--glow);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.forfettario #fonti .references {
+  margin: 0;
+  padding-left: 2em;
+  font-size: 1rem;
+  line-height: 1.52;
+}
+.forfettario .references li {
+  padding: .75em .8em .65em;
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid transparent;
+}
+.forfettario .references li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+.forfettario .references li:target {
+  border-left-color: var(--accent);
+  background: var(--glow);
+  outline: none;
+}
+.forfettario .references li:target::marker { color: var(--accent); font-weight: 700; }
+.forfettario .source-author { display: block; font-weight: 650; }
+.forfettario .original { display: block; width: fit-content; max-width: 100%; padding: .2em 0; }
+.forfettario .return {
+  display: inline-block;
+  margin-right: 1em;
+  padding: .32em 0;
+  font-size: .925em;
+  color: var(--muted);
+}
+.forfettario .return:hover, .forfettario .return:focus-visible { color: var(--accent); }
 @media (max-width: 900px) {
   .forfettario { --anchor-gap: 160px; }
   .site-header .header-tools, .site-header .header-inner > .sun { grid-area: 1 / 2; }
