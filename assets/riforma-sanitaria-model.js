@@ -160,7 +160,10 @@ export function simulate(data, x) {
   const digital = x.aiUsers * x.license / M + x.booking;
   const employeesOnLeave = d.employees * pct(x.uptake);
   const prevention = employeesOnLeave * pct(x.newTests) * x.examCost / M;
-  const timeValue = employeesOnLeave * pct(x.dayUsed) * x.dayCost / M;
+  // Earlier snapshots granted a full day. Usage is a share of the entitlement.
+  const leaveDaysPerUser = (a.preventiveLeaveDays ?? 1) * pct(Math.min(100, Math.max(0, x.dayUsed)));
+  const leaveHours8h = leaveDaysPerUser * 8;
+  const timeValue = employeesOnLeave * leaveDaysPerUser * x.dayCost / M;
   const cover = timeValue * pct(x.replacement);
   const stateCover = cover * d.publicEmployees / d.employees;
   const privateCover = cover - stateCover;
@@ -260,7 +263,7 @@ export function simulate(data, x) {
     nurses, assistants, shared, additional, intensiveFte, ant, released,
     palliativeDoctors, palliativeNurses, onCall, physicians, premises, basicTests, helpline,
     operations, referrals, shortages, specialistPay, training, mental, nutrition, waiting, digital,
-    employeesOnLeave, prevention, timeValue, cover, stateCover, privateCover,
+    employeesOnLeave, leaveHours8h, prevention, timeValue, cover, stateCover, privateCover,
     ltcGapBefore, ltcGapAfter, ltcBills, ltcMonthlyBenefit, ltcPatient, ltcHouseholdYear, ltcClaims, ltcPremiums, ltcFees,
     ltcContribution, ltcEmployeeMonth, premiumsWithout, employeeWithout: employee / 12 - ltcEmployeeMonth,
     ltcRemaining: ltcBills - ltcClaims, outpatientClaims,

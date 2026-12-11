@@ -5,7 +5,7 @@ import { scenario, simulate } from '../assets/riforma-sanitaria-model.js';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const data = JSON.parse(read('data/sanita-italia/riforma-sanitaria-evidenze-v1.json'));
-const model = JSON.parse(read('data/sanita-italia/riforma-sanitaria-v6.json'));
+const model = JSON.parse(read('data/sanita-italia/riforma-sanitaria-v7.json'));
 const italy = data.community.find(r => r.geo === 'Italia');
 const regions = data.community.filter(r => r !== italy);
 
@@ -129,9 +129,14 @@ test('the record and booking examples use the existing cost model and separate i
     const article = read(locale + 'articoli/riforma-sanitaria.html');
     const introduction = article.split('<h2 id="introduzione">')[1].split('<h2 id="contesto">')[0];
     assert.match(introduction, /1978/);
-    assert.doesNotMatch(introduction, /200 (chilo|kilo)|15[.,]88/);
+    const billions = number => (number / 1000).toFixed(2).replace('.', locale ? '.' : ',');
+    assert.doesNotMatch(introduction, /200 (chilo|kilo)/);
+    assert.ok(!introduction.includes(billions(reference.budget)));
     assert.ok(article.indexOf('id="rete"') < article.search(/200 (chilo|kilo)/));
-    assert.match(article.split('<h3 id="scenari">')[1].split('id="simulatore"')[0], /15[.,]88/);
+    const overview = article.split('<h3 id="scenari">')[1].split('id="simulatore"')[0];
+    for (const amount of [reference.budget, reference.total, reference.start]) {
+      assert.ok(overview.includes(billions(amount)));
+    }
     for (const page of [article, read(locale + 'dashboard/riforma-sanitaria/index.html')]) {
       for (const id of ['digitale','documentazione','prenotazioni','esempio-prenotazione','costi-digitali']) {
         assert.equal(page.split('id="' + id + '"').length - 1, 1);
@@ -184,7 +189,7 @@ test('staffing, nursing time and setup can be explored on all four pages', () =>
       }
       assert.doesNotMatch(page, /87 (ipotesi|parametri|parameters|model inputs)/);
       assert.ok(page.includes('data-bar="clinicStaff operations aidePayroll"'));
-      assert.ok(page.includes('riforma-sanitaria.js?v=20261212-6'));
+      assert.ok(page.includes('riforma-sanitaria.js?v=20261212-7'));
     }
   }
 });
@@ -342,5 +347,24 @@ test('winter plan keeps the evidence and the illustrative flu budget separate fr
       return plan.trim();
     });
     assert.equal(plans[0], plans[1]);
+  }
+});
+
+test('check-up leave and paid cover match the reference scenario in both languages', () => {
+  const reference = simulate(model, scenario(model));
+  for (const locale of ['', 'en/']) {
+    const fmt = (n, digits) => new Intl.NumberFormat(locale ? 'en-GB' : 'it-IT', {
+      minimumFractionDigits: digits, maximumFractionDigits: digits
+    }).format(n);
+    for (const file of ['articoli/riforma-sanitaria.html', 'dashboard/riforma-sanitaria/index.html']) {
+      const page = read(locale + file);
+      assert.ok(page.includes(locale ? 'half a day of paid leave each year' : 'mezza giornata di permesso retribuito all’anno'));
+      assert.doesNotMatch(page, /one paid day a year|one day of paid preventive leave|una giornata retribuita|un giorno all’anno per il check-up/i);
+      for (const [field, digits] of [['leaveHours8h', 0], ['cover', 2], ['stateCover', 2], ['privateCover', 2], ['timeValue', 1]]) {
+        const entries = page.split('data-value="' + field + '"').slice(1);
+        assert.ok(entries.length > 0);
+        for (const part of entries) assert.equal(part.split('</span>')[0].split('>')[1], fmt(reference[field], digits));
+      }
+    }
   }
 });
