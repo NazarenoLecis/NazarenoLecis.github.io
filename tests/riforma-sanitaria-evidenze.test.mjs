@@ -375,3 +375,48 @@ test('check-up leave and paid cover match the reference scenario in both languag
     }
   }
 });
+
+test('hospice capacity and hypothetical bed days use distinct national denominators in both languages', () => {
+  const csv = 'data/sanita-italia/riforma-sanitaria-hospice-2023-2024.csv';
+  const rows = read(csv).trim().split('\n').slice(1).map(line => line.split(',', 6));
+  const values = Object.fromEntries(rows.map(([, , , key, value]) => [key, Number(value)]));
+  const { residenti, letti, ricoveri, da_ospedale } = values;
+  assert.deepEqual([residenti, letti, ricoveri, da_ospedale], [58_971_230, 3_351, 57_652, 33_807]);
+  assert.equal(values.quota_da_ospedale, +(100 * da_ospedale / ricoveri).toFixed(1));
+  assert.equal(values.durata_da_1_a_7_giorni, +(100 * 24_534 / ricoveri).toFixed(2));
+  assert.equal(values.attesa_oltre_7_giorni, 10.94);
+  assert.equal(values.letti_per_100000, +(letti * 100_000 / residenti).toFixed(2));
+  for (const threshold of [8, 10]) {
+    const beds = Math.round(residenti * threshold / 100_000);
+    assert.equal(values['posti_a_' + threshold], beds);
+    assert.equal(values['differenza_a_' + threshold], beds - letti);
+  }
+  for (const locale of ['', 'en/']) {
+    const fmt = n => new Intl.NumberFormat(locale ? 'en-GB' : 'it-IT', { useGrouping: 'always' }).format(n);
+    const sections = ['articoli/riforma-sanitaria.html', 'dashboard/riforma-sanitaria/index.html'].map(path => {
+      const page = read(locale + path);
+      const parts = page.split('<section class="rs-card rs-plan" id="hospice">');
+      assert.equal(parts.length, 2);
+      const section = parts[1].split('</section>')[0];
+      assert.ok(page.split('<nav class="rs-links"')[1].split('</nav>')[0].includes('href="#hospice"'));
+      assert.ok(page.split('id="simulatore">')[1].split('</p>')[0].includes('href="#hospice"'));
+      assert.ok(section.includes('href="/' + csv + '"'));
+      assert.doesNotMatch(section, /data-(?:value|quick|bar)=|<input/);
+      const sources = page.split('<section id="fonti">')[1];
+      for (const [,url] of section.matchAll(/href="(https:[^"]+)"/g)) assert.ok(sources.includes(url), url);
+      for (const [, , , key, , unit] of rows.filter(r => r[0] !== 'ipotesi')) {
+        const label = fmt(values[key]) + (unit === '%' ? '%' : '');
+        assert.ok(section.includes(label), label);
+      }
+      for (const days of [1, 2, 3, 5]) {
+        const freed = da_ospedale * days;
+        const beds = Math.round(freed / 365);
+        assert.equal(values['giornate_recuperate_media_' + days], freed);
+        assert.equal(values['letti_equivalenti_media_' + days], beds);
+        assert.ok(section.includes('<th scope="row">' + days + '</th><td>' + fmt(freed) + '</td><td>' + fmt(beds) + '</td>'));
+      }
+      return section;
+    });
+    assert.equal(sections[0], sections[1]);
+  }
+});
