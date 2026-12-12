@@ -1,0 +1,60 @@
+/* Two candidates per post fill the track. The marker at 1 is the same in every row. */
+.rs-recruit-bars li {
+  display: grid;
+  grid-template-columns: minmax(15em, 32%) minmax(0, 1fr) 3.2em;
+  gap: 1.15em;
+  align-items: center;
+  font-weight: 680;
+}
+.rs-recruit .rs-recruit-bars li { padding-block: .62em; }
+.rs-recruit-bars small {
+  display: block;
+  margin-top: .12em;
+  font-size: .9rem;
+  color: var(--muted);
+  font-weight: 450;
+}
+.rs-recruit-bars li > div {
+  position: relative;
+  height: 15px;
+  background: var(--line);
+  border-radius: 2px;
+}
+.rs-recruit-bars li > div::after {
+  content: "";
+  position: absolute;
+  inset: -4px auto -4px calc(50% - 1px);
+  width: 2px;
+  background: var(--text);
+}
+.rs-recruit-bars i { display: block; height: 100%; background: var(--neutral-bar); }
+.rs-recruit-bars b { text-align: right; font-size: 1.16em; }
+.rs-recruit-bars .rs-below i { background: var(--orange); }
+.rs-recruit-bars .rs-below b { color: var(--accent); }
+.rs-recruit .rs-recruit-key { font-size: .94rem; font-weight: 620; margin: 1.15em 0 .45em; }
+.rs-recruit .rs-recruit-note { color: var(--muted); font-size: .88rem; line-height: 1.55; margin: .55em 0 1.1em; }
+.rs-recruit .rs-recruit-download { font-weight: 650; font-size: .95rem; margin: 1.05em 0 0; }
+.rs-recruit .rs-recruit-round:last-of-type { border-bottom: 0; }
+.rs-recruit-round summary { font-size: .95rem; }
+.rs-recruit-round table { font-variant-numeric: tabular-nums; table-layout: fixed; }
+.rs-recruit-round th:first-child { width: 42%; }
+.rs-recruit-round tbody th { font-weight: 500; }
+.rs-recruit-round td:last-child { font-weight: 700; }
+.rs-recruit-round :is(td, th) { padding: .6em .3em; }
+.rs-recruit-round tbody tr:last-child > * { border-bottom: none; }
+@media (max-width: 700px) {
+  .rs-recruit-bars li { grid-template-columns: minmax(0, 1fr) auto; gap: .55em .45em; }
+  .rs-recruit-bars li > div { grid-row: 2; grid-column: 1 / -1; height: 12px; }
+  .rs-recruit-bars small { font-size: .86rem; }
+  .rs-recruit .rs-recruit-bars li { padding-block: .72em; }
+  .rs-recruit-round table { font-size: .89rem; table-layout: auto; }
+  .rs-recruit-round th:first-child { width: auto; }
+  .rs-recruit-round :is(td, th) { padding-inline: .23em; }
+  .rs-recruit-round th:nth-child(3) { width: 7em; }
+  .rs-recruit-round th:last-child { width: 4.5em; }
+  .rs-recruit-round tbody th { hyphens: auto; }
+}
+@media print {
+  .rs-recruit-bars i { print-color-adjust: exact; }
+  .rs-recruit-bars li, .rs-recruit-round tr { break-inside: avoid; }
+}
