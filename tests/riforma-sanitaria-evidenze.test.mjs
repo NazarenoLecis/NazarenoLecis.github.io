@@ -420,3 +420,87 @@ test('hospice capacity and hypothetical bed days use distinct national denominat
     assert.equal(sections[0], sections[1]);
   }
 });
+
+test('residential fees use the existing insurance scenario, separate from additional RSA capacity', () => {
+  const csv = 'data/sanita-italia/riforma-sanitaria-rsa.csv';
+  const lines = read(csv).trim().split('\n').slice(1);
+  // Only the first two fields are unquoted. Source descriptions can contain commas.
+  const v = Object.fromEntries(lines.map(line => {
+    const [key, number] = line.split(',', 2);
+    return [key, Number(number)];
+  }));
+  assert.equal(Object.keys(v).length, lines.length);
+  const close = (a, b) => assert.ok(Math.abs(a - b) < 0.00001, a + ' != ' + b);
+  const x = scenario(model);
+  const policy = simulate(model, x);
+  const without = simulate(model, {...x, ltcUsers: 0});
+  close(v.rimborso, policy.ltcMonthlyBenefit);
+  close(v.a_carico_famiglia, policy.ltcPatient);
+  close(v.rimborsi / 1e6, policy.ltcClaims);
+  close(v.premi_aggiuntivi / 1e6, policy.ltcPremiums);
+  close(v.aggiunta_dipendente, policy.ltcEmployeeMonth);
+  close(v.aggiunta_autonomo, policy.ltcContribution / 12);
+  close(v.premi_meno_rimborsi / 1e6, policy.total - without.total);
+  const beds = 425780 * 0.624;
+  const by2030 = beds / 14356736 * 58700000 * 0.272;
+  close(v.posti_2024, beds);
+  close(v.posti_2030, by2030);
+  close(v.variazione_posti, by2030 - beds);
+  assert.equal(v.posti_scenario, Math.round(v.variazione_posti / 1000) * 1000);
+  assert.equal(v.ore_annue, x.hours);
+  const roles = [
+    ['infermieri', 30, policy.nurseEmployerCost], ['oss', 120, policy.ossEmployerCost],
+    ['medici', 6, x.doctorCost], ['fisioterapisti', 12, 50000]
+  ];
+  let fte = 0, payroll = 0;
+  for (const [key, minutes, cost] of roles) {
+    const staff = minutes * 30000 * 365 / (60 * x.hours);
+    close(v['equivalenti_' + key], staff);
+    close(v['spesa_' + key], staff * cost);
+    fte += staff;
+    payroll += staff * cost;
+  }
+  close(v.equivalenti_totali, fte);
+  close(v.costo_personale, payroll);
+  for (const [level, daily] of [['basso', 30], ['centrale', 40], ['alto', 50]]) {
+    close(v['gestione_' + level], payroll + 30000 * 365 * daily);
+  }
+  assert.equal((100 * v.dimissioni_strutture / v.dimissioni_ordinarie_acuti).toFixed(1), '2.2');
+  assert.equal(v.trasferimenti, 10000);
+  for (const d of [1, 2, 3]) {
+    close(v['giornate_' + d], d * v.trasferimenti);
+    close(v['letti_' + d], d * v.trasferimenti / 365);
+  }
+  for (const locale of ['', 'en/']) {
+    const fmt = (n, digits = 0) => new Intl.NumberFormat(locale ? 'en-GB' : 'it-IT', {
+      maximumFractionDigits: digits, minimumFractionDigits: digits, useGrouping: 'always'
+    }).format(n);
+    const sections = ['articoli/riforma-sanitaria.html', 'dashboard/riforma-sanitaria/index.html'].map(path => {
+      const page = read(locale + path);
+      const parts = page.split('<section class="rs-card rs-plan" id="rsa">');
+      assert.equal(parts.length, 2);
+      const section = parts[1].split('</section>')[0];
+      assert.ok(page.split('<nav class="rs-links"')[1].split('</nav>')[0].includes('href="#rsa"'));
+      assert.ok(page.split('id="simulatore">')[1].split('</p>')[0].includes('href="#rsa"'));
+      assert.ok(section.includes('href="/' + csv + '"'));
+      assert.doesNotMatch(section, /data-(?:value|quick|bar)=|<input/);
+      const sources = page.split('<section id="fonti">')[1];
+      for (const [,url] of section.matchAll(/href="(https:[^"]+)"/g)) assert.ok(sources.includes(url), url);
+      for (const target of ['equipe-poliambulatori', 'polizza-residenze', 'ospedali-dimissioni', 'hospice', 'domicilio']) {
+        assert.ok(section.includes('href="#' + target + '"') && page.includes('id="' + target + '"'));
+      }
+      for (const [key, minutes] of roles) {
+        assert.ok(section.includes('<td>' + minutes + '</td><td>' + fmt(v['equivalenti_' + key]) + '</td>'));
+      }
+      for (const label of [fmt(policy.ltcEmployeeMonth, 2), fmt(policy.ltcContribution / 12, 2),
+        fmt(v.premi_aggiuntivi / 1e9, 2), fmt(v.equivalenti_totali), fmt(v.giornate_2),
+        fmt(v.letti_2), fmt(v.dimissioni_strutture), fmt(v.occupazione_donne_45_64, 1) + '%',
+        fmt(v.cura_intensa_donne, 1) + '%', fmt(v.cura_intensa_uomini, 1) + '%',
+        ...['basso','centrale','alto'].map(k => fmt(v['gestione_' + k] / 1e9, 2))]) {
+        assert.ok(section.includes(label), label);
+      }
+      return section;
+    });
+    assert.equal(sections[0], sections[1]);
+  }
+});

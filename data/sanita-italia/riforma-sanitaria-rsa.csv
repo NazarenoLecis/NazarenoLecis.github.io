@@ -1,0 +1,75 @@
+voce,valore,unita,periodo,tipo,definizione_o_calcolo,fonte
+quota_donne_45_64,60,percento circa,2018,dato,"Italia. Donne fra i 45-64enni che assistono familiari malati, con disabilità o anziani. Istat indica sei su dieci.",https://www.istat.it/wp-content/uploads/2019/11/Report-Conciliazione-lavoro-e-famiglia.pdf#page=4
+occupazione_donne_45_64,49.7,percento,2018,dato,Italia. Tasso di occupazione delle donne di 45-64 anni che assistono questi familiari. Quasi 4 punti sotto le coetanee senza tale impegno. Confronto descrittivo.,https://www.istat.it/wp-content/uploads/2019/11/Report-Conciliazione-lavoro-e-famiglia.pdf#page=4
+cura_intensa_donne,26.1,percento,2024,dato,Italia. Almeno 20 ore a settimana fra gli occupati maggiorenni dello stesso sesso che assistono familiari conviventi con problemi di salute di qualsiasi età.,https://www.istat.it/wp-content/uploads/2026/07/StatisticaReport_Aiuti-dati-e-ricevuti.pdf#page=8
+cura_intensa_uomini,13.9,percento,2024,dato,Italia. Almeno 20 ore a settimana fra gli occupati maggiorenni dello stesso sesso che assistono familiari conviventi con problemi di salute di qualsiasi età.,https://www.istat.it/wp-content/uploads/2026/07/StatisticaReport_Aiuti-dati-e-ricevuti.pdf#page=8
+ospiti_assicurati,200000,persone,a regime,ipotesi,"Ospiti già in struttura. Esempio centrale della polizza per tutta la residenzialità coperta, compresi gli ospiti delle RSA.",https://www.nazarenolecis.com/data/sanita-italia/riforma-sanitaria-v8.json
+mesi,12,mesi,a regime,ipotesi,Durata della copertura per ciascun ospite.,https://www.nazarenolecis.com/data/sanita-italia/riforma-sanitaria-v8.json
+retta_residua,2000,euro al mese,a regime,ipotesi,"Spesa familiare dopo aiuti pubblici. Esempio, nessuna media nazionale.",https://www.nazarenolecis.com/data/sanita-italia/riforma-sanitaria-v8.json
+tetto,2000,euro al mese,a regime,ipotesi,Massimo mensile ammesso al rimborso.,https://www.nazarenolecis.com/data/sanita-italia/riforma-sanitaria-v8.json
+aliquota,75,percento,a regime,ipotesi,Rimborso sulla parte ammessa.,https://www.nazarenolecis.com/data/sanita-italia/riforma-sanitaria-v8.json
+premi_per_rimborsi,85,percento,a regime,ipotesi,Quota dei premi destinata ai rimborsi.,https://www.nazarenolecis.com/data/sanita-italia/riforma-sanitaria-v8.json
+rimborso,1500.0,euro al mese,a regime,calcolo,"min(retta_residua, tetto) * aliquota / 100",
+a_carico_famiglia,500.0,euro al mese,a regime,calcolo,retta_residua - rimborso,
+rimborsi,3600000000.0,euro annui,a regime,calcolo,rimborso * ospiti_assicurati * mesi,
+premi_aggiuntivi,4235294117.647059,euro annui,a regime,calcolo,rimborsi * 100 / premi_per_rimborsi,
+premi_meno_rimborsi,635294117.647059,euro annui,a regime,calcolo,premi_aggiuntivi - rimborsi sulle rette preesistenti,
+lavoratori,24363000,lavoratori,a regime,ipotesi,"Base di contribuzione del simulatore, scenario centrale.",https://www.nazarenolecis.com/data/sanita-italia/riforma-sanitaria-v8.json
+imposte,10,percento,a regime,ipotesi,Quota dei premi a carico della fiscalità generale.,https://www.nazarenolecis.com/data/sanita-italia/riforma-sanitaria-v8.json
+datore,50,percento,a regime,ipotesi,Quota del datore sulla parte coperta dai lavoratori e dalle imprese.,https://www.nazarenolecis.com/data/sanita-italia/riforma-sanitaria-v8.json
+aggiunta_autonomo,13.038093,euro al mese,a regime,calcolo,premi_aggiuntivi * (1 - imposte / 100) / lavoratori / 12,
+aggiunta_dipendente,6.519046,euro al mese,a regime,calcolo,aggiunta_autonomo * (1 - datore / 100). Il datore finanzia il resto.,
+dimissioni_ordinarie_acuti,5673000,dimissioni,2024,dato,"Italia. Ricoveri ordinari per acuti con tutte le modalità di dimissione. Ministero della Salute, tavola 4.10.",https://www.salute.gov.it/new/sites/default/files/2026-08/RAPPORTO_SDO_2024_pubb_agosto_2026.pdf#page=143
+dimissioni_strutture,126335,dimissioni,2024,dato,"Italia. Dimissioni ordinarie verso strutture residenziali territoriali, tutte le età. Il valore esclude altre modalità di dimissione.",https://www.salute.gov.it/new/sites/default/files/2026-08/RAPPORTO_SDO_2024_pubb_agosto_2026.pdf#page=143
+codice_sdo_03,03,codice,2024,definizione,La categoria include anche hospice e altre strutture. Non equivale ai trasferimenti in RSA né misura i ritardi.,https://www.salute.gov.it/new/sites/default/files/imported/C_17_pagineAree_1232_6_file.pdf#page=47
+rischio_relativo,0.74,rapporto,2024,dato,"Revisione internazionale Cochrane. Almeno un ricovero non programmato. 8 studi, 1263 partecipanti, IC 95% da 0,56 a 0,99. Bassa certezza. Nessuna applicazione ai volumi italiani.",https://www.cochrane.org/evidence/CD013880_alternative-ways-organise-delivery-health-care-older-adults-living-aged-care-facilities
+posti_residenziali,425780,posti,01/01/2024,dato,Italia. Tutti i presidi residenziali socio-assistenziali e socio-sanitari.,https://www.istat.it/wp-content/uploads/2026/01/Report-Presidi-2023.pdf#page=2
+quota_non_autosufficienti,62.4,percento,01/01/2024,dato,Italia. Posti in unità la cui utenza prevalente sono anziani non autosufficienti. La quota è arrotondata.,https://www.istat.it/wp-content/uploads/2026/01/Report-Presidi-2023.pdf#page=2
+anziani_2024,14356736,residenti,01/01/2024,dato,"Italia. Residenti di almeno 65 anni. INPS XXIV Rapporto, tabella b4.3, colonna Popolazione residente.",https://www.inps.it/content/dam/inps-site/pdf/dati-analisi-bilanci/rapporti-annuali/xxiv-rapporto-annuale/RA_XXIV_2025.pdf#page=295
+posti_2024,265686.72,posti stimati,2024,calcolo,"posti_residenziali * quota_non_autosufficienti / 100. Comprende più tipologie di strutture, non solo RSA.",
+posti_per_mille,18.506067,posti per 1000 residenti 65+,2024,calcolo,posti_2024 * 1000 / anziani_2024,
+popolazione_2030,58700000,residenti,2030,proiezione,"Italia. Istat, scenario mediano in base 2025, totale arrotondato a 58,7 milioni.",https://www.istat.it/wp-content/uploads/2026/08/Previsioni-popolazione-residente-famiglie-forze-lavoro.pdf#page=2
+quota_65_2030,27.2,percento,2030,proiezione,"Italia. Istat, scenario mediano in base 2025, quota di residenti con almeno 65 anni.",https://www.istat.it/wp-content/uploads/2026/08/Previsioni-popolazione-residente-famiglie-forze-lavoro.pdf#page=4
+anziani_2030,15966400.0,residenti stimati,2030,calcolo,popolazione_2030 * quota_65_2030 / 100,
+posti_2030,295475.27002,posti stimati,2030,calcolo,"posti_per_mille * anziani_2030 / 1000. Si mantiene il rapporto del 2024, senza correggere per età entro i 65+.",
+variazione_posti,29788.55002,posti stimati,2024-2030,calcolo,"posti_2030 - posti_2024. Differenza teorica dal 2024, prima di aperture o chiusure successive.",
+posti_scenario,30000,posti operativi,a regime,ipotesi,Esempio arrotondato. Si ipotizza di coprire tutta la variazione con posti in RSA. Non misura la carenza attuale.,
+anno,365,giorni,a regime,ipotesi,Anno convenzionale. Il calcolo di capacità finanzia i turni per tutti i posti.,
+ore_annue,1450,ore per tempo pieno,a regime,ipotesi,"Ore effettive annue per addetto a tempo pieno, ipotesi centrale della riforma.",https://www.nazarenolecis.com/data/sanita-italia/riforma-sanitaria-v8.json
+aumento,15,percento,a regime,ipotesi,Aumento del costo aziendale per infermieri e OSS nel caso centrale.,https://www.nazarenolecis.com/data/sanita-italia/riforma-sanitaria-v8.json
+minuti_infermieri,30,minuti al giorno per posto,a regime,ipotesi,Ipotesi di programmazione per il profilo indicato. Gli standard regionali variano per intensità.,https://iris.unibocconi.it/retrieve/2e000b3d-4ba3-493f-bcd3-1e347c987818/Def_5%20Rapporto%20OLTC_Cap3.pdf#page=28
+costo_base_infermieri,50000,euro annui per tempo pieno,a regime,ipotesi,"Costo aziendale prima di eventuali aumenti, inclusi oneri.",https://www.nazarenolecis.com/data/sanita-italia/riforma-sanitaria-v8.json
+costo_infermieri,57500,euro annui per tempo pieno,a regime,calcolo,costo_base_infermieri * (1 + aumento / 100),
+equivalenti_infermieri,3775.862069,tempi pieni equivalenti,a regime,calcolo,posti_scenario * minuti_infermieri * anno / (60 * ore_annue),
+spesa_infermieri,217112068.965517,euro annui,a regime,calcolo,equivalenti_infermieri * costo_infermieri,
+minuti_oss,120,minuti al giorno per posto,a regime,ipotesi,Ipotesi di programmazione per il profilo indicato. Gli standard regionali variano per intensità.,https://iris.unibocconi.it/retrieve/2e000b3d-4ba3-493f-bcd3-1e347c987818/Def_5%20Rapporto%20OLTC_Cap3.pdf#page=28
+costo_base_oss,38000,euro annui per tempo pieno,a regime,ipotesi,"Costo aziendale prima di eventuali aumenti, inclusi oneri.",https://www.nazarenolecis.com/data/sanita-italia/riforma-sanitaria-v8.json
+costo_oss,43700,euro annui per tempo pieno,a regime,calcolo,costo_base_oss * (1 + aumento / 100),
+equivalenti_oss,15103.448276,tempi pieni equivalenti,a regime,calcolo,posti_scenario * minuti_oss * anno / (60 * ore_annue),
+spesa_oss,660020689.655172,euro annui,a regime,calcolo,equivalenti_oss * costo_oss,
+minuti_medici,6,minuti al giorno per posto,a regime,ipotesi,Ipotesi di programmazione per il profilo indicato. Gli standard regionali variano per intensità.,
+costo_base_medici,120000,euro annui per tempo pieno,a regime,ipotesi,"Costo aziendale prima di eventuali aumenti, inclusi oneri.",https://www.nazarenolecis.com/data/sanita-italia/riforma-sanitaria-v8.json
+costo_medici,120000,euro annui per tempo pieno,a regime,calcolo,costo_base_medici,
+equivalenti_medici,755.172414,tempi pieni equivalenti,a regime,calcolo,posti_scenario * minuti_medici * anno / (60 * ore_annue),
+spesa_medici,90620689.655172,euro annui,a regime,calcolo,equivalenti_medici * costo_medici,
+minuti_fisioterapisti,12,minuti al giorno per posto,a regime,ipotesi,Ipotesi di programmazione per il profilo indicato. Gli standard regionali variano per intensità.,
+costo_base_fisioterapisti,50000,euro annui per tempo pieno,a regime,ipotesi,Costo aziendale ipotizzato per il solo esempio RSA.,
+costo_fisioterapisti,50000,euro annui per tempo pieno,a regime,calcolo,costo_base_fisioterapisti,
+equivalenti_fisioterapisti,1510.344828,tempi pieni equivalenti,a regime,calcolo,posti_scenario * minuti_fisioterapisti * anno / (60 * ore_annue),
+spesa_fisioterapisti,75517241.37931,euro annui,a regime,calcolo,equivalenti_fisioterapisti * costo_fisioterapisti,
+equivalenti_totali,21144.827586,tempi pieni equivalenti,a regime,calcolo,Somma dei quattro profili senza arrotondamenti. Non include il personale degli altri servizi.,
+costo_personale,1043270689.655173,euro annui,a regime,calcolo,Somma della spesa per i quattro profili assistenziali.,
+altri_costi_basso,30,euro per posto al giorno,a regime,ipotesi,"Ipotesi per servizi alberghieri, amministrazione, utenze, materiali, manutenzione ordinaria e altri servizi. Esclusi immobili e investimenti iniziali.",
+gestione_basso,1371770689.655173,euro annui,a regime,calcolo,costo_personale + posti_scenario * anno * altri_costi_basso. Costo lordo di gestione a regime. Non sommare ai premi o al totale della riforma.,
+altri_costi_centrale,40,euro per posto al giorno,a regime,ipotesi,"Ipotesi per servizi alberghieri, amministrazione, utenze, materiali, manutenzione ordinaria e altri servizi. Esclusi immobili e investimenti iniziali.",
+gestione_centrale,1481270689.655173,euro annui,a regime,calcolo,costo_personale + posti_scenario * anno * altri_costi_centrale. Costo lordo di gestione a regime. Non sommare ai premi o al totale della riforma.,
+costo_per_posto,135.275862,euro al giorno,a regime,calcolo,gestione_centrale / posti_scenario / anno,
+altri_costi_alto,50,euro per posto al giorno,a regime,ipotesi,"Ipotesi per servizi alberghieri, amministrazione, utenze, materiali, manutenzione ordinaria e altri servizi. Esclusi immobili e investimenti iniziali.",
+gestione_alto,1590770689.655173,euro annui,a regime,calcolo,costo_personale + posti_scenario * anno * altri_costi_alto. Costo lordo di gestione a regime. Non sommare ai premi o al totale della riforma.,
+trasferimenti,10000,trasferimenti in RSA,a regime,ipotesi,Esempio indipendente su 10000 trasferimenti annui in RSA da reparti per acuti. Esclude hospice e assistenza domiciliare.,
+giornate_1,10000,giornate di degenza,a regime,calcolo,trasferimenti * 1 giorni medi evitati per trasferimento includendo anche chi non anticipa la dimissione.,
+letti_1,27.39726,posti ospedalieri medi equivalenti,a regime,calcolo,"giornate_1 / anno. Capacità resa disponibile, senza valorizzazione monetaria.",
+giornate_2,20000,giornate di degenza,a regime,calcolo,trasferimenti * 2 giorni medi evitati per trasferimento includendo anche chi non anticipa la dimissione.,
+letti_2,54.794521,posti ospedalieri medi equivalenti,a regime,calcolo,"giornate_2 / anno. Capacità resa disponibile, senza valorizzazione monetaria.",
+giornate_3,30000,giornate di degenza,a regime,calcolo,trasferimenti * 3 giorni medi evitati per trasferimento includendo anche chi non anticipa la dimissione.,
+letti_3,82.191781,posti ospedalieri medi equivalenti,a regime,calcolo,"giornate_3 / anno. Capacità resa disponibile, senza valorizzazione monetaria.",
