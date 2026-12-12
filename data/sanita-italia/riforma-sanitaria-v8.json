@@ -1,0 +1,2233 @@
+{
+  "version": "2026-12-12.8",
+  "units": "EUR, annual unless specified. Model totals in EUR millions.",
+  "scenarios": [
+    "compact",
+    "reference",
+    "extended"
+  ],
+  "observed": {
+    "population": 58942828,
+    "employees": 19048000,
+    "workers": 24363000,
+    "publicEmployees": 3373682,
+    "outOfPocketM": 42400,
+    "nursesFull": 265398,
+    "nursesPart": 20026,
+    "ossFull": 79406,
+    "ossPart": 4060,
+    "plannedClinics": 1802,
+    "publicHealthM": 140800,
+    "unmetSelfCare65_2019": 900000,
+    "monthlyAllowance2026": 551.53,
+    "bedsDependent65Per1000NorthEast2024": 32,
+    "bedsDependent65Per1000South2024": 6,
+    "alone65Million2025": 4.6
+  },
+  "assumptions": {
+    "preventiveLeaveDays": 0.5,
+    "preventiveLeaveBasis": "One annual check-up in a single half-day session at a facility equipped to provide all scheduled checks. Public and private employees take one indivisible paid half-day. Paid cover applies only to employees. An eight-hour shift is illustrative. Self-employed workers, including independent professionals, have the same clinical access. No income replacement for the self-employed is priced.",
+    "checkupCostBasis": "The spending estimate covers workers. Use Istat’s seasonally adjusted Q2 2026 workforce as an annual proxy. The self-employed group is the residual of all workers less employees, preserving the published total when components are rounded. Uptake varies independently by group. Only additional care is charged. People outside employment can also attend. Their incremental uptake is unknown and excluded.",
+    "zone": 12000,
+    "nurseHours": 84,
+    "ossHours": 36,
+    "weeklyReviews": 30,
+    "nurseMinutes": 20,
+    "coordinationHours": 1,
+    "replacedPercent": 80,
+    "physicianMinutes": 15,
+    "staffCostBasis": "Annual cost to employer per full-time post, including employer charges. The pay increase scales total cost proportionately. Staff cost inputs are not gross salaries.",
+    "nurseYears": 3,
+    "ossYears": 1,
+    "coverageBasis": "Historical proxy for extra support. People aged 65+ in households reporting severe personal care difficulties and missing or insufficient help in Italy, EHIS 2019. Not a current headcount, a clinical assessment or a count of home palliative care patients.",
+    "trainingBasis": "The planning horizon measures years to first full staffing. Entrants include attrition, costs fund each planned training year and are counted once in rollout. Current full-time and part-time shares by occupation approximate the contract mix for recruits.",
+    "allowanceBasis": "A change in law would be needed. Only consenting recipients with personal assistance actually delivered are eligible in this example. The allowance is a cash transfer. Redirecting it reduces net public outlay and cash to families equally. It does not lower service costs.",
+    "alone65Million2050IstatProjection": 6.6,
+    "residentialBasis": "Existing residential care paid for by households, net of SSN, municipal support and any charges already counted in the outpatient basket. The scenarios pool the risk over the insured population. Annual users, eligible months, fees and tariff ceilings are assumptions. No care-home expansion or actuarial projection is priced.",
+    "placementBasis": "Policy simulation, not observed enrolments. Ordinary annual intakes use full placement hours per entrant in steady state. Extra initial intakes (excluding specialists) are fully funded once over rollout. Pay certified hours only. The hourly amount is a public cash transfer to students. Net the matching receipt out of combined annual spending. No shift, saving or change in completion is inferred. Existing payments offset only the part funding the same hours up to the proposed level.",
+    "placementHoursBasis": "The 1,400 hours are a budgeting assumption based on the 2025 conference guidance for direct experience in the field for nursing degrees (L/SNT1). The 450 hours cover the full guided OSS placement in a standard initial course, including reflection. Hours can be adjusted. Teaching and supervision are separate from the student allowance.",
+    "placementMonthlyDivisor": 156,
+    "placementPayBasis": "Policy benchmark per certified hour. Take the national fixed entry-level annual gross compensation for each profession including the thirteenth month and fixed allowances. Apply the same pay increase as for new hires, divide by 12 × 156 and multiply by the selected share. Round the hourly allowance to cents before multiplying by paid hours. This is a proposed allowance, not a contractual hourly wage. The monthly hours example has no effect on the budget.",
+    "entryPayComponents": {
+      "source": "CCNL Comparto Sanità 2022–2024 and 2019–2021. Annual fixed components in EUR at rates applicable from 1 January 2025, before proposed raises. Excludes seniority, shift premiums, temporary advances, overtime and employer charges.",
+      "nursing": {
+        "tabular12": 24918.93,
+        "thirteenthTabular": 2076.58,
+        "baseAssignmentIncludingThirteenth": 1000,
+        "nursingSpecificity12": 1053.48,
+        "specificProfessional12": 433.82
+      },
+      "oss": {
+        "tabular12": 21545.34,
+        "thirteenthTabular": 1795.45,
+        "qualification13": 124.15,
+        "patientProtection12": 522.12
+      }
+    }
+  },
+  "parameters": {
+    "payRise": {
+      "group": "network",
+      "it": [
+        "Aumento per infermieri e OSS",
+        "%"
+      ],
+      "en": [
+        "Pay rise for nurses and care assistants",
+        "%"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 0.01,
+      "values": [
+        10,
+        15,
+        20
+      ]
+    },
+    "nurseCost": {
+      "group": "network",
+      "it": [
+        "Infermiere, costo aziendale iniziale",
+        "€/anno a tempo pieno, oneri inclusi"
+      ],
+      "en": [
+        "Nurse, initial employer cost",
+        "€/year per full-time post, including employer charges"
+      ],
+      "min": 1,
+      "max": 500000,
+      "step": 0.01,
+      "values": [
+        50000,
+        50000,
+        50000
+      ]
+    },
+    "ossCost": {
+      "group": "network",
+      "it": [
+        "OSS, costo aziendale iniziale",
+        "€/anno a tempo pieno, oneri inclusi"
+      ],
+      "en": [
+        "Care assistant, initial employer cost",
+        "€/year per full-time post, including employer charges"
+      ],
+      "min": 1,
+      "max": 500000,
+      "step": 0.01,
+      "values": [
+        38000,
+        38000,
+        38000
+      ]
+    },
+    "doctorCost": {
+      "group": "network",
+      "it": [
+        "Medico specialista, costo aziendale",
+        "€/anno a tempo pieno, oneri inclusi"
+      ],
+      "en": [
+        "Specialist physician, employer cost",
+        "€/year per full-time post, including employer charges"
+      ],
+      "min": 1,
+      "max": 500000,
+      "step": 0.01,
+      "values": [
+        120000,
+        120000,
+        120000
+      ]
+    },
+    "partTime": {
+      "group": "network",
+      "it": [
+        "Orario del personale part-time, incluse le nuove assunzioni",
+        "% del tempo pieno"
+      ],
+      "en": [
+        "Part-time hours, including new recruits",
+        "% of full time"
+      ],
+      "min": 1,
+      "max": 100,
+      "step": 0.01,
+      "values": [
+        75,
+        75,
+        75
+      ]
+    },
+    "hours": {
+      "group": "network",
+      "it": [
+        "Ore lavorate per un tempo pieno",
+        "ore/anno"
+      ],
+      "en": [
+        "Hours per full-time worker",
+        "hours/year"
+      ],
+      "min": 500,
+      "max": 2200,
+      "step": 0.01,
+      "values": [
+        1450,
+        1450,
+        1450
+      ]
+    },
+    "catchment": {
+      "group": "network",
+      "it": [
+        "Popolazione per ambulatorio",
+        "residenti"
+      ],
+      "en": [
+        "Residents per clinic",
+        "people"
+      ],
+      "min": 3000,
+      "max": 30000,
+      "step": 1,
+      "values": [
+        15000,
+        12000,
+        10000
+      ]
+    },
+    "staffed": {
+      "group": "network",
+      "it": [
+        "Sedi con turni di base già finanziati",
+        "sedi"
+      ],
+      "en": [
+        "Clinics with shifts already funded",
+        "clinics"
+      ],
+      "min": 0,
+      "max": 1802,
+      "step": 1,
+      "values": [
+        1802,
+        1802,
+        1283
+      ]
+    },
+    "doctorHours": {
+      "group": "network",
+      "it": [
+        "Ore mediche oltre i turni già pagati",
+        "ore settimanali per nuova sede"
+      ],
+      "en": [
+        "Physician hours beyond existing shifts",
+        "weekly per new clinic"
+      ],
+      "min": 0,
+      "max": 500,
+      "step": 0.01,
+      "values": [
+        10,
+        16,
+        24
+      ]
+    },
+    "doctorRate": {
+      "group": "network",
+      "it": [
+        "Tariffa media delle ore mediche aggiuntive",
+        "€/ora"
+      ],
+      "en": [
+        "Average cost of extra physician hours",
+        "€/hour"
+      ],
+      "min": 0,
+      "max": 500,
+      "step": 0.01,
+      "values": [
+        65,
+        75,
+        90
+      ]
+    },
+    "overhead": {
+      "group": "network",
+      "it": [
+        "Segreteria, utenze, pulizia, locali e manutenzione",
+        "€/nuova sede per anno"
+      ],
+      "en": [
+        "Reception, utilities, cleaning, premises and maintenance",
+        "€/new clinic per year"
+      ],
+      "min": 0,
+      "max": 1000000,
+      "step": 0.01,
+      "values": [
+        75000,
+        120000,
+        180000
+      ]
+    },
+    "tests": {
+      "group": "network",
+      "it": [
+        "Esami semplici in sede, oltre quelli già erogati",
+        "a settimana per nuova sede"
+      ],
+      "en": [
+        "Additional basic tests",
+        "weekly per new clinic"
+      ],
+      "min": 0,
+      "max": 3000,
+      "step": 0.01,
+      "values": [
+        40,
+        60,
+        85
+      ]
+    },
+    "testCost": {
+      "group": "network",
+      "it": [
+        "Materiali e servizi per esame semplice",
+        "€/esame"
+      ],
+      "en": [
+        "Materials and services per test",
+        "€/test"
+      ],
+      "min": 0,
+      "max": 1000,
+      "step": 0.01,
+      "values": [
+        7,
+        10,
+        14
+      ]
+    },
+    "phone": {
+      "group": "network",
+      "it": [
+        "116117, consulenza h24 e invio ai servizi",
+        "€/residente in più all’anno"
+      ],
+      "en": [
+        "24-hour advice and referrals via 116117",
+        "additional €/person per year"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 0.01,
+      "values": [
+        0.5,
+        1,
+        1.5
+      ]
+    },
+    "hub": {
+      "group": "network",
+      "it": [
+        "Servizi tra centri specialistici e ospedali locali",
+        "mln €/anno ogni milione di abitanti"
+      ],
+      "en": [
+        "Cooperation between specialist and local hospitals",
+        "€m/year per million people"
+      ],
+      "min": 0,
+      "max": 200,
+      "step": 0.01,
+      "values": [
+        0.8,
+        1.5,
+        2.5
+      ]
+    },
+    "travel": {
+      "group": "network",
+      "it": [
+        "Trasporti e servizi mobili nelle aree interne",
+        "€ annui in media per nuova sede"
+      ],
+      "en": [
+        "Transport and mobile services in remote areas",
+        "€/new clinic per year"
+      ],
+      "min": 0,
+      "max": 500000,
+      "step": 0.01,
+      "values": [
+        10000,
+        20000,
+        40000
+      ]
+    },
+    "users": {
+      "group": "home",
+      "it": [
+        "Persone con bisogno di aiuto aggiuntivo",
+        "persone"
+      ],
+      "en": [
+        "People needing additional support",
+        "people"
+      ],
+      "min": 0,
+      "max": 10000000,
+      "step": 1,
+      "values": [
+        900000,
+        900000,
+        900000
+      ]
+    },
+    "coverage": {
+      "group": "home",
+      "it": [
+        "Copertura della platea di riferimento",
+        "% delle persone"
+      ],
+      "en": [
+        "Share of target population reached",
+        "% of people"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "values": [
+        50,
+        100,
+        100
+      ]
+    },
+    "days": {
+      "group": "home",
+      "it": [
+        "Giorni di assistenza OSS per persona",
+        "giorni annui"
+      ],
+      "en": [
+        "Care assistant days per person",
+        "days per year"
+      ],
+      "min": 0,
+      "max": 365,
+      "step": 1,
+      "values": [
+        90,
+        180,
+        365
+      ]
+    },
+    "minutes": {
+      "group": "home",
+      "it": [
+        "Assistenza diretta OSS per accesso",
+        "minuti a casa"
+      ],
+      "en": [
+        "Direct help per care assistant visit",
+        "minutes at home"
+      ],
+      "min": 0,
+      "max": 1440,
+      "step": 1,
+      "values": [
+        45,
+        60,
+        90
+      ]
+    },
+    "transit": {
+      "group": "home",
+      "it": [
+        "Spostamenti per singolo accesso OSS o infermieristico",
+        "minuti"
+      ],
+      "en": [
+        "Travel per nursing or care assistant visit",
+        "minutes"
+      ],
+      "min": 0,
+      "max": 240,
+      "step": 1,
+      "values": [
+        15,
+        20,
+        30
+      ]
+    },
+    "nurseShare": {
+      "group": "home",
+      "it": [
+        "Persone seguite anche da un infermiere",
+        "% degli assistiti"
+      ],
+      "en": [
+        "Recipients also needing a nurse",
+        "% of recipients"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "values": [
+        35,
+        50,
+        65
+      ]
+    },
+    "nurseVisits": {
+      "group": "home",
+      "it": [
+        "Accessi annui per persona seguita da un infermiere",
+        "visite aggiuntive"
+      ],
+      "en": [
+        "Annual visits per nursing recipient",
+        "additional visits"
+      ],
+      "min": 0,
+      "max": 730,
+      "step": 1,
+      "values": [
+        13,
+        26,
+        52
+      ]
+    },
+    "visitTime": {
+      "group": "home",
+      "it": [
+        "Assistenza infermieristica diretta per accesso",
+        "minuti a casa"
+      ],
+      "en": [
+        "Direct nursing care per visit",
+        "minutes at home"
+      ],
+      "min": 0,
+      "max": 480,
+      "step": 1,
+      "values": [
+        35,
+        40,
+        45
+      ]
+    },
+    "palDoctors": {
+      "group": "home",
+      "it": [
+        "Medici palliativisti aggiuntivi",
+        "tempi pieni"
+      ],
+      "en": [
+        "Additional palliative care physicians",
+        "FTEs"
+      ],
+      "min": 0,
+      "max": 30000,
+      "step": 0.01,
+      "values": [
+        850,
+        850,
+        850
+      ]
+    },
+    "palNurses": {
+      "group": "home",
+      "it": [
+        "Infermieri richiesti per le cure palliative",
+        "tempi pieni"
+      ],
+      "en": [
+        "Nurses needed for palliative care",
+        "FTEs"
+      ],
+      "min": 0,
+      "max": 100000,
+      "step": 0.01,
+      "values": [
+        3050,
+        3050,
+        3050
+      ]
+    },
+    "shared": {
+      "group": "home",
+      "it": [
+        "Ore palliative incluse nelle visite infermieristiche del piano",
+        "%"
+      ],
+      "en": [
+        "Palliative nursing hours included in planned nursing visits",
+        "%"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 0.01,
+      "values": [
+        75,
+        50,
+        0
+      ]
+    },
+    "palOther": {
+      "group": "home",
+      "it": [
+        "Reperibilità, psicologia, mezzi, ausili e supporto alle famiglie",
+        "€/anno ogni 100.000 abitanti"
+      ],
+      "en": [
+        "On-call cover, psychology, vehicles, equipment and family support",
+        "€/year per 100,000 people"
+      ],
+      "min": 0,
+      "max": 3000000,
+      "step": 0.01,
+      "values": [
+        85000,
+        150000,
+        250000
+      ]
+    },
+    "antCases": {
+      "group": "home",
+      "it": [
+        "Confronto separato con il costo ANT",
+        "nuovi percorsi/anno"
+      ],
+      "en": [
+        "Separate comparison with ANT",
+        "new courses of care/year"
+      ],
+      "min": 0,
+      "max": 10000000,
+      "step": 1,
+      "values": [
+        50000,
+        100000,
+        150000
+      ]
+    },
+    "antCost": {
+      "group": "home",
+      "it": [
+        "Costo medio per percorso ANT, farmaci esclusi",
+        "€/percorso"
+      ],
+      "en": [
+        "ANT cost per course of care, excluding medicines",
+        "€/course"
+      ],
+      "min": 0,
+      "max": 100000,
+      "step": 0.01,
+      "values": [
+        2000,
+        2000,
+        2000
+      ]
+    },
+    "priority": {
+      "group": "skills",
+      "it": [
+        "Posizioni mediche con indennità",
+        "medici"
+      ],
+      "en": [
+        "Medical posts with a shortage allowance",
+        "physicians"
+      ],
+      "min": 0,
+      "max": 200000,
+      "step": 1,
+      "values": [
+        10000,
+        18000,
+        25000
+      ]
+    },
+    "allowance": {
+      "group": "skills",
+      "it": [
+        "Indennità medica lorda",
+        "€/persona per anno"
+      ],
+      "en": [
+        "Gross medical allowance",
+        "€/worker per year"
+      ],
+      "min": 0,
+      "max": 200000,
+      "step": 0.01,
+      "values": [
+        12000,
+        12000,
+        12000
+      ]
+    },
+    "charges": {
+      "group": "skills",
+      "it": [
+        "Oneri a carico dell’ente sull’indennità",
+        "%"
+      ],
+      "en": [
+        "Employer charges on the allowance",
+        "%"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 0.01,
+      "values": [
+        35,
+        35,
+        35
+      ]
+    },
+    "specialists": {
+      "group": "skills",
+      "it": [
+        "Infermieri con incarico specialistico aggiuntivo",
+        "incarichi"
+      ],
+      "en": [
+        "Additional specialist nursing roles",
+        "posts"
+      ],
+      "min": 0,
+      "max": 500000,
+      "step": 1,
+      "values": [
+        5000,
+        10000,
+        20000
+      ]
+    },
+    "supplement": {
+      "group": "skills",
+      "it": [
+        "Indennità per incarico, oneri inclusi",
+        "€/incarico per anno"
+      ],
+      "en": [
+        "Allowance per role, including employer costs",
+        "€/post per year"
+      ],
+      "min": 0,
+      "max": 150000,
+      "step": 0.01,
+      "values": [
+        3000,
+        4000,
+        5000
+      ]
+    },
+    "qualifiedNurses": {
+      "group": "skills",
+      "it": [
+        "Altri infermieri già qualificati disponibili, esclusi quelli inseriti nella voce titoli esteri",
+        "persone"
+      ],
+      "en": [
+        "Other available qualified nurses, excluding recruits counted under overseas qualifications",
+        "people"
+      ],
+      "min": 0,
+      "max": 1000000,
+      "step": 1,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "qualifiedOss": {
+      "group": "skills",
+      "it": [
+        "OSS già qualificati disponibili per i nuovi posti",
+        "persone"
+      ],
+      "en": [
+        "Qualified care assistants available for new roles",
+        "people"
+      ],
+      "min": 0,
+      "max": 5000000,
+      "step": 1,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "success": {
+      "group": "skills",
+      "it": [
+        "Iscritti che completano il percorso e restano in servizio",
+        "% degli iscritti"
+      ],
+      "en": [
+        "Entrants who qualify, join and remain in service",
+        "% of entrants"
+      ],
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "values": [
+        80,
+        80,
+        80
+      ]
+    },
+    "years": {
+      "group": "skills",
+      "it": [
+        "Tempo previsto per coprire i nuovi posti",
+        "anni"
+      ],
+      "en": [
+        "Time to fill new posts",
+        "years"
+      ],
+      "min": 3,
+      "max": 20,
+      "step": 1,
+      "values": [
+        5,
+        5,
+        5
+      ]
+    },
+    "tuition": {
+      "group": "skills",
+      "it": [
+        "Nuovi posti, didattica e tutoraggio per anno di formazione",
+        "€ per iscritto all’anno"
+      ],
+      "en": [
+        "Additional places, teaching and supervision per year of study",
+        "€ per entrant per year"
+      ],
+      "min": 0,
+      "max": 100000,
+      "step": 1,
+      "values": [
+        4000,
+        5000,
+        6000
+      ]
+    },
+    "psychologists": {
+      "group": "skills",
+      "it": [
+        "Psicologi, inclusa la psiconcologia",
+        "tempi pieni in più ogni 100.000 abitanti"
+      ],
+      "en": [
+        "Psychologists, including psycho-oncology",
+        "extra FTEs per 100,000 people"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 0.01,
+      "values": [
+        3,
+        5,
+        8
+      ]
+    },
+    "psychCost": {
+      "group": "skills",
+      "it": [
+        "Psicologo, costo aziendale",
+        "€/anno a tempo pieno, oneri inclusi"
+      ],
+      "en": [
+        "Psychologist, employer cost",
+        "€/year per full-time post, including employer charges"
+      ],
+      "min": 0,
+      "max": 500000,
+      "step": 0.01,
+      "values": [
+        70000,
+        75000,
+        85000
+      ]
+    },
+    "psychiatrists": {
+      "group": "skills",
+      "it": [
+        "Psichiatri aggiuntivi",
+        "tempi pieni ogni 100.000 abitanti"
+      ],
+      "en": [
+        "Additional psychiatrists",
+        "FTEs per 100,000 people"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 0.01,
+      "values": [
+        0.5,
+        1,
+        1.5
+      ]
+    },
+    "dietitians": {
+      "group": "skills",
+      "it": [
+        "Dietisti aggiuntivi",
+        "tempi pieni ogni 100.000 abitanti"
+      ],
+      "en": [
+        "Additional dietitians",
+        "FTEs per 100,000 people"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 0.01,
+      "values": [
+        1,
+        2,
+        3
+      ]
+    },
+    "dietCost": {
+      "group": "skills",
+      "it": [
+        "Dietista, costo aziendale",
+        "€/anno a tempo pieno, oneri inclusi"
+      ],
+      "en": [
+        "Dietitian, employer cost",
+        "€/year per full-time post, including employer charges"
+      ],
+      "min": 0,
+      "max": 500000,
+      "step": 0.01,
+      "values": [
+        45000,
+        50000,
+        55000
+      ]
+    },
+    "nutrition": {
+      "group": "skills",
+      "it": [
+        "Medici per la nutrizione clinica",
+        "tempi pieni in più ogni 100.000 abitanti"
+      ],
+      "en": [
+        "Additional clinical nutrition physicians",
+        "FTEs per 100,000 people"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 0.01,
+      "values": [
+        0.25,
+        0.5,
+        1
+      ]
+    },
+    "extraVisits": {
+      "group": "care",
+      "it": [
+        "Visite ed esami annui oltre la capacità esistente",
+        "milioni di prestazioni"
+      ],
+      "en": [
+        "Appointments and tests beyond current capacity",
+        "million per year"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 0.01,
+      "values": [
+        2,
+        4,
+        7
+      ]
+    },
+    "extraFee": {
+      "group": "care",
+      "it": [
+        "Costo medio della prestazione aggiuntiva",
+        "€/prestazione"
+      ],
+      "en": [
+        "Average cost of an extra appointment or test",
+        "€/service"
+      ],
+      "min": 0,
+      "max": 2000,
+      "step": 0.01,
+      "values": [
+        60,
+        75,
+        95
+      ]
+    },
+    "aiUsers": {
+      "group": "care",
+      "it": [
+        "Professionisti con assistente alla documentazione",
+        "utenti"
+      ],
+      "en": [
+        "Clinicians using documentation software",
+        "users"
+      ],
+      "min": 0,
+      "max": 1500000,
+      "step": 1,
+      "values": [
+        80000,
+        150000,
+        220000
+      ]
+    },
+    "license": {
+      "group": "care",
+      "it": [
+        "Licenza, gestione dati e supporto",
+        "€/utente per anno"
+      ],
+      "en": [
+        "Licence, data handling and support",
+        "€/user per year"
+      ],
+      "min": 0,
+      "max": 15000,
+      "step": 0.01,
+      "values": [
+        600,
+        1000,
+        1500
+      ]
+    },
+    "booking": {
+      "group": "care",
+      "it": [
+        "Agende integrate, invii tra centri e interoperabilità",
+        "mln €/anno"
+      ],
+      "en": [
+        "Shared booking, referrals and interoperability",
+        "€m/year"
+      ],
+      "min": 0,
+      "max": 5000,
+      "step": 0.01,
+      "values": [
+        35,
+        70,
+        120
+      ]
+    },
+    "uptake": {
+      "group": "care",
+      "it": [
+        "Dipendenti pubblici e privati che usano il permesso per il check-up",
+        "%"
+      ],
+      "en": [
+        "Public and private employees taking check-up leave",
+        "%"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 0.01,
+      "values": [
+        30,
+        50,
+        75
+      ]
+    },
+    "independentUptake": {
+      "group": "care",
+      "it": [
+        "Lavoratori indipendenti che fanno il check-up, inclusi i liberi professionisti",
+        "%"
+      ],
+      "en": [
+        "Self-employed workers attending, including independent professionals",
+        "%"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 0.01,
+      "values": [
+        30,
+        50,
+        75
+      ]
+    },
+    "newTests": {
+      "group": "care",
+      "it": [
+        "Utenti con esami effettivamente aggiuntivi",
+        "%"
+      ],
+      "en": [
+        "Participants receiving genuinely additional tests",
+        "%"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 0.01,
+      "values": [
+        45,
+        60,
+        75
+      ]
+    },
+    "examCost": {
+      "group": "care",
+      "it": [
+        "Esami e controlli indicati, inclusi gli approfondimenti medi",
+        "€/nuovo percorso"
+      ],
+      "en": [
+        "Targeted screening, including average follow-up",
+        "€/additional participant"
+      ],
+      "min": 0,
+      "max": 5000,
+      "step": 0.01,
+      "values": [
+        45,
+        60,
+        85
+      ]
+    },
+    "dayCost": {
+      "group": "care",
+      "it": [
+        "Valore ipotetico di una giornata intera di lavoro",
+        "€/giorno"
+      ],
+      "en": [
+        "Assumed value of a full working day",
+        "€/day"
+      ],
+      "min": 0,
+      "max": 2000,
+      "step": 0.01,
+      "values": [
+        180,
+        200,
+        220
+      ]
+    },
+    "replacement": {
+      "group": "care",
+      "it": [
+        "Quota delle ore di permesso dei dipendenti che richiede sostituzioni retribuite",
+        "%"
+      ],
+      "en": [
+        "Employee leave hours requiring paid cover",
+        "%"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 0.01,
+      "values": [
+        5,
+        10,
+        20
+      ]
+    },
+    "basket": {
+      "group": "insurance",
+      "it": [
+        "Spesa diretta ammessa sui 42,4 mld, escluse le rette simulate",
+        "%"
+      ],
+      "en": [
+        "Eligible share of €42.4bn, excluding separately modelled care fees",
+        "%"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 0.01,
+      "values": [
+        15,
+        25,
+        35
+      ]
+    },
+    "volume": {
+      "group": "insurance",
+      "it": [
+        "Variazione del volume di cure nel paniere",
+        "%"
+      ],
+      "en": [
+        "Change in volume of eligible care",
+        "%"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 0.01,
+      "values": [
+        5,
+        10,
+        20
+      ]
+    },
+    "refund": {
+      "group": "insurance",
+      "it": [
+        "Rimborso medio su prestazioni e retta ammessa",
+        "%"
+      ],
+      "en": [
+        "Average reimbursement on eligible care and residential fees",
+        "%"
+      ],
+      "min": 60,
+      "max": 90,
+      "step": 0.01,
+      "values": [
+        60,
+        75,
+        90
+      ]
+    },
+    "lossRatio": {
+      "group": "insurance",
+      "it": [
+        "Quota dei premi usata per i rimborsi",
+        "%"
+      ],
+      "en": [
+        "Share of premiums paid as claims",
+        "%"
+      ],
+      "min": 30,
+      "max": 100,
+      "step": 0.01,
+      "values": [
+        88,
+        85,
+        80
+      ]
+    },
+    "tax": {
+      "group": "insurance",
+      "it": [
+        "Quota dei premi finanziata dalla fiscalità",
+        "%"
+      ],
+      "en": [
+        "Share of premiums covered through taxes",
+        "%"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 0.01,
+      "values": [
+        5,
+        10,
+        20
+      ]
+    },
+    "employer": {
+      "group": "insurance",
+      "it": [
+        "Quota a carico del datore per ogni dipendente",
+        "% del contributo sul lavoro"
+      ],
+      "en": [
+        "Employer share per employee",
+        "% of payroll contribution"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 0.01,
+      "values": [
+        50,
+        50,
+        50
+      ]
+    },
+    "regulator": {
+      "group": "insurance",
+      "it": [
+        "Vigilanza, confrontabilità e compensazione dei rischi",
+        "mln € pubblici annui"
+      ],
+      "en": [
+        "Regulation, comparison and risk equalisation",
+        "€m/year in public spending"
+      ],
+      "min": 0,
+      "max": 2000,
+      "step": 0.01,
+      "values": [
+        20,
+        40,
+        70
+      ]
+    },
+    "bedDays": {
+      "group": "savings",
+      "it": [
+        "Giornate di degenza evitate",
+        "giornate annue"
+      ],
+      "en": [
+        "Hospital days avoided",
+        "days/year"
+      ],
+      "min": 0,
+      "max": 50000000,
+      "step": 1,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "perDay": {
+      "group": "savings",
+      "it": [
+        "Spesa eliminabile per giornata",
+        "€/giorno"
+      ],
+      "en": [
+        "Removable cost per day",
+        "€/day"
+      ],
+      "min": 0,
+      "max": 5000,
+      "step": 0.01,
+      "values": [
+        200,
+        200,
+        200
+      ]
+    },
+    "edVisits": {
+      "group": "savings",
+      "it": [
+        "Accessi al pronto soccorso evitati, senza ricovero",
+        "accessi annui"
+      ],
+      "en": [
+        "Emergency visits avoided, without admission",
+        "visits/year"
+      ],
+      "min": 0,
+      "max": 20000000,
+      "step": 1,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "perEd": {
+      "group": "savings",
+      "it": [
+        "Spesa eliminabile per accesso",
+        "€/accesso"
+      ],
+      "en": [
+        "Removable cost per emergency visit",
+        "€/visit"
+      ],
+      "min": 0,
+      "max": 1000,
+      "step": 0.01,
+      "values": [
+        50,
+        50,
+        50
+      ]
+    },
+    "duplicates": {
+      "group": "savings",
+      "it": [
+        "Esami duplicati non più acquistati",
+        "esami annui"
+      ],
+      "en": [
+        "Duplicate tests no longer purchased",
+        "tests/year"
+      ],
+      "min": 0,
+      "max": 200000000,
+      "step": 1,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "perTest": {
+      "group": "savings",
+      "it": [
+        "Spesa eliminabile per esame",
+        "€/esame"
+      ],
+      "en": [
+        "Removable cost per test",
+        "€/test"
+      ],
+      "min": 0,
+      "max": 1000,
+      "step": 0.01,
+      "values": [
+        40,
+        40,
+        40
+      ]
+    },
+    "extraHours": {
+      "group": "savings",
+      "it": [
+        "Straordinari e ore esterne non più pagati",
+        "ore annue"
+      ],
+      "en": [
+        "Overtime or outside hours no longer paid",
+        "hours/year"
+      ],
+      "min": 0,
+      "max": 100000000,
+      "step": 1,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "perHour": {
+      "group": "savings",
+      "it": [
+        "Costo evitato per ora",
+        "€/ora"
+      ],
+      "en": [
+        "Removable cost per hour",
+        "€/hour"
+      ],
+      "min": 0,
+      "max": 1000,
+      "step": 0.01,
+      "values": [
+        80,
+        80,
+        80
+      ]
+    },
+    "building": {
+      "group": "setup",
+      "it": [
+        "Lavori e apparecchiature",
+        "€/nuova sede"
+      ],
+      "en": [
+        "Building work and equipment",
+        "€/new clinic"
+      ],
+      "min": 0,
+      "max": 10000000,
+      "step": 0.01,
+      "values": [
+        300000,
+        600000,
+        1100000
+      ]
+    },
+    "digital": {
+      "group": "setup",
+      "it": [
+        "Avvio digitale, prenotazioni e polizza",
+        "milioni di €"
+      ],
+      "en": [
+        "Digital systems, booking and insurance setup",
+        "€m"
+      ],
+      "min": 0,
+      "max": 10000,
+      "step": 0.01,
+      "values": [
+        200,
+        400,
+        750
+      ]
+    },
+    "hospitals": {
+      "group": "setup",
+      "it": [
+        "Adeguamento dei centri ad alto volume e dei collegamenti",
+        "milioni di €"
+      ],
+      "en": [
+        "Specialist hospitals and referral networks",
+        "€m"
+      ],
+      "min": 0,
+      "max": 20000,
+      "step": 0.01,
+      "values": [
+        200,
+        400,
+        850
+      ]
+    },
+    "equipment": {
+      "group": "setup",
+      "it": [
+        "Avvio della rete domiciliare, mezzi e dotazioni",
+        "milioni di €"
+      ],
+      "en": [
+        "Vehicles and equipment for home care",
+        "€m"
+      ],
+      "min": 0,
+      "max": 5000,
+      "step": 0.01,
+      "values": [
+        80,
+        150,
+        280
+      ]
+    },
+    "backlog": {
+      "group": "setup",
+      "it": [
+        "Arretrato iniziale da recuperare una volta",
+        "milioni di prestazioni"
+      ],
+      "en": [
+        "One-off waiting list clearance",
+        "million appointments"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 0.01,
+      "values": [
+        1,
+        2,
+        4
+      ]
+    },
+    "onboarding": {
+      "group": "setup",
+      "it": [
+        "Avvio dei centri di formazione e affiancamento iniziale",
+        "milioni di €"
+      ],
+      "en": [
+        "Training facility setup and initial mentoring",
+        "€m"
+      ],
+      "min": 0,
+      "max": 5000,
+      "step": 0.01,
+      "values": [
+        60,
+        100,
+        180
+      ]
+    },
+    "readySpecialists": {
+      "group": "skills",
+      "it": [
+        "Infermieri già specializzati disponibili per gli incarichi",
+        "persone"
+      ],
+      "en": [
+        "Nurses already qualified for specialist roles",
+        "people"
+      ],
+      "min": 0,
+      "max": 500000,
+      "step": 1,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "specialistYears": {
+      "group": "skills",
+      "it": [
+        "Durata del percorso infermieristico post-laurea",
+        "anni"
+      ],
+      "en": [
+        "Length of postgraduate nursing programme",
+        "years"
+      ],
+      "min": 1,
+      "max": 2,
+      "step": 1,
+      "values": [
+        2,
+        2,
+        2
+      ]
+    },
+    "matched": {
+      "group": "home",
+      "it": [
+        "Assistiti OSS anche titolari di accompagnamento che aderiscono",
+        "% degli assistiti OSS"
+      ],
+      "en": [
+        "Care recipients with the allowance who opt in",
+        "% of care recipients"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "values": [
+        25,
+        25,
+        25
+      ]
+    },
+    "months": {
+      "group": "home",
+      "it": [
+        "Mesi di assistenza coincidenti con l’indennità",
+        "mesi annui"
+      ],
+      "en": [
+        "Months of care while receiving the allowance",
+        "months per year"
+      ],
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "values": [
+        6,
+        6,
+        6
+      ]
+    },
+    "redirect": {
+      "group": "home",
+      "it": [
+        "Quota dell’indennità convertita in servizi",
+        "% mensile"
+      ],
+      "en": [
+        "Allowance redirected to services",
+        "% per month"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "ltcUsers": {
+      "group": "insurance",
+      "it": [
+        "Ospiti assicurati che ricevono il rimborso",
+        "persone all’anno"
+      ],
+      "en": [
+        "Residents receiving a reimbursement",
+        "people per year"
+      ],
+      "min": 0,
+      "max": 1000000,
+      "step": 1,
+      "values": [
+        100000,
+        200000,
+        300000
+      ]
+    },
+    "ltcMonths": {
+      "group": "insurance",
+      "it": [
+        "Durata media coperta",
+        "mesi nell’anno"
+      ],
+      "en": [
+        "Average time covered",
+        "months per year"
+      ],
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "values": [
+        9,
+        12,
+        12
+      ]
+    },
+    "ltcFee": {
+      "group": "insurance",
+      "it": [
+        "Retta dopo i contributi pubblici",
+        "euro al mese"
+      ],
+      "en": [
+        "Fee after public support",
+        "EUR per month"
+      ],
+      "min": 0,
+      "max": 6000,
+      "step": 1,
+      "values": [
+        2000,
+        2000,
+        3000
+      ]
+    },
+    "ltcCap": {
+      "group": "insurance",
+      "it": [
+        "Tetto della retta ammessa al rimborso",
+        "euro al mese"
+      ],
+      "en": [
+        "Maximum fee eligible for reimbursement",
+        "EUR per month"
+      ],
+      "min": 0,
+      "max": 6000,
+      "step": 1,
+      "values": [
+        1500,
+        2000,
+        3000
+      ]
+    },
+    "recognisedNurses": {
+      "group": "skills",
+      "it": [
+        "Nuovi assunti disponibili con qualifica estera riconosciuta e iscrizione all’Ordine",
+        "persone"
+      ],
+      "en": [
+        "Additional available recruits with recognised overseas qualifications and professional registration",
+        "people"
+      ],
+      "min": 0,
+      "max": 1000000,
+      "step": 1,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "reviewCases": {
+      "group": "skills",
+      "it": [
+        "Controlli programmati di pazienti stabili interessati dalla riorganizzazione",
+        "controlli/anno"
+      ],
+      "en": [
+        "Scheduled reviews of stable patients covered by the new workflow",
+        "reviews/year"
+      ],
+      "min": 0,
+      "max": 10000000,
+      "step": 1,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "digitalMinutes": {
+      "group": "skills",
+      "it": [
+        "Tempo infermieristico recuperato nella documentazione, già al netto della verifica",
+        "minuti/controllo"
+      ],
+      "en": [
+        "Nursing time saved on records after checking the draft",
+        "minutes/review"
+      ],
+      "min": -5,
+      "max": 5,
+      "step": 0.5,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "aideMinutes": {
+      "group": "skills",
+      "it": [
+        "Durata dell’attività standard affidata all’assistente infermiere",
+        "minuti/controllo"
+      ],
+      "en": [
+        "Duration of the standard task assigned to a nursing assistant",
+        "minutes/review"
+      ],
+      "min": 0,
+      "max": 8,
+      "step": 0.5,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "supervisionMinutes": {
+      "group": "skills",
+      "it": [
+        "Tempo aggiuntivo dell’infermiere per indicazioni e supervisione",
+        "minuti/controllo con assistente"
+      ],
+      "en": [
+        "Additional nurse time for instructions and supervision",
+        "minutes/review with an assistant"
+      ],
+      "min": 0,
+      "max": 10,
+      "step": 0.5,
+      "values": [
+        1,
+        1,
+        1
+      ]
+    },
+    "rosterShare": {
+      "group": "skills",
+      "it": [
+        "Tempo recuperato utilizzabile per coprire altri turni del piano",
+        "%"
+      ],
+      "en": [
+        "Share of recovered time that can cover other shifts in the plan",
+        "%"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "aideCost": {
+      "group": "network",
+      "it": [
+        "Assistente infermiere, costo aziendale a tempo pieno prima dell’aumento",
+        "€/anno"
+      ],
+      "en": [
+        "Nursing assistant, full-time employer cost before the pay rise",
+        "EUR/year"
+      ],
+      "min": 20000,
+      "max": 100000,
+      "step": 1,
+      "values": [
+        44000,
+        44000,
+        44000
+      ]
+    },
+    "bridgeSetup": {
+      "group": "setup",
+      "it": [
+        "Costi di avvio aggiuntivi per pratiche, corsi integrativi, tirocinio e sostituzioni",
+        "milioni di €"
+      ],
+      "en": [
+        "Additional setup for recognition, bridging courses, placements and backfill",
+        "EUR million"
+      ],
+      "min": 0,
+      "max": 3000,
+      "step": 0.1,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "placementShare": {
+      "group": "placements",
+      "it": [
+        "Indennità di tirocinio per entrambe le qualifiche",
+        "% del lordo orario della rispettiva qualifica"
+      ],
+      "en": [
+        "Placement allowance for both professions",
+        "% of each profession’s gross hourly pay"
+      ],
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "values": [
+        50,
+        50,
+        50
+      ]
+    },
+    "nursingGrossPay": {
+      "group": "placements",
+      "it": [
+        "Infermiere neoassunto, lordo fisso",
+        "€ annui con tredicesima prima dell’aumento"
+      ],
+      "en": [
+        "Newly qualified nurse, fixed gross pay",
+        "€ per year with thirteenth month before the pay rise"
+      ],
+      "min": 0,
+      "max": 200000,
+      "step": 0.01,
+      "values": [
+        29482.81,
+        29482.81,
+        29482.81
+      ]
+    },
+    "ossGrossPay": {
+      "group": "placements",
+      "it": [
+        "OSS neoassunto, lordo fisso",
+        "€ annui con tredicesima prima dell’aumento"
+      ],
+      "en": [
+        "Newly qualified care assistant, fixed gross pay",
+        "€ per year with thirteenth month before the pay rise"
+      ],
+      "min": 0,
+      "max": 200000,
+      "step": 0.01,
+      "values": [
+        23987.06,
+        23987.06,
+        23987.06
+      ]
+    },
+    "placementMonthHours": {
+      "group": "placements",
+      "it": [
+        "Ore di tirocinio in un mese di esempio",
+        "ore, solo per il calcolo individuale"
+      ],
+      "en": [
+        "Placement hours in an example month",
+        "hours, for the individual example only"
+      ],
+      "min": 0,
+      "max": 200,
+      "step": 1,
+      "values": [
+        140,
+        140,
+        140
+      ]
+    },
+    "regularNursing": {
+      "group": "placements",
+      "it": [
+        "Infermieristica, ingressi ordinari",
+        "iscritti all’anno, esclusi i posti aggiuntivi"
+      ],
+      "en": [
+        "Nursing, ordinary intake",
+        "entrants per year, excluding extra places"
+      ],
+      "min": 0,
+      "max": 250000,
+      "step": 1,
+      "values": [
+        20000,
+        20000,
+        20000
+      ]
+    },
+    "regularOss": {
+      "group": "placements",
+      "it": [
+        "OSS, ingressi ordinari",
+        "iscritti all’anno, esclusi i posti aggiuntivi"
+      ],
+      "en": [
+        "Care assistants, ordinary intake",
+        "entrants per year, excluding extra places"
+      ],
+      "min": 0,
+      "max": 500000,
+      "step": 1,
+      "values": [
+        30000,
+        30000,
+        30000
+      ]
+    },
+    "nursingHoursPaid": {
+      "group": "placements",
+      "it": [
+        "Infermieristica, ore da finanziare",
+        "ore per iscritto in tutto il triennio"
+      ],
+      "en": [
+        "Nursing, funded hours",
+        "hours per entrant over three years"
+      ],
+      "min": 0,
+      "max": 3000,
+      "step": 1,
+      "values": [
+        1400,
+        1400,
+        1400
+      ]
+    },
+    "ossHoursPaid": {
+      "group": "placements",
+      "it": [
+        "OSS, ore da finanziare",
+        "ore per iscritto per l’intero corso"
+      ],
+      "en": [
+        "Care assistants, funded hours",
+        "hours per entrant over the full course"
+      ],
+      "min": 0,
+      "max": 1500,
+      "step": 1,
+      "values": [
+        450,
+        450,
+        450
+      ]
+    },
+    "placementCredit": {
+      "group": "placements",
+      "it": [
+        "Indennità già finanziate sulle stesse ore ordinarie",
+        "milioni di € annui utilizzabili per la quota proposta"
+      ],
+      "en": [
+        "Existing funding for the same ordinary placement hours",
+        "€ million per year applicable to the proposed benefit"
+      ],
+      "min": 0,
+      "max": 5000,
+      "step": 0.1,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "tutorCost": {
+      "group": "placements",
+      "it": [
+        "Tutoraggio aggiuntivo nei corsi ordinari",
+        "milioni di € annui extra per indennità e sostituzioni"
+      ],
+      "en": [
+        "Additional supervision on ordinary courses",
+        "€ million per year in extra tutor pay and cover"
+      ],
+      "min": 0,
+      "max": 5000,
+      "step": 0.1,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "savingsExample": {
+    "bedDays": 500000,
+    "perDay": 200,
+    "edVisits": 400000,
+    "perEd": 50,
+    "duplicates": 1000000,
+    "perTest": 40,
+    "extraHours": 500000,
+    "perHour": 80
+  },
+  "sources": {
+    "population": {
+      "name": "ISTAT 2026, ch. 1",
+      "url": "https://www.istat.it/wp-content/uploads/2026/11/ASI-2026.pdf"
+    },
+    "plannedClinics": {
+      "name": "AGENAS, DM 77, 2026 H1, tables 2–3",
+      "url": "https://www.agenas.gov.it/images/BALDUCCI_MATERIALI/report_dm77_2026.pdf"
+    },
+    "workforce": {
+      "name": "Ministero della Salute, 31/12/2024, p. 73",
+      "url": "https://www.salute.gov.it/new/sites/default/files/2026-08/Personale2024_05082026.pdf#page=73"
+    },
+    "unitCosts": {
+      "name": "AGENAS, MEF 2019, table 1",
+      "url": "https://www.nursindsanita.it/media/file%20PDF/Remunerazione_Prestazioni_Ospedali_di_Comunit_FINALE_pdf.pdf"
+    },
+    "unitCostsCrosscheck": {
+      "name": "Molise, DCA 122/2025, table 10",
+      "url": "https://www.regione.molise.it/flex/cm/pages/ServeAttachment.php/L/IT/D/1%252Fb%252Fe%252FD.d7d0b02082d5c0044b3b/P/BLOB%3AID%3D21544/E/pdf?mode=download"
+    },
+    "palliative": {
+      "name": "SICP, 07/04/2025",
+      "url": "https://www.sicp.it/informazione/comunicati/2025/04/sicp-cure-palliative-un-diritto-universale-ancora-troppo-spesso-negato/"
+    },
+    "ant": {
+      "name": "Fondazione ANT",
+      "url": "https://ant.it/chi-siamo/"
+    },
+    "healthSpending": {
+      "name": "ISTAT, 07/07/2026, p. 7, 2025 estimates",
+      "url": "https://www.istat.it/wp-content/uploads/2026/07/Istat-Audizione-Commissione-Affari-Sociali_07-luglio-2026.pdf"
+    },
+    "insurance": {
+      "name": "IVASS, 2019–2024, fig. 2.8",
+      "url": "https://www.ivass.it/pubblicazioni-e-statistiche/statistiche/bollettino-statistico/2026/n-1-2026/BOLLETTINO_STATISTICO_IVASS_L_attivita_assicurativa_nel_comparto_salute_%282019-2024%29.pdf"
+    },
+    "labour": {
+      "name": "ISTAT, Q2 2026, table 1",
+      "url": "https://www.istat.it/wp-content/uploads/2026/09/Mercato-del-lavoro-II-trim_2026.pdf"
+    },
+    "publicEmployees": {
+      "name": "FPA, Lavoro pubblico 2025, 2024 estimate",
+      "url": "https://www.forumpa.it/whitepapers/fpa-data-insight-la-ricerca/"
+    },
+    "payContext": {
+      "name": "ARAN, Rapporto semestrale 1/2025, tavole 2–3, dati 2023. Retribuzioni di fatto, solo per confronto",
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/12/Rapporto-semestrale_1_2025.pdf#page=7"
+    },
+    "unmetSelfCare": {
+      "name": "Istat, Rapporto annuale 2022, capitolo 3, figura 3.13 e testo, indagine EHIS 2019",
+      "url": "https://www.istat.it/storage/rapporto-annuale/2022/Capitolo_3.pdf#page=27"
+    },
+    "nursingDegree": {
+      "name": "Università di Bologna, Infermieristica, durata del corso 2026/27",
+      "url": "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/8475"
+    },
+    "ossCourse": {
+      "name": "Gazzetta Ufficiale, 21 giugno 2025, n. 142, durata del corso OSS",
+      "url": "https://www.gazzettaufficiale.it/eli/gu/2025/06/21/142/sg/pdf#page=19"
+    },
+    "allowance": {
+      "name": "INPS, indennità di accompagnamento agli invalidi civili, importo e condizioni 2026",
+      "url": "https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.indennit-di-accompagnamento-agli-invalidi-civili.html"
+    },
+    "universal": {
+      "name": "INPS, Prestazione Universale, quota fissa e assegno di assistenza",
+      "url": "https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.decreto-anziani-prestazione-universale.html"
+    },
+    "postgraduate": {
+      "name": "FNOPI, lauree magistrali in Scienze infermieristiche specialistiche",
+      "url": "https://www.fnopi.it/come-diventare-infermieri/lauree-magistrali-in-scienze-infermieristiche-ostetriche-specialistiche/"
+    },
+    "master": {
+      "name": "Università di Bologna, master in infermieristica di famiglia e comunità 2026/27",
+      "url": "https://www.unibo.it/it/studiare/dottorati-master-specializzazioni-e-altra-formazione/master/2026-2027/assistenza-infermieristica-in-cure-primarie-e-sanita-pubblica-specialista-in-infermieristica-di-famiglia-e-comunita-cav-cleopatra-ferri"
+    },
+    "medicine": {
+      "name": "Università di Bologna, Medicina e chirurgia 2026/27",
+      "url": "https://www.unibo.it/it/studiare/lauree-e-lauree-magistrali-a-ciclo-unico/corso/2026/6733"
+    },
+    "palliativeProgramme": {
+      "name": "Università di Bologna, scuola di specializzazione in Medicina e cure palliative",
+      "url": "https://www.unibo.it/it/studiare/dottorati-master-specializzazioni-e-altra-formazione/scuole-di-specializzazione/scuole-di-specializzazione-mediche-nuovo-ordinamento/medicina-e-cure-palliative"
+    },
+    "residential": {
+      "name": "Istat, Presidi residenziali socio-assistenziali e socio-sanitari al 1° gennaio 2024, pp. 1–3",
+      "url": "https://www.istat.it/wp-content/uploads/2026/01/Report-Presidi-2023.pdf"
+    },
+    "alone": {
+      "name": "Istat, Previsioni della popolazione residente, delle famiglie e delle forze di lavoro, base 1° gennaio 2025",
+      "url": "https://www.istat.it/comunicato-stampa/previsioni-della-popolazione-residente-delle-famiglie-e-delle-forze-di-lavoro-base-1-1-2025/"
+    },
+    "leaResidential": {
+      "name": "DPCM 12 gennaio 2017, art. 30, comma 2, assistenza residenziale alle persone non autosufficienti",
+      "url": "https://www.gazzettaufficiale.it/eli/gu/2017/03/18/65/so/15/sg/pdf#page=16"
+    },
+    "germanNursing": {
+      "name": "Bundesgesundheitsministerium, Pflegefachperson",
+      "url": "https://www.bundesgesundheitsministerium.de/themen/gesundheitswesen/gesundheitsberufe/pflegefachperson"
+    },
+    "euNursing": {
+      "name": "Direttiva 2005/36/CE, artt. 21 e 31 e allegato V, infermiere responsabile dell’assistenza generale",
+      "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32005L0036"
+    },
+    "recognitionEU": {
+      "name": "Ministero della Salute, infermiere con titolo UE, SEE o svizzero",
+      "url": "https://www.salute.gov.it/new/it/servizi-online/profs-rtec-xa4i/infermiere-riconoscimento-di-un-titolo-professionale-sanitario/"
+    },
+    "recognitionNonEU": {
+      "name": "Ministero della Salute, infermiere con titolo extra UE",
+      "url": "https://www.salute.gov.it/new/it/servizi-online/profs-rtenc-d21/infermiere-riconoscimento-titolo-professionale-sanitario-conseguito/"
+    },
+    "universityRecognition": {
+      "name": "Ministero dell’Università e della Ricerca, riconoscimento accademico dei titoli esteri",
+      "url": "https://www.mur.gov.it/it/aree-tematiche/universita/equipollenze-equivalenza-ed-equiparazioni-tra-titoli-di-studio/titoli-0"
+    },
+    "universityCredits": {
+      "name": "MUR, DM 931/2024, riconoscimento dei crediti formativi per attività extracurriculari",
+      "url": "https://www.mur.gov.it/it/atti-e-normativa/decreto-ministeriale-n-931-del-04-07-2024"
+    },
+    "nursingAssistant": {
+      "name": "DPCM 28 febbraio 2025, profilo dell’assistente infermiere, GU 142 del 21 giugno 2025",
+      "url": "https://www.gazzettaufficiale.it/eli/id/2025/06/21/25A03430/sg"
+    },
+    "assistantActivities": {
+      "name": "Conferenza Stato-Regioni, repertorio 176/CSR, attività e competenze dell’assistente infermiere, allegato 1",
+      "url": "https://www.statoregioni.it/media/b12b5efr/p-14-csr-atto-rep-n-176-3ott2024.pdf#page=11"
+    },
+    "nursingDocumentation": {
+      "name": "American Journal of Nursing, studio pilota sulla documentazione infermieristica tramite voce, 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42487193/"
+    },
+    "placements": {
+      "name": "Conferenza permanente delle classi di laurea delle professioni sanitarie, Principi e standard del tirocinio professionale, luglio 2025, pp. 6–7",
+      "url": "https://www.conferenzalaureeprofessionisanitarie.it/wp-content/uploads/2025/12/02-Linee-di-Indirizzo_Consensus-Conference-_-Principi-e-Standard-Tirocini-2025.pdf#page=6"
+    },
+    "ossPlacement": {
+      "name": "Conferenza Stato-Regioni, Accordo 175/CSR, formazione e tirocinio degli OSS, artt. 10 e 14",
+      "url": "https://www.statoregioni.it/media/5ttdycka/p-13-csr-atto-rep-n-175-3ott2024.pdf#page=8"
+    },
+    "respiratoryAdmissions": {
+      "name": "ISS, Rapporto RespiVirNet n. 5 dell’11 dicembre 2026, EMUR-PS, stagione 2025/26, tutte le età, 514 strutture",
+      "url": "https://www.epicentro.iss.it/sorveglianza-infezioni-respiratorie-acute/rapporto/rapporto.html#numero-settimanale-di-ricoveri-dopo-accesso-al-pronto-soccorso-per-sindromi-respiratorie"
+    },
+    "contractPay": {
+      "name": "ARAN, CCNL Comparto Sanità 2022–2024, artt. 22, 23, 59, 60, 65, 66 e tabelle 2a, 3 e 4",
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025.10.27-CCNL-comparto-definitivo-3.pdf#page=105"
+    },
+    "fixedAllowances": {
+      "name": "ARAN, CCNL Comparto Sanità 2019–2021, tabelle J e K",
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/03/2022.11.02-CCNL-comparto-sanita-Definitivo-f.to_.pdf#page=170"
+    },
+    "studentCosts": {
+      "name": "The financial impact of mandatory unpaid placements on nursing, midwifery and health-care university students. Nurse Education in Practice, 2025. PMID 40424928.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40424928/"
+    }
+  }
+}

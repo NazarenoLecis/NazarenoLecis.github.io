@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { scenario, simulate } from '../assets/riforma-sanitaria-model.js';
 
-const file = new URL('../data/sanita-italia/riforma-sanitaria-v7.json', import.meta.url);
+const file = new URL('../data/sanita-italia/riforma-sanitaria-v8.json', import.meta.url);
 const data = JSON.parse(readFileSync(file, 'utf8'));
 const run = (changes = {}, index = 1) => simulate(data, { ...scenario(data, index), ...changes });
 const near = (a, b) => assert.ok(Math.abs(a - b) < 0.00001, a + ' != ' + b);
 
 test('three scenarios include home care and residential cover (EUR millions)', () => {
-  const expected = [[5830.634057, 5846.796285, 1916.721167], [15868.673137, 16455.433541, 5537.108682],
-    [41088.857153, 42164.388410, 14530.0399335]];
+  const expected = [[5864.744470, 5889.370830, 1916.721167], [15968.560239, 16574.913541, 5537.108682],
+    [41342.980590, 42418.511847, 14530.0399335]];
   assert.equal(Object.keys(data.parameters).length, 105);
   expected.forEach(([budget, total, start], index) => {
     const z = run({}, index);
@@ -44,8 +44,8 @@ test('shared nurses are bounded, the ANT comparison and unused hours are not exp
   near(run({users: 0}).budget, r.budget - r.intensive - r.home + r.palliativeNurses);
   near(run({catchment: 15000}).home, r.home);
   near(run({catchment: 15000}).newClinics, 2128);
-  near(run({payRise: 10}).budget, 14652.538602);
-  near(run({payRise: 20}).budget, 17084.527672);
+  near(run({payRise: 10}).budget, 14752.425704);
+  near(run({payRise: 20}).budget, 17184.414774);
 });
 
 test('actual savings affect annual expenditure once, setup costs remain separate', () => {
@@ -317,7 +317,11 @@ test('a change in the example month leaves annual and rollout costs unchanged', 
   near(short.ossMonth,0);
 });
 
-test('paid check-up leave is a fraction of half a working day in all scenarios', () => {
+test('the v7 snapshot retains its former partial-leave calculation', () => {
+  const data = JSON.parse(readFileSync(new URL('../data/sanita-italia/riforma-sanitaria-v7.json', import.meta.url), 'utf8'));
+  const run = (changes = {}, i = 1) => simulate(data, { ...scenario(data, i), ...changes });
+  near(run().budget, 15868.673137);
+  near(run().total, 16455.433541);
   const prior = JSON.parse(readFileSync(new URL('../data/sanita-italia/riforma-sanitaria-v6.json', import.meta.url), 'utf8'));
   assert.equal(data.assumptions.preventiveLeaveDays, 0.5);
   for (const i of [0, 1, 2]) {
@@ -343,4 +347,48 @@ test('paid check-up leave is a fraction of half a working day in all scenarios',
   near(run({dayUsed: 100, replacement: 100}).cover, r.employeesOnLeave * 0.5 * 200 / 1e6);
   near(run({replacement: 0}).total, r.total - r.cover);
   near(run({uptake: 0}).prevention, 0);
+});
+
+test('check-ups use one full half-day and include self-employed workers once', () => {
+  assert.equal(data.assumptions.preventiveLeaveDays, 0.5);
+  assert.ok(!Object.hasOwn(data.parameters, 'dayUsed'));
+  for (const i of [0, 1, 2]) {
+    const x = scenario(data, i);
+    const r = run({}, i);
+    near(r.leaveHours8h, 4);
+    near(run({dayUsed: 50}, i).leaveHours8h, 4);
+    near(r.workerCheckups, r.employeesOnLeave + r.independentCheckups);
+    near(r.workerCheckups, data.observed.workers * x.uptake / 100);
+    near(r.additionalCheckups, r.workerCheckups * x.newTests / 100);
+    near(r.prevention, r.additionalCheckups * x.examCost / 1e6);
+    near(r.timeValue, r.employeesOnLeave * x.dayCost / 2e6);
+    near(r.cover, r.stateCover + r.privateCover);
+    near(r.cover, r.timeValue * x.replacement / 100);
+  }
+  const r = run();
+  near(r.employeesOnLeave, 9524000);
+  near(r.independentCheckups, 2657500);
+  near(r.prevention, 438.534);
+  near(r.cover, 95.24);
+  near(r.stateCover, 16.86841);
+  near(r.privateCover, 78.37159);
+  near(run({uptake: 100, independentUptake: 100}).workerCheckups, data.observed.workers);
+  near(run({uptake: 0, independentUptake: 0}).prevention, 0);
+});
+
+test('self-employed uptake affects tests, while only employees need paid cover', () => {
+  const r = run();
+  const employees = run({independentUptake: 0});
+  const independent = run({uptake: 0});
+  near(independent.cover, 0);
+  near(independent.timeValue, 0);
+  near(independent.prevention, 95.67);
+  near(employees.prevention, 342.864);
+  near(employees.cover, r.cover);
+  near(employees.start, r.start);
+  near(r.prevention, employees.prevention + independent.prevention);
+  near(r.budget - employees.budget, independent.prevention);
+  near(r.total - employees.total, independent.prevention);
+  near(run({replacement: 0}).total, r.total - r.cover);
+  near(run({newTests: 0}).cover, r.cover);
 });

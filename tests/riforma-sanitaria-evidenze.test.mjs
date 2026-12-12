@@ -5,7 +5,7 @@ import { scenario, simulate } from '../assets/riforma-sanitaria-model.js';
 
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const data = JSON.parse(read('data/sanita-italia/riforma-sanitaria-evidenze-v1.json'));
-const model = JSON.parse(read('data/sanita-italia/riforma-sanitaria-v7.json'));
+const model = JSON.parse(read('data/sanita-italia/riforma-sanitaria-v8.json'));
 const italy = data.community.find(r => r.geo === 'Italia');
 const regions = data.community.filter(r => r !== italy);
 
@@ -36,7 +36,7 @@ test('both languages and both pages present the same evidence, including the no-
     for (const page of [article, read(locale + 'dashboard/riforma-sanitaria/index.html')]) {
       assert.match(page, /class="rs-credit">.*Nazareno Lecis/);
       assert.equal((page.match(/<figure /g) || []).length, 16);
-      assert.equal((page.match(/data-quick=/g) || []).length, 57);
+      assert.equal((page.match(/data-quick=/g) || []).length, 58);
       assert.equal((page.match(/id="rs-fields"/g) || []).length, 1);
       for (const r of data.community) {
         const name = locale && r.geo === 'Italia' ? 'Italy' : r.geo;
@@ -189,7 +189,7 @@ test('staffing, nursing time and setup can be explored on all four pages', () =>
       }
       assert.doesNotMatch(page, /87 (ipotesi|parametri|parameters|model inputs)/);
       assert.ok(page.includes('data-bar="clinicStaff operations aidePayroll"'));
-      assert.ok(page.includes('riforma-sanitaria.js?v=20261212-7'));
+      assert.ok(page.includes('riforma-sanitaria.js?v=20261212-8'));
     }
   }
 });
@@ -360,7 +360,14 @@ test('check-up leave and paid cover match the reference scenario in both languag
       const page = read(locale + file);
       assert.ok(page.includes(locale ? 'half a day of paid leave each year' : 'mezza giornata di permesso retribuito all’anno'));
       assert.doesNotMatch(page, /one paid day a year|one day of paid preventive leave|una giornata retribuita|un giorno all’anno per il check-up/i);
-      for (const [field, digits] of [['leaveHours8h', 0], ['cover', 2], ['stateCover', 2], ['privateCover', 2], ['timeValue', 1]]) {
+      for (const term of locale
+        ? ['one continuous block', 'independent professionals', 'suitably equipped facility', 'Public and private sector employees']
+        : ['non frazionabile', 'liberi professionisti', 'struttura idonea', 'dipendenti pubblici e privati']) {
+        assert.ok(page.includes(term), term);
+      }
+      assert.doesNotMatch(page, /permesso sarebbe frazionabile|could split the leave|in un altro giorno|75% of the half day|75% della mezza giornata/i);
+      assert.equal(page.split('data-quick="independentUptake"').length, 2);
+      for (const [field, digits] of [['independentCheckups', 0], ['workerCheckups', 0], ['additionalCheckups', 0], ['leaveHours8h', 0], ['cover', 2], ['stateCover', 2], ['privateCover', 2], ['timeValue', 1]]) {
         const entries = page.split('data-value="' + field + '"').slice(1);
         assert.ok(entries.length > 0);
         for (const part of entries) assert.equal(part.split('</span>')[0].split('>')[1], fmt(reference[field], digits));

@@ -1,4 +1,4 @@
-import { scenario, simulate } from './riforma-sanitaria-model.js?v=20261212-7';
+import { scenario, simulate } from './riforma-sanitaria-model.js?v=20261212-8';
 
 const root = document.querySelector('.rs');
 const lang = document.documentElement.lang === 'en' ? 'en' : 'it';
@@ -20,21 +20,22 @@ const groups = {
   savings: t('Risparmi di cassa', 'Cash savings'),
   setup: t('Investimenti e avvio', 'Investment and setup')
 };
-const key = 'sanita-italia/riforma-sanitaria-v7.json';
-const storageKey = 'rs:2026-12-12.7';
+const key = 'sanita-italia/riforma-sanitaria-v8.json';
+const storageKey = 'rs:2026-12-12.8';
 const all = selector => [...root.querySelectorAll(selector)];
 const form = root.querySelector('#rs-fields');
 const status = root.querySelector('#rs-status');
 
 function validate(data) {
-  if (!data.assumptions?.staffCostBasis || data.version !== '2026-12-12.7' || Object.keys(data.parameters).length !== 105) return false;
+  if (!data.assumptions?.staffCostBasis || data.version !== '2026-12-12.8' || Object.keys(data.parameters).length !== 105) return false;
   const inputs = Object.values(data.parameters);
   if (!inputs.every(p => Object.hasOwn(groups, p.group) && p[lang]?.length === 2 &&
       p.values.length === 3 && p.values.every(n => Number.isFinite(n) && n >= p.min && n <= p.max))) return false;
   const r = simulate(data, scenario(data));
-  return Object.values(r).every(Number.isFinite) && Math.abs(r.budget - 15868.673137) < 0.00001
-    && Math.abs(r.total - 16455.433541) < 0.00001 && Math.abs(r.start - 5537.108682) < .00001
-    && data.assumptions.preventiveLeaveDays === 0.5 && r.leaveHours8h === 3 && Math.abs(r.cover - 71.43) < .00001
+  return Object.values(r).every(Number.isFinite) && Math.abs(r.budget - 15968.560239) < 0.00001
+    && Math.abs(r.total - 16574.913541) < 0.00001 && Math.abs(r.start - 5537.108682) < .00001
+    && data.assumptions.preventiveLeaveDays === 0.5 && r.leaveHours8h === 4 && Math.abs(r.cover - 95.24) < .00001
+    && r.workerCheckups === 12181500 && Math.abs(r.prevention - 438.534) < .00001
     && r.placementShare === 50 && r.nursingRate === 9.06 && r.ossRate === 7.37
     && Math.abs(r.placementNet - 353.175) < .00001 && Math.abs(r.placementSetup - 979.313682) < .00001
     && r.served === 900000 && r.ossWork === 216000000 && r.converted === 0 && r.ltcClaims === 3600;
@@ -167,7 +168,10 @@ function download(data, values, result) {
     ['ossHour', t('OSS, costo aziendale per ora','Care assistant, hourly employer cost'), t('euro/ora','EUR/hour')],
     ['nurseHour', t('Infermiere, costo aziendale per ora','Nurse, hourly employer cost'), t('euro/ora','EUR/hour')],
     ['employeesOnLeave', t('Dipendenti che usano il permesso','Employees taking leave'), t('persone','people')],
-    ['leaveHours8h', t('Permesso medio per chi lo utilizza su un turno di 8 ore','Average leave per user on an 8-hour shift'), t('ore','hours')],
+    ['independentCheckups', t('Indipendenti che fanno il check-up, inclusi i liberi professionisti','Self-employed participants, including independent professionals'), t('persone','people')],
+    ['workerCheckups', t('Occupati che fanno il check-up','Workers attending check-ups'), t('persone','people')],
+    ['additionalCheckups', t('Occupati con esami aggiuntivi','Workers receiving additional tests'), t('persone','people')],
+    ['leaveHours8h', t('Permesso in un unico blocco su un turno di 8 ore','Uninterrupted leave on an 8-hour shift'), t('ore','hours')],
     ['cover', t('Sostituzioni totali per il check-up','Total paid cover for check-ups'), t('milioni di euro','EUR million')],
     ['timeValue', t('Valore delle ore di permesso','Value of leave taken'), t('milioni di euro','EUR million')],
     ['ltcGapBefore', t('Somma mancante con 1.200 € disponibili, prima della polizza','Shortfall with €1,200 available, before insurance'), t('euro al mese','EUR/month')],

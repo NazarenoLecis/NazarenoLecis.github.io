@@ -158,10 +158,17 @@ export function simulate(data, x) {
   const nutrition = districts * (x.dietitians * x.dietCost + x.nutrition * x.doctorCost) / M;
   const waiting = x.extraVisits * x.extraFee;
   const digital = x.aiUsers * x.license / M + x.booking;
+  // The self-employed include independent professionals. Keep the published
+  // worker total intact despite rounding of the two Istat components.
   const employeesOnLeave = d.employees * pct(x.uptake);
-  const prevention = employeesOnLeave * pct(x.newTests) * x.examCost / M;
-  // Earlier snapshots granted a full day. Usage is a share of the entitlement.
-  const leaveDaysPerUser = (a.preventiveLeaveDays ?? 1) * pct(Math.min(100, Math.max(0, x.dayUsed)));
+  const independentCheckups = (d.workers - d.employees) * pct(x.independentUptake ?? 0);
+  const workerCheckups = employeesOnLeave + independentCheckups;
+  const additionalCheckups = workerCheckups * pct(x.newTests);
+  const prevention = additionalCheckups * x.examCost / M;
+  // Only historical snapshots allowed partial leave. The current entitlement
+  // is a single half-day for each employee attending a check-up.
+  const leaveDaysPerUser = (a.preventiveLeaveDays ?? 1)
+    * (data.parameters.dayUsed ? pct(Math.min(100, Math.max(0, x.dayUsed))) : 1);
   const leaveHours8h = leaveDaysPerUser * 8;
   const timeValue = employeesOnLeave * leaveDaysPerUser * x.dayCost / M;
   const cover = timeValue * pct(x.replacement);
@@ -263,7 +270,8 @@ export function simulate(data, x) {
     nurses, assistants, shared, additional, intensiveFte, ant, released,
     palliativeDoctors, palliativeNurses, onCall, physicians, premises, basicTests, helpline,
     operations, referrals, shortages, specialistPay, training, mental, nutrition, waiting, digital,
-    employeesOnLeave, leaveHours8h, prevention, timeValue, cover, stateCover, privateCover,
+    employeesOnLeave, independentCheckups, workerCheckups, additionalCheckups, leaveHours8h,
+    prevention, timeValue, cover, stateCover, privateCover,
     ltcGapBefore, ltcGapAfter, ltcBills, ltcMonthlyBenefit, ltcPatient, ltcHouseholdYear, ltcClaims, ltcPremiums, ltcFees,
     ltcContribution, ltcEmployeeMonth, premiumsWithout, employeeWithout: employee / 12 - ltcEmployeeMonth,
     ltcRemaining: ltcBills - ltcClaims, outpatientClaims,
