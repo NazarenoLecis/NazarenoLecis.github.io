@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const readData = name => JSON.parse(read('data/sanita-italia/' + name + '.json'));
@@ -75,3 +76,25 @@ for (const lang of ['it', 'en']) {
       assert.ok(detail('spesa').includes(format(costs[key]/1000,1)));
   });
 }
+
+test('chart and return links keep their territory across dashboard translation refreshes', () => {
+  const languageScript = read('assets/lang.js');
+  const links = [...ssn.matchAll(/<a class="sc-ssn-link" href="([^"]+)" data-local-href>/g)];
+  assert.equal(links.length, 12);
+  for (const language of ['it','en']) {
+    const location = new URL('https://www.nazarenolecis.com/dashboard/sanita-italia/?lang=' + language + '&hs_community_geo=Sardegna#ssn-sedi');
+    const href = links.find(([,value]) => value.endsWith('?lang=' + language + '#dati-sedi'))[1];
+    const url = new URL(href, location);
+    url.searchParams.set('territorio','Sardegna');
+    const link = {dataset:{}, hasAttribute:key => key === 'data-local-href',
+      getAttribute:() => url.href, setAttribute:(_, value) => { url.href = new URL(value,location).href; }};
+    const document = { readyState:'loading', documentElement:{lang:language}, addEventListener(){},
+      querySelectorAll:selector => selector === 'a[href]' ? [link] : [] };
+    const window = { location };
+    runInNewContext(languageScript, {window,document,URL,URLSearchParams});
+    window.SiteLanguage.refresh();
+    assert.equal(url.searchParams.get('territorio'),'Sardegna');
+    assert.equal(url.hash,'#dati-sedi');
+    assert.equal(url.searchParams.get('lang'),language);
+  }
+});

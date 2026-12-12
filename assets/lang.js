@@ -32,6 +32,8 @@
     "IVA e spese documentate oppure spese a forfait e franchigia IVA. In entrambi i casi si paga l’anno dopo, senza acconti.": "VAT and documented expenses or a standard expense allowance with a VAT exemption. Both would end advance payments.",
     "11 dicembre 2026": "11 December 2026",
     "Riforma della sanità": "Healthcare reform",
+    "Dai dati alle proposte di riforma della sanità": "From the data to healthcare reform proposals",
+    "Dai dati AGENAS alle proposte di Nazareno Lecis. Confronta i territori e simula costi, assunzioni e rimborsi.": "Explore AGENAS data and Nazareno Lecis’s proposals. Compare regions and model costs, hiring and reimbursements.",
     "Apri la dashboard Riforma della sanità": "Open the Healthcare reform dashboard",
     "Le proposte di Nazareno Lecis. Simula costi, personale, assistenza domiciliare e rimborsi assicurativi.": "Nazareno Lecis’s proposals. Model costs, staffing, home care and insurance reimbursement.",
     "Quanto costerebbe riformare la sanità italiana?": "How much would it cost to reform healthcare in Italy?",
@@ -3743,6 +3745,15 @@
 
   function currentArticleTarget(language) {
     var path = localisedPagePath(window.location.pathname);
+    var reform = "/dashboard/riforma-sanitaria/";
+    if (path === reform || path === articlePages[reform]) {
+      var to = language === "en" ? articlePages[reform] : reform;
+      if (path === to) return null;
+      var page = new URL(window.location.href);
+      page.pathname = to;
+      page.searchParams.set("lang", language);
+      return page.pathname + page.search + page.hash;
+    }
     var italian = Object.keys(articlePages).find(function (item) {
       return path.endsWith(item);
     });
@@ -3788,6 +3799,8 @@
 
   function syncArticleLinks(language) {
     document.querySelectorAll("a[href]").forEach(function (link) {
+      // Bilingual panels already supply their own destinations, including live chart filters.
+      if (link.hasAttribute("data-local-href")) return;
       if (!link.dataset.i18nHrefOriginal) link.dataset.i18nHrefOriginal = link.getAttribute("href") || "";
       link.setAttribute("href", localisedHref(link.dataset.i18nHrefOriginal, language));
     });

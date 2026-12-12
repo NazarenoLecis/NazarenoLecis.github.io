@@ -74,7 +74,7 @@ html[data-theme="light"] :is(.sc-overview, .sc-ssn) { --sc-ink: #a93509; }
 .rs .sc-data { grid-area: link; display: block; font-size: .97rem; font-weight: 700; }
 .sc-data span { font-weight: 500; }
 .sc-data span::after { content: ' · '; }
-.sc-data::after, .sc-ssn-link::after { content: ' ↗'; }
+.sc-data::after, .sc-ssn-link::after { content: ' →'; }
 .rs .sc-ref { margin: .7rem 0 1rem; padding-left: .95rem; border-left: 3px solid var(--orange); font-size: .92rem; font-weight: 600; }
 .rs .sc-ref a:first-child { color: var(--text); }
 .sc-area:not([hidden]) { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: .4rem .8rem; font-size: .94rem; margin-top: .9rem; }
