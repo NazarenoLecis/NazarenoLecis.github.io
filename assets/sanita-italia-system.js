@@ -233,7 +233,12 @@
     card.filters = element("div", "filter-grid chart-filter-panel hs-filter-grid"); frame.appendChild(card.filters);
     card.chart = element("div", "hi-chart hi-chart-wide"); card.chart.id = "hs_" + definition.id + "_chart"; frame.appendChild(card.chart);
     card.credit = element("p", "hi-chart-credit"); frame.appendChild(card.credit);
-    section.appendChild(frame);
+    var costSummary = document.getElementById("ssn-spesa");
+    if (definition.id === "expenditure" && costSummary && costSummary.parentNode === section) {
+      section.insertBefore(frame, costSummary);
+    } else {
+      section.appendChild(frame);
+    }
     cards.push(card);
     render(card);
   }
