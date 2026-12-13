@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var DATA_URL = "https://data.nazarenolecis.com/pensioni-italia/dashboard.json?v=20260711-14";
+  var DATA_URL = "https://data.nazarenolecis.com/pensioni-italia/dashboard.json?v=20261213-1";
   var GEOJSON_URL = "../../data/crisi-abitativa/italy-regions.geojson";
   var MISSING = "ND";
   var COLORS = ["#ff5a1f", "#4e79a7", "#76b7b2", "#f2a541", "#e15759", "#b07aa1", "#59a14f"];
@@ -9,7 +9,7 @@
     totale: "Totale",
     ivs: "IVS",
     vecchiaia: "Vecchiaia",
-    invalidita: "Invalidita' previdenziale",
+    invalidita: "Invalidità previdenziale",
     superstiti: "Superstiti",
     indennitaria: "Indennitarie",
     assistenziale: "Assistenziali totali"
@@ -66,6 +66,7 @@
   }
 
   function toNumber(value) {
+    if (value == null || (typeof value === "string" && !value.trim())) return null;
     var parsed = Number(value);
     return Number.isFinite(parsed) ? parsed : null;
   }
@@ -145,6 +146,7 @@
     var panel = cssVar("--panel", "#090909");
     return Object.assign({
       autosize: true,
+      separators: ",.",
       paper_bgcolor: "rgba(0,0,0,0)",
       plot_bgcolor: "rgba(0,0,0,0)",
       font: { color: textColor, family: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", size: 12 },
@@ -259,8 +261,8 @@
   }
 
   function applyAxisPreferences(chartLayout, traces, id) {
-    if (!toArray(traces).some(isCartesianTrace)) return chartLayout;
-    var prefs = AXIS_CONTROLLED_CHARTS[id] ? axisState(id) : { yAxisMode: "zero", xAxisStart: null };
+    if (!AXIS_CONTROLLED_CHARTS[id] || !toArray(traces).some(isCartesianTrace)) return chartLayout;
+    var prefs = axisState(id);
     chartLayout.xaxis = Object.assign({}, chartLayout.xaxis || {});
     chartLayout.yaxis = Object.assign({}, chartLayout.yaxis || {});
     chartLayout.xaxis.fixedrange = true;
@@ -269,10 +271,18 @@
 
     var extent = numericXExtent(traces);
     if (extent && prefs.xAxisStart !== null) {
-      var start = prefs.xAxisStart === null ? extent.min : prefs.xAxisStart;
+      var start = prefs.xAxisStart;
       var end = extent.max;
-      if (start < end) {
-        chartLayout.xaxis.range = [start, end];
+      if (start <= end) {
+        // Plotly usa indici di categoria per le barre, non gli anni di calendario.
+        if (chartLayout.xaxis.type === "category") {
+          var years = axisYears(traces);
+          chartLayout.xaxis.range = [years.indexOf(start) - 0.5, years.length - 0.5];
+        } else {
+          var padding = start === end ? 0.5 : (end - start) * 0.02;
+          chartLayout.xaxis.range = [start - padding, end + padding];
+          if (start === end) chartLayout.xaxis.dtick = 1;
+        }
         chartLayout.xaxis.autorange = false;
       }
     }
@@ -363,6 +373,8 @@
     var node = byId("piKpis");
     clear(node);
 
+    var totalPensions = latest(annual, function (row) { return row.indicatore_id === "pensioni_vigenti" && row.area === "Italia - complessivi"; });
+    var totalRatio = latest(annual, function (row) { return row.indicatore_id === "trattamenti_per_pensionato" && row.area === "Italia - complessivi"; });
     var pensioni = latest(annual, function (row) { return row.indicatore_id === "pensioni_vigenti" && row.area === "Italia - INPS"; });
     var pensionati = latest(annual, function (row) { return row.indicatore_id === "pensionati" && row.area === "Italia - complessivi"; });
     var pensionatiInps = latest(annual, function (row) { return row.indicatore_id === "pensionati" && row.area === "Italia - INPS"; });
@@ -372,11 +384,11 @@
     var contributi = latest(annual, function (row) { return row.indicatore_id === "entrate_contributive_inps"; });
     var medio = latest(annual, function (row) { return row.indicatore_id === "reddito_pensionistico_medio_mensile" && row.area === "Italia - complessivi"; });
 
-    node.appendChild(makeKpi("Reddito pensionistico lordo", euroBn(reddito && reddito.valore), reddito && reddito.anno, "Totale sistema; di cui pensionati INPS: " + euroBn(redditoInps && redditoInps.valore)));
+    node.appendChild(makeKpi("Reddito pensionistico lordo", euroBn(reddito && reddito.valore), reddito && reddito.anno, "Pensionati INPS (rapporto annuale) " + euroBn(redditoInps && redditoInps.valore)));
     node.appendChild(makeKpi("Contributi INPS", euroBn(contributi && contributi.valore), contributi && contributi.anno, "Entrate contributive complessive INPS"));
-    node.appendChild(makeKpi("Pensioni INPS", fmt(pensioni && pensioni.valore), pensioni && pensioni.anno, "Prestazioni vigenti"));
-    node.appendChild(makeKpi("Pensionati complessivi", fmt(pensionati && pensionati.valore), pensionati && pensionati.anno, "Di cui INPS: " + fmt(pensionatiInps && pensionatiInps.valore)));
-    node.appendChild(makeKpi("Pensioni per pensionato", fmt(ratio && ratio.valore, 2), ratio && ratio.anno, "Rapporto nel perimetro INPS"));
+    node.appendChild(makeKpi("Pensioni complessive", fmt(totalPensions && totalPensions.valore), totalPensions && totalPensions.anno, "Prestazioni INPS " + fmt(pensioni && pensioni.valore)));
+    node.appendChild(makeKpi("Pensionati complessivi", fmt(pensionati && pensionati.valore), pensionati && pensionati.anno, "Pensionati INPS (rapporto annuale) " + fmt(pensionatiInps && pensionatiInps.valore)));
+    node.appendChild(makeKpi("Pensioni per pensionato", fmt(totalRatio && totalRatio.valore, 2), totalRatio && totalRatio.anno, "Nel perimetro INPS " + fmt(ratio && ratio.valore, 2)));
     node.appendChild(makeKpi("Reddito medio lordo", euro(medio && medio.valore), medio && medio.anno, "Equivalente mensile del reddito annuo"));
   }
 
@@ -477,7 +489,7 @@
       traces: [
         { type: "scatter", mode: "lines+markers", name: "Contributi INPS", x: years, y: valuesByYear(contributions, years, 1000000000), connectgaps: false, line: { color: COLORS[1], width: 3 }, marker: { size: 7 }, hovertemplate: "%{x}<br>%{y:.1f} miliardi di euro<extra></extra>" },
         { type: "scatter", mode: "lines+markers", name: "Reddito pensionistico complessivo", x: years, y: valuesByYear(spending, years, 1000000000), connectgaps: false, line: { color: COLORS[0], width: 3 }, marker: { size: 7 }, hovertemplate: "%{x}<br>%{y:.1f} miliardi di euro<extra></extra>" },
-        { type: "scatter", mode: "lines+markers", name: "Di cui pensionati INPS", x: years, y: valuesByYear(inpsSpending, years, 1000000000), connectgaps: false, line: { color: COLORS[0], width: 2, dash: "dot" }, marker: { size: 6 }, hovertemplate: "%{x}<br>%{y:.1f} miliardi di euro<extra></extra>" },
+        { type: "scatter", mode: "lines+markers", name: "Pensionati INPS (rapporto annuale)", x: years, y: valuesByYear(inpsSpending, years, 1000000000), connectgaps: false, line: { color: COLORS[0], width: 2, dash: "dot" }, marker: { size: 6 }, hovertemplate: "%{x}<br>%{y:.1f} miliardi di euro<extra></extra>" },
         { type: "scatter", mode: "lines+markers", name: "Trasferimenti Stato all'INPS", x: years, y: valuesByYear(transfers, years, 1000000000), connectgaps: false, line: { color: COLORS[3], width: 3 }, marker: { size: 7 }, hovertemplate: "%{x}<br>%{y:.1f} miliardi di euro<extra></extra>" }
       ]
     };
@@ -491,22 +503,22 @@
       funding: {
         title: "Reddito pensionistico, contributi e trasferimenti complessivi all'INPS",
         tag: "flussi lordi",
-        note: "Le serie confrontano grandezze aggregate con perimetri differenti. I trasferimenti dello Stato finanziano il complesso delle attivita' INPS e comprendono pensioni, assistenza, sostegno al reddito, famiglia, sgravi e altre voci. Le linee non costituiscono un'identita' contabile e non vanno sommate tra loro."
+        note: "Le serie confrontano grandezze aggregate con perimetri differenti. I trasferimenti dello Stato finanziano il complesso delle attività INPS e comprendono pensioni, assistenza, sostegno al reddito, famiglia, sgravi e altre voci. Le linee non costituiscono un'identità contabile e non vanno sommate tra loro."
       },
       spending: {
         title: "Reddito pensionistico lordo",
-        tag: "totale e di cui INPS",
-        note: "Il totale complessivo conta tutti i pensionati; il sottoinsieme INPS conta le persone che percepiscono almeno una prestazione INPS. Non sono grandezze identiche."
+        tag: "intero sistema e pensionati INPS",
+        note: "Il reddito complessivo somma le pensioni di tutti i beneficiari. La seconda serie riguarda chi riceve almeno una prestazione INPS. Per il 2024 e il 2025 i totali nazionali derivano dal Casellario aggiornato dopo i rapporti annuali."
       },
       contributions: {
-        title: "Contributi incassati dall'INPS",
+        title: "Entrate contributive accertate dall’INPS",
         tag: "entrate contributive",
-        note: "Entrate contributive accertate nei bilanci e rendiconti INPS. La serie misura incassi del sistema INPS, non contributi individuali medi."
+        note: "L’INPS registra queste entrate quando accerta il credito contributivo. L’incasso può avvenire in un altro esercizio."
       },
       pensions_pensioners: {
         title: "Pensioni e pensionati",
         tag: "trattamenti e persone",
-        note: "Le pensioni sono singoli trattamenti; i pensionati sono persone. Una persona puo' cumulare piu' prestazioni, quindi le due linee non devono coincidere."
+        note: "Ogni persona può ricevere più pensioni. Le linee continue riguardano l’intero sistema, quelle tratteggiate il perimetro INPS. La serie delle prestazioni dell’intero sistema è disponibile qui per il 2024 e il 2025."
       },
       income: {
         title: "Reddito pensionistico medio lordo",
@@ -546,19 +558,30 @@
       var spendingInps = denseYears(rowsByIndicator(annual, "reddito_pensionistico_totale").filter(function (row) { return row.area === "Italia - INPS" && toNumber(row.anno) >= 2018; }));
       traces = [
         { type: "scatter", mode: "lines+markers", name: "Totale complessivo", x: spending.years, y: spending.values.map(function (value) { return value === null ? null : value / 1000000000; }), connectgaps: false, line: { color: COLORS[0], width: 3 }, marker: { size: 7 }, hovertemplate: "%{x}<br>%{y:.1f} miliardi di euro<extra></extra>" },
-        { type: "scatter", mode: "lines+markers", name: "Di cui pensionati INPS", x: spendingInps.years, y: spendingInps.values.map(function (value) { return value === null ? null : value / 1000000000; }), connectgaps: false, line: { color: COLORS[2], width: 2.5, dash: "dot" }, marker: { size: 7 }, hovertemplate: "%{x}<br>%{y:.1f} miliardi di euro<extra></extra>" }
+        { type: "scatter", mode: "lines+markers", name: "Pensionati INPS (rapporto annuale)", x: spendingInps.years, y: spendingInps.values.map(function (value) { return value === null ? null : value / 1000000000; }), connectgaps: false, line: { color: COLORS[2], width: 2.5, dash: "dot" }, marker: { size: 7 }, hovertemplate: "%{x}<br>%{y:.1f} miliardi di euro<extra></extra>" }
       ];
     } else if (metric === "contributions") {
       var contributions = denseYears(rowsByIndicator(annual, "entrate_contributive_inps"));
       traces = [{ type: "scatter", mode: "lines+markers", name: "Contributi INPS", x: contributions.years, y: contributions.values.map(function (value) { return value === null ? null : value / 1000000000; }), connectgaps: false, line: { color: COLORS[1], width: 3 }, marker: { size: 7 }, hovertemplate: "%{x}<br>%{y:.1f} miliardi di euro<extra></extra>" }];
       layout.showlegend = false;
     } else if (metric === "pensions_pensioners") {
-      var pensions = rowsByIndicator(annual, "pensioni_vigenti").filter(function (row) { return row.area === "Italia - INPS" && toNumber(row.anno) >= 2018; }).sort(function (a, b) { return toNumber(a.anno) - toNumber(b.anno); });
-      var pensioners = rowsByIndicator(annual, "pensionati").filter(function (row) { return row.area === "Italia - complessivi" && toNumber(row.anno) >= 2018; }).sort(function (a, b) { return toNumber(a.anno) - toNumber(b.anno); });
       traces = [
-        { type: "scatter", mode: "lines+markers", name: "Pensioni vigenti INPS", x: pensions.map(function (row) { return row.anno; }), y: pensions.map(function (row) { return toNumber(row.valore) / 1000000; }), line: { color: COLORS[0], width: 3 }, marker: { size: 7 }, hovertemplate: "%{x}<br>%{y:.2f} milioni<extra></extra>" },
-        { type: "scatter", mode: "lines+markers", name: "Pensionati complessivi", x: pensioners.map(function (row) { return row.anno; }), y: pensioners.map(function (row) { return toNumber(row.valore) / 1000000; }), line: { color: COLORS[2], width: 3 }, marker: { size: 7 }, hovertemplate: "%{x}<br>%{y:.2f} milioni<extra></extra>" }
-      ];
+        ["pensioni_vigenti", "Pensioni complessive", COLORS[0], false],
+        ["pensionati", "Pensionati complessivi", COLORS[2], false],
+        ["pensioni_vigenti", "Pensioni INPS", COLORS[0], true],
+        ["pensionati", "Pensionati INPS", COLORS[2], true]
+      ].map(function (item) {
+        var series = denseYears(rowsByIndicator(annual, item[0]).filter(function (row) {
+          return row.area === (item[3] ? "Italia - INPS" : "Italia - complessivi") && toNumber(row.anno) >= 2018;
+        }));
+        return {
+          type: "scatter", mode: "lines+markers", name: item[1], x: series.years,
+          y: series.values.map(function (n) { return n === null ? null : n / 1000000; }),
+          customdata: series.values.map(function (n) { return fmt(n); }),
+          line: { color: item[2], width: 3, dash: item[3] ? "dash" : "solid" }, marker: { size: 7 },
+          hovertemplate: item[1] + "<br>%{x} · %{customdata}<extra></extra>"
+        };
+      });
       layout.yaxis.title = "milioni";
     } else if (metric === "income") {
       var income = denseYears(rowsByIndicator(annual, "reddito_pensionistico_medio_mensile").filter(function (row) { return row.area === "Italia - complessivi" && toNumber(row.anno) >= 2018; }));
@@ -779,213 +802,146 @@
     });
   }
 
-  function orderedDistribution(rows) {
-    return toArray(rows).sort(function (a, b) {
-      var av = toNumber(a.classe_importo_min);
-      var bv = toNumber(b.classe_importo_min);
-      if (av === null) return 1;
-      if (bv === null) return -1;
-      return av - bv;
-    });
-  }
-
-  var COMPACT_DISTRIBUTION_BINS = [
-    { label: "Fino a 499,99", min: 0, max: 499.99 },
-    { label: "500,00-999,99", min: 500, max: 999.99 },
-    { label: "1000,00-1499,99", min: 1000, max: 1499.99 },
-    { label: "1500,00-1999,99", min: 1500, max: 1999.99 },
-    { label: "2000,00-2499,99", min: 2000, max: 2499.99 },
-    { label: "2500,00-2999,99", min: 2500, max: 2999.99 },
-    { label: "3000,00 e oltre", min: 3000, max: null }
-  ];
-
-  var DETAILED_DISTRIBUTION_BINS = [
-    { label: "Fino a 499,99", min: 0, max: 499.99 },
-    { label: "500,00-999,99", min: 500, max: 999.99 },
-    { label: "1000,00-1499,99", min: 1000, max: 1499.99 },
-    { label: "1500,00-1999,99", min: 1500, max: 1999.99 },
-    { label: "2000,00-2499,99", min: 2000, max: 2499.99 },
-    { label: "2500,00-2999,99", min: 2500, max: 2999.99 },
-    { label: "3000,00-3499,99", min: 3000, max: 3499.99 },
-    { label: "3500,00-3999,99", min: 3500, max: 3999.99 },
-    { label: "4000,00-4999,99", min: 4000, max: 4999.99 },
-    { label: "5000,00 e oltre", min: 5000, max: null }
-  ];
-
-  function distributionBins(rows) {
-    var highRows = toArray(rows).filter(function (row) {
-      var min = toNumber(row.classe_importo_min);
-      return min !== null && min >= 3000;
-    });
-    if (!highRows.length) return COMPACT_DISTRIBUTION_BINS;
-    var detailed = highRows.every(function (row) {
-      var min = toNumber(row.classe_importo_min);
-      var max = toNumber(row.classe_importo_max);
-      return min >= 5000 || (max !== null && max <= 4999.99);
-    });
-    return detailed ? DETAILED_DISTRIBUTION_BINS : COMPACT_DISTRIBUTION_BINS;
-  }
-
-  function commonDistributionBin(row, bins) {
+  // Una riga per fascia, anno, sesso e misura. Gli estremi appartengono alla
+  // fonte: nessuna suddivisione di una classe aperta o di una classe più larga.
+  function distributionBand(row) {
     var min = toNumber(row.classe_importo_min);
     var max = toNumber(row.classe_importo_max);
-    if (min === null && max === null) return null;
-    var reference = min === null ? 0 : min;
-    for (var i = 0; i < bins.length; i += 1) {
-      var bin = bins[i];
-      if (bin.max === null && reference >= bin.min) return bin;
-      if (bin.max !== null && reference >= bin.min && reference <= bin.max) return bin;
-    }
-    return bins[bins.length - 1];
+    if (min === null || (max !== null && max < min)) return null;
+    if (max === null) return fmt(min, 2) + " e oltre";
+    return (min === 0 ? "Fino a " : fmt(min, 2) + "–") + fmt(max, 2);
   }
 
-  function rowsForDistribution(table, population, indicator, year, sex) {
-    var base = table.filter(function (row) {
-      return row.popolazione === population && row.indicatore_id === indicator && toNumber(row.anno) === year;
-    });
-    var selected = base.filter(function (row) { return row.sesso === sex; });
-    return selected.length ? selected : base.filter(function (row) { return row.sesso === "Totale"; });
+  function distributionPopulation(row) {
+    // Il pacchetto storico 1988 era codificato come sottoinsieme INPS.
+    return row.misura_distribuzione === "reddito_pensionistico_mensile_complessivo" ? "pensionati" : row.popolazione;
   }
 
-  function aggregateDistributionRows(rows) {
-    var bins = distributionBins(rows);
-    var grouped = {};
-    orderedDistribution(rows).forEach(function (row) {
-      var bin = commonDistributionBin(row, bins);
-      var value = toNumber(row.valore);
-      if (!bin || value === null) return;
-      grouped[bin.label] = (grouped[bin.label] || 0) + value;
-    });
-    return bins.map(function (bin) {
-      return { classe_importo: bin.label, valore: grouped[bin.label] };
-    }).filter(function (row) { return row.valore !== undefined; });
-  }
-
-  function aggregateAverageDistribution(table, population, countIndicator, amountIndicator, year, sex) {
-    var counts = aggregateDistributionRows(rowsForDistribution(table, population, countIndicator, year, sex));
-    var amounts = aggregateDistributionRows(rowsForDistribution(table, population, amountIndicator, year, sex));
-    var amountByClass = {};
-    amounts.forEach(function (row) { amountByClass[row.classe_importo] = toNumber(row.valore); });
-    return counts.map(function (row) {
-      var count = toNumber(row.valore);
-      var amount = amountByClass[row.classe_importo];
-      return {
-        classe_importo: row.classe_importo,
-        valore: count && amount ? amount / count / 12 : null
-      };
-    }).filter(function (row) { return row.valore !== null; });
-  }
-
-  function aggregateDistribution(table, population, measure, year, sex) {
-    if (measure === "importo_medio_pensione_mensile_classe") {
-      return aggregateAverageDistribution(table, population, "pensioni_per_classe_importo", "spesa_per_classe_importo", year, sex);
-    }
-    if (measure === "reddito_pensionistico_medio_mensile_classe") {
-      return aggregateAverageDistribution(table, population, "pensionati_per_classe_reddito_pensionistico", "reddito_pensionistico_totale", year, sex);
-    }
-    if (measure === "reddito_pensionistico_netto_stimato_medio_mensile_classe") {
-      return aggregateAverageDistribution(table, population, "pensionati_per_classe_reddito_pensionistico", "reddito_pensionistico_netto_stimato_totale", year, sex);
-    }
-    return aggregateDistributionRows(rowsForDistribution(table, population, measure, year, sex));
-  }
-
-  function hasDistributionSex(table, population, indicator, year, sex) {
-    return table.some(function (row) {
-      return row.popolazione === population && row.indicatore_id === indicator && toNumber(row.anno) === year && row.sesso === sex;
-    });
-  }
-
-  function distributionConfig() {
-    var isPensions = state.distributionScope === "pensioni";
-    var configs = {
-      pensioni: {
-        population: "pensioni",
-        color: COLORS[0],
-        title: "Pensioni per classe d'importo",
-        tag: "trattamenti lordi",
-        source: "Fonte: INPS, Open Data, Appendici statistiche, Casellario dei pensionati 2024 e repository pensioni. Elaborazione di Nazareno Lecis.",
-        measures: {
-          count: { indicator: "pensioni_per_classe_importo", scale: 1000000, axis: "milioni di pensioni", suffix: " mln pensioni", label: "Numero di pensioni", title: "Pensioni per classe d'importo" },
-          total: { indicator: "spesa_per_classe_importo", scale: 1000000000, axis: "miliardi di euro annui", suffix: " mld euro", label: "Ammontare lordo complessivo", amount: true, title: "Spesa lorda per classe d'importo" },
-          average: { indicator: "importo_medio_pensione_mensile_classe", scale: 1, axis: "euro al mese", suffix: " euro al mese", label: "Equivalente mensile lordo della pensione" }
-        },
-        note: "Classifica i singoli trattamenti per importo mensile lordo. Una persona puo' ricevere piu' trattamenti, quindi questo grafico non conta teste uniche."
-      },
-      pensionati: {
-        population: "pensionati_inps",
-        color: COLORS[2],
-        title: "Reddito pensionistico dei pensionati",
-        tag: "persone e redditi lordi",
-        source: "Fonte: INPS, Open Data, Appendici statistiche e repository pensioni. Elaborazione di Nazareno Lecis.",
-        measures: {
-          count: { indicator: "pensionati_per_classe_reddito_pensionistico", scale: 1000000, axis: "milioni di pensionati", suffix: " mln pensionati", label: "Numero di pensionati", title: "Pensionati per reddito pensionistico" },
-          total: { indicator: "reddito_pensionistico_totale", scale: 1000000000, axis: "miliardi di euro annui", suffix: " mld euro", label: "Ammontare lordo complessivo", amount: true, title: "Ammontare lordo del reddito pensionistico" },
-          average: { indicator: "reddito_pensionistico_medio_mensile_classe", scale: 1, axis: "euro al mese", suffix: " euro al mese", label: "Equivalente mensile lordo del reddito annuo", title: "Equivalente mensile lordo del reddito pensionistico" },
-          net_average: { indicator: "reddito_pensionistico_netto_stimato_medio_mensile_classe", scale: 1, axis: "euro al mese", suffix: " euro al mese", label: "Simulazione del reddito netto sul valore medio della fascia", net: true, title: "Simulazione del reddito netto sul valore medio della fascia" },
-          net_total: { indicator: "reddito_pensionistico_netto_stimato_totale", scale: 1000000000, axis: "miliardi di euro annui", suffix: " mld euro", label: "Totale netto simulato sul valore medio della fascia", amount: true, net: true, title: "Totale netto simulato sul valore medio della fascia" }
-        },
-        note: "Classifica le persone per reddito pensionistico mensile lordo complessivo. Qui tutte le pensioni percepite dalla stessa persona vengono sommate."
-      }
+  function distributionMeasures(scope) {
+    if (scope === "pensioni") return {
+      count: { indicator: "pensioni_per_classe_importo", label: "Numero di pensioni", title: "Pensioni per importo mensile lordo" },
+      total: { indicator: "spesa_per_classe_importo", label: "Spesa annua lorda", title: "Spesa annua per importo della pensione" },
+      average: { indicator: "importo_medio_pensione_mensile_classe", label: "Importo medio lordo mensile", title: "Importo medio lordo per pensione" }
     };
-    var config = configs[isPensions ? "pensioni" : "pensionati"];
-    config.measure = config.measures[state.distributionMetric] || config.measures.count;
-    return config;
+    var measures = {
+      count: { indicator: "pensionati_per_classe_reddito_pensionistico", label: "Numero di pensionati", title: "Pensionati per reddito mensile lordo" },
+      total: { indicator: "reddito_pensionistico_totale", label: "Reddito annuo lordo totale", title: "Reddito pensionistico annuo per fascia" },
+      average: { indicator: "reddito_pensionistico_medio_mensile_classe", label: "Reddito medio lordo mensile", title: "Reddito medio lordo per pensionato" }
+    };
+    if (scope === "pensionati_inps") {
+      measures.net_average = { indicator: "reddito_pensionistico_netto_stimato_medio_mensile_classe", label: "Netto medio mensile simulato", title: "Reddito netto mensile simulato" };
+      measures.net_total = { indicator: "reddito_pensionistico_netto_stimato_totale", label: "Netto annuo totale simulato", title: "Reddito netto annuo simulato per fascia" };
+    }
+    return measures;
   }
 
-  function distributionMetricOptions() {
-    if (state.distributionScope === "pensionati") {
-      return [
-        { value: "count", label: "Numero di pensionati per fascia di reddito" },
-        { value: "total", label: "Ammontare lordo complessivo per fascia" },
-        { value: "average", label: "Equivalente mensile lordo del reddito annuo" },
-        { value: "net_average", label: "Simulazione del reddito netto sul valore medio della fascia" },
-        { value: "net_total", label: "Totale netto simulato sul valore medio della fascia" }
-      ];
+  function distributionRows() {
+    var measure = distributionMeasures(state.distributionScope)[state.distributionMetric];
+    return tableRows("pensioner_distribution").filter(function (row) {
+      return distributionPopulation(row) === state.distributionScope && row.indicatore_id === measure.indicator &&
+        toNumber(row.valore) !== null && distributionBand(row) !== null;
+    });
+  }
+
+  function distributionSummary(rows, noun) {
+    if (state.distributionMetric !== "count" || !rows.length || toNumber(rows[0].classe_importo_min) !== 0) return "";
+    function countFrom(min) {
+      return rows.reduce(function (sum, row) {
+        return sum + (toNumber(row.classe_importo_min) >= min ? toNumber(row.valore) : 0);
+      }, 0);
     }
-    return [
-      { value: "count", label: "Numero di pensioni" },
-      { value: "total", label: "Spesa annua lorda per fascia" },
-      { value: "average", label: "Equivalente mensile lordo della pensione" }
-    ];
+    var total = countFrom(0);
+    if (!total) return "";
+    var parts = [fmt(total) + " " + noun];
+    [3000, 5000].forEach(function (min) {
+      if (!rows.some(function (r) { return toNumber(r.classe_importo_min) === min; })) return;
+      var count = countFrom(min);
+      parts.push(fmt(count) + " da " + fmt(min) + " € in su (" + fmt(100 * count / total, 1) + "%)");
+    });
+    return parts.join(" · ");
   }
 
   function renderDistributions() {
-    var distribution = tableRows("pensioner_distribution");
-    var config = distributionConfig();
-    var rows = aggregateDistribution(distribution, config.population, config.measure.indicator, state.distributionYear, state.distributionSex);
-    var title = byId("piDistributionTitle");
-    var tag = byId("piDistributionTag");
+    var scope = state.distributionScope;
+    var year = state.distributionYear;
+    var metric = state.distributionMetric;
+    var measure = distributionMeasures(scope)[metric];
+    var isPensions = scope === "pensioni";
+    var subset = scope === "pensionati_inps";
+    var noun = isPensions ? "pensioni" : "pensionati";
+    var count = metric === "count";
+    var average = metric === "average" || metric === "net_average";
+    var net = metric === "net_average" || metric === "net_total";
+    var rows = distributionRows().filter(function (row) {
+      return toNumber(row.anno) === year && row.sesso === state.distributionSex;
+    }).sort(function (a, b) { return a.classe_importo_min - b.classe_importo_min; });
+    var summary = byId("piDistributionSummary");
+    summary.textContent = distributionSummary(rows, noun);
+    summary.hidden = !summary.textContent;
+    byId("piDistributionTitle").textContent = measure.title;
+    byId("piDistributionTag").textContent = [year, state.distributionSex].filter(Boolean).join(" · ");
     var note = byId("piDistributionNote");
     var credit = byId("piDistributionCredit");
-    var sexFallback = state.distributionSex !== "Totale" && !hasDistributionSex(distribution, config.population, config.measure.indicator, state.distributionYear, state.distributionSex);
-    if (title) title.textContent = config.measure.title || config.title;
-    if (tag) tag.textContent = config.measure.label;
-    if (note) {
-      var methodNote = config.measure.net
-        ? " La simulazione applica scaglioni IRPEF nazionali, detrazione per redditi da pensione e addizionali regionali/comunali medie stimate al reddito pensionistico lordo medio della fascia. Non utilizza microdati individuali, non sottrae contributi previdenziali e non considera altri redditi, deduzioni, detrazioni o carichi familiari. Il risultato non rappresenta il netto effettivamente ricevuto dai pensionati della fascia."
-        : "";
-      var amountNote = "";
-      if (config.measure.amount && config.population === "pensionati_inps") {
-        amountNote = " Questa vista somma il reddito pensionistico annuo dei pensionati nella fascia: non e' il numero di persone. Per contare persone scegli Numero di pensionati.";
-      } else if (config.measure.amount) {
-        amountNote = " Questa vista somma gli importi annui dei trattamenti nella fascia: non e' il numero di pensioni.";
-      }
-      var tailNote = rows.some(function (row) { return text(row.classe_importo).indexOf("5000") >= 0; })
-        ? " La fonte consente di dettagliare la coda alta fino a 5000 euro e oltre."
-        : " La fonte disponibile mantiene la coda superiore aggregata a 3000 euro e oltre: non viene divisa con ipotesi arbitrarie.";
-      note.textContent = config.note + tailNote + amountNote + (config.measure.note ? " " + config.measure.note : "") + methodNote + (sexFallback ? " Per questa combinazione il dato per sesso non e' disponibile: viene mostrato il totale." : "");
+    if (!rows.length) {
+      note.textContent = credit.textContent = "";
+      showEmpty("piDistributionChart");
+      return;
     }
-    if (credit) credit.textContent = config.source;
+    var description = isPensions
+      ? "Ogni pensione rientra nella fascia del suo importo mensile lordo in euro. Chi riceve due pensioni compare due volte."
+      : "Ogni persona compare una sola volta nella fascia che corrisponde alla somma mensile lorda delle sue pensioni, in euro.";
+    var source;
+    if (subset) {
+      description += " La tavola INPS comprende chi riceve almeno una prestazione dall’Istituto.";
+      var last = rows[rows.length - 1];
+      if (toNumber(last.classe_importo_max) === null) {
+        description += " L’ultima fascia raggruppa i redditi da " + fmt(last.classe_importo_min, 2) + " euro in su.";
+      }
+      source = "INPS, appendice statistica del Rapporto annuale, tavola 3.4";
+    } else if (year <= 2017) {
+      source = "INPS, Open Data, dataset " + (isPensions ? "1650" : "1988");
+      if (isPensions) {
+        description += " La serie storica disponibile parte da 250 euro. Il numero di pensioni è una stima ricavata dagli importi annui e dalle medie mensili pubblicate.";
+      }
+    } else {
+      source = "INPS, Casellario centrale dei pensionati, tavola " + (isPensions ? "6" : "7");
+      if (!count) description += " L’INPS arrotonda gli importi annui di ciascuna fascia al milione di euro.";
+    }
+    if (average) description += " La media mensile equivale al totale annuo della fascia diviso per il numero di " + noun + " e per 12.";
+    if (net) {
+      description += " La simulazione calcola l’IRPEF sul reddito medio della fascia, con la detrazione per pensione. Se resta IRPEF dovuta, stima anche le addizionali locali";
+      description += (year === 2023 ? " al 2%" : year === 2024 || year === 2025 ? " al 2,1%" : "") + ". Esclude altri redditi e agevolazioni personali. Il netto individuale può variare.";
+    }
+    note.textContent = description;
+    credit.textContent = "Fonte: " + source + ", " + year + ". Elaborazione di Nazareno Lecis.";
+
+    var scale = count ? 1000000 : (average ? 1 : 1000000000);
+    var unit = count ? "milioni di " + noun : (average ? "euro al mese" : "miliardi di euro annui");
+    var values = rows.map(function (row) { return toNumber(row.valore) / scale; });
+    var labels = rows.map(distributionBand);
     plot("piDistributionChart", [{
       type: "bar",
-      name: config.measure.label,
-      x: rows.map(function (row) { return row.classe_importo; }),
-      y: rows.map(function (row) { return toNumber(row.valore) / config.measure.scale; }),
-      marker: { color: config.color },
-      hovertemplate: "%{x}<br>%{y:,.2f}" + config.measure.suffix + "<extra></extra>"
+      orientation: "h",
+      name: measure.label,
+      x: values,
+      y: labels,
+      text: rows.map(function (row) {
+        return count ? fmt(row.valore) : (average ? fmt(row.valore) + " €" : fmt(row.valore / scale, 3) + " mld");
+      }),
+      textposition: "outside",
+      cliponaxis: false,
+      textfont: { color: cssVar("--text", "#f5f2ed"), size: 12 },
+      customdata: rows.map(function (row) {
+        return count ? fmt(row.valore) + " " + noun : (average ? fmt(row.valore, 2) + " €/mese" : fmt(row.valore) + " €/anno");
+      }),
+      marker: { color: isPensions ? COLORS[0] : COLORS[2] },
+      hovertemplate: "%{y} € lordi al mese<br>%{customdata}<extra></extra>"
     }], {
-      yaxis: { title: config.measure.axis, rangemode: "tozero", fixedrange: true, gridcolor: cssVar("--line", "#303030") },
-      margin: { t: 18, r: 18, b: 86, l: 72 }
+      showlegend: false,
+      height: Math.max(375, 66 + 34 * rows.length),
+      xaxis: { title: unit, rangemode: "tozero", fixedrange: true, nticks: 5, gridcolor: cssVar("--line", "#303030") },
+      yaxis: { type: "category", categoryorder: "array", categoryarray: labels, autorange: "reversed", fixedrange: true, ticks: "outside", ticklen: 5, tickcolor: "transparent", tickfont: { size: 12 }, automargin: true },
+      margin: { t: 10, r: 82, b: 56, l: 110 }
     });
   }
 
@@ -1005,21 +961,31 @@
     var base = tableRows("pensioner_distribution").filter(function (row) {
       return row.popolazione === "pensionati_inps" && row.indicatore_id === indicator && toNumber(row.anno) === year;
     });
-    var selected = base.filter(function (row) { return row.sesso === sex; });
-    return (selected.length ? selected : base.filter(function (row) { return row.sesso === "Totale"; }))
+    return base.filter(function (row) { return row.sesso === sex; })
       .sort(function (a, b) { return ageSortValue(a.classe_eta) - ageSortValue(b.classe_eta); });
   }
 
   function renderAgeDistributionChart() {
     var isAverage = state.ageDistributionMetric === "average";
     var rows = rowsForAgeDistribution(isAverage ? "reddito_pensionistico_medio_mensile_eta" : "pensionati_per_classe_eta", state.ageDistributionYear, state.ageDistributionSex);
+    if (!rows.length) return showEmpty("piAgeDistributionChart");
     var averages = rowsForAgeDistribution("reddito_pensionistico_medio_mensile_eta", state.ageDistributionYear, state.ageDistributionSex);
     var avgByAge = {};
     averages.forEach(function (row) { avgByAge[row.classe_eta] = toNumber(row.valore); });
     var tag = byId("piAgeDistributionTag");
     var note = byId("piAgeDistributionNote");
-    if (tag) tag.textContent = isAverage ? "importi lordi" : "pensionati INPS";
-    if (note) note.textContent = isAverage ? "Equivalente mensile lordo del reddito annuo per classe di eta': la media divide il reddito annuo complessivo della classe per pensionati e per 12 mesi." : "Distribuzione dei pensionati INPS per classe di eta'. Nel passaggio del mouse appare anche l'equivalente mensile lordo del reddito annuo della stessa classe.";
+    if (tag) tag.textContent = state.ageDistributionYear + " · " + state.ageDistributionSex;
+    if (note) {
+      note.textContent = isAverage ? "Per ogni classe di età il reddito annuo lordo è diviso per il numero di pensionati e per 12 mesi." : "Le barre contano i pensionati INPS per classe di età. Seleziona una barra per leggere anche il reddito medio mensile lordo.";
+      var classified = rowsForAgeDistribution("pensionati_per_classe_eta", state.ageDistributionYear, state.ageDistributionSex);
+      var reported = tableRows("pensioner_distribution").filter(function (r) {
+        return r.popolazione === "pensionati_inps" && r.indicatore_id === "pensionati_per_classe_reddito_pensionistico" &&
+          r.anno === state.ageDistributionYear && r.sesso === state.ageDistributionSex;
+      });
+      function sumCounts(list) { return list.reduce(function (n, r) { return n + toNumber(r.valore); }, 0); }
+      var gap = sumCounts(reported) - sumCounts(classified);
+      if (reported.length && gap > 0) note.textContent += " La tavola per età comprende " + fmt(gap) + " persone in meno rispetto alla tavola per reddito dello stesso anno.";
+    }
     plot("piAgeDistributionChart", [{
       type: "bar",
       name: isAverage ? "Reddito medio" : "Pensionati",
@@ -1044,13 +1010,13 @@
   function retirementMetricConfig(metric) {
     return {
       eta_media_decorrenza_pensione: {
-        title: "Eta' media alla decorrenza",
+        title: "Età media alla decorrenza",
         tag: "anni",
         axis: "anni",
         suffix: " anni",
         scale: 1,
         color: COLORS[0],
-        note: "Eta' media alla decorrenza delle pensioni di vecchiaia, anzianita/anticipate e prepensionamenti vigenti al 31.12.2025, classificate per anno di decorrenza. Non e' la media di tutti i pensionamenti liquidati nell'anno."
+        note: "Età media alla decorrenza delle pensioni di vecchiaia, anzianità/anticipate e prepensionamenti vigenti al 31.12.2025, classificate per anno di decorrenza. Non è la media di tutti i pensionamenti liquidati nell'anno."
       },
       pensioni_decorrenza_vecchiaia_anticipate_vigenti: {
         title: "Pensioni vigenti per anno di decorrenza",
@@ -1059,7 +1025,7 @@
         suffix: " mila pensioni",
         scale: 1000,
         color: COLORS[2],
-        note: "Numero di pensioni di vecchiaia, anzianita/anticipate e prepensionamenti ancora vigenti al 31.12.2025, per anno di decorrenza."
+        note: "Numero di pensioni di vecchiaia, anzianità/anticipate e prepensionamenti ancora vigenti al 31.12.2025, per anno di decorrenza."
       },
       importo_medio_pensione_mensile_decorrenza: {
         title: "Importo lordo medio per anno di decorrenza",
@@ -1111,7 +1077,8 @@
 
   function renderRetirementAgeDistributionChart() {
     var base = tableRows("retirement_flows").filter(function (row) {
-      return row.indicatore_id === "pensioni_liquidate_per_classe_eta" && toNumber(row.anno) === state.retirementDistributionYear;
+      return row.indicatore_id === "pensioni_liquidate_per_classe_eta" && toNumber(row.anno) === state.retirementDistributionYear &&
+        !/^totale/i.test(text(row.classe_eta)) && Number.isInteger(toNumber(row.valore));
     });
     var grouped = {};
     base.filter(function (row) {
@@ -1123,8 +1090,8 @@
       .sort(function (a, b) { return ageBandSort(a.classe_eta) - ageBandSort(b.classe_eta); });
     var note = byId("piRetirementDistributionNote");
     var tag = byId("piRetirementDistributionTag");
-    if (tag) tag.textContent = "Gestione dipendenti pubblici - decorrenza " + state.retirementDistributionYear;
-    if (note) note.textContent = "Distribuzione per classe di eta' delle pensioni liquidate della Gestione dipendenti pubblici. Il perimetro e' limitato agli Open Data INPS disponibili e non rappresenta il totale delle pensioni italiane liquidate.";
+    if (tag) tag.textContent = state.retirementDistributionYear + " · " + state.retirementDistributionSex;
+    if (note) note.textContent = "Il grafico comprende le pensioni liquidate dalla Gestione dipendenti pubblici per cui è disponibile la classe di età. L’anno indica la decorrenza delle pensioni incluse nella rilevazione.";
     plot("piRetirementDistributionChart", [{
       type: "bar",
       name: "Pensioni liquidate",
@@ -1145,10 +1112,10 @@
     var tag = byId("piProfessionTag");
     if (state.professionMeasure === "importo_medio_pensione") {
       rows = rows.filter(function (row) { return text(row.fonte_id).indexOf("inps_appendice") === 0; });
-      if (note) note.textContent = "Importo lordo medio mensile per prestazione. La vista usa solo le appendici statistiche 2022-2025: i dati Open Data 2010-2017 non vengono cuciti alla serie per evitare un salto di perimetro non omogeneo.";
+      if (note) note.textContent = "Importo lordo medio mensile per prestazione. Le appendici statistiche coprono il 2022–2025. I dati precedenti si riferiscono a un insieme diverso di prestazioni.";
       if (tag) tag.textContent = "appendici 2022-2025";
     } else {
-      if (note) note.textContent = "Gli anni osservati hanno linea continua e marcatori pieni. Il tratto 2017-2022 e i marcatori vuoti 2018-2021 indicano stime interpolate linearmente solo per il numero di prestazioni; gli importi medi non sono interpolati.";
+      if (note) note.textContent = "I punti pieni indicano i dati osservati. I punti vuoti indicano le stime ottenute per interpolazione lineare dal 2019 al 2021 per i dipendenti pubblici e dal 2018 al 2021 per le altre gestioni.";
       if (tag) tag.textContent = "2010-2025";
     }
     var counts = {};
@@ -1187,6 +1154,7 @@
         type: "scatter",
         mode: "lines+markers",
         name: labelGroup(category),
+        legendgroup: category,
         x: years,
         y: values,
         line: { color: color, width: 2.5 },
@@ -1195,12 +1163,19 @@
         hovertemplate: labelGroup(category) + "<br>%{x}: %{y:,.2f}" + (state.professionMeasure === "importo_medio_pensione" ? " euro al mese" : " mln prestazioni") + "<extra>Dato osservato</extra>"
       });
       if (state.professionMeasure !== "importo_medio_pensione") {
-        var bridgeYears = [2017, 2018, 2019, 2020, 2021, 2022].filter(function (year) { return grouped[category + "|" + year]; });
+        var bridgeYears = years.filter(function (year) {
+          if (!grouped[category + "|" + year]) return false;
+          return [year - 1, year, year + 1].some(function (y) {
+            var cell = grouped[category + "|" + y];
+            return cell && cell.interpolated;
+          });
+        });
         if (bridgeYears.length > 1) {
           traces.push({
             type: "scatter",
             mode: "lines+markers",
             name: labelGroup(category) + " - interpolazione",
+            legendgroup: category,
             x: bridgeYears,
             y: bridgeYears.map(function (year) { return professionValue(grouped[category + "|" + year]); }),
             customdata: bridgeYears.map(function (year) { return grouped[category + "|" + year].interpolated ? "Stima interpolata" : "Dato osservato"; }),
@@ -1270,8 +1245,10 @@
 
   function regionRowsAllYears(metric, category) {
     var dataMetric = mapDataMetric(metric, category);
+    var allowed = new Set(toArray(state.geojson && state.geojson.features).map(function (f) { return f.properties.slug; }));
     return tableRows("territorial").filter(function (row) {
-      return row.livello_territoriale === "regione" && row.indicatore_id === dataMetric && rowCategory(row) === category;
+      return row.livello_territoriale === "regione" && row.indicatore_id === dataMetric && rowCategory(row) === category &&
+        allowed.has(regionSlug(row.nome_territorio)) && toNumber(row.valore) !== null;
     });
   }
 
@@ -1279,13 +1256,11 @@
     var category = state.mapCategory || "totale";
     var rows = regionRowsAllYears(metric, category);
     var year = state.mapYear || Math.max.apply(null, rows.map(function (row) { return toNumber(row.anno) || 0; }));
-    var allowed = {};
-    toArray(state.geojson && state.geojson.features).forEach(function (feature) { allowed[feature.properties.slug] = true; });
-    return rows.filter(function (row) { return toNumber(row.anno) === year && allowed[regionSlug(row.nome_territorio)]; });
+    return rows.filter(function (row) { return toNumber(row.anno) === year; });
   }
 
   function regionMapValue(row, metric) {
-    var value = toNumber(row.valore) || 0;
+    var value = toNumber(row.valore);
     return metric === "spesa_pensionistica_regionale" ? value / 1000000000 : value;
   }
 
@@ -1304,7 +1279,17 @@
     var subtitle = byId("piMapSubtitle");
     var note = byId("piMapNote");
     if (subtitle) subtitle.textContent = metricLabel(metric, category) + " - " + categoryLabel(category) + " - " + rows[0].anno;
-    if (note) note.textContent = "Scala cromatica fissa per indicatore e categoria su tutti gli anni disponibili. Con categoria Totale il primo indicatore conta persone pensionate; con le categorie pensionistiche conta prestazioni. Invalidita' previdenziale e assistenziali restano separati: invalidita' civile e assegno sociale sostitutivo sono dentro l'aggregato assistenziale quando la fonte territoriale non li distingue.";
+    if (note) {
+      var limited = category === "totale" && rows[0].anno >= 2017 && rows[0].anno <= 2019;
+      note.textContent = "La scala dei colori resta fissa per tutti gli anni della serie. ";
+      if (limited) {
+        note.textContent += "Nel 2017–2019 i conteggi riguardano i soli pensionati INPS residenti. Il confronto con gli altri anni risente della diversa copertura.";
+      } else if (metric === "pensionati" || metric === "pensionati_percentuale_popolazione") {
+        note.textContent += category === "totale" ? "Ogni pensionato residente è contato una sola volta." : "Il grafico conta le singole prestazioni della categoria selezionata. Una persona può riceverne più di una.";
+      } else if (metric === "importo_medio_pensione_mensile_regionale") {
+        note.textContent += "L’importo mensile equivale all’importo medio annuo della singola prestazione diviso per 12.";
+      }
+    }
     plot("piRegionalMap", [{
       type: "choropleth",
       geojson: state.geojson,
@@ -1429,70 +1414,62 @@
     var distributionSex = byId("piDistributionSex");
     var distributionScope = byId("piDistributionScope");
     var distributionMetric = byId("piDistributionMetric");
-    function distributionYears(population, indicator) {
-      return Array.from(new Set(tableRows("pensioner_distribution").filter(function (row) {
-        return row.popolazione === population && row.indicatore_id === indicator;
-      }).map(function (row) { return toNumber(row.anno); }))).filter(Boolean);
+
+    function fillDistributionSex() {
+      var available = new Set(distributionRows().filter(function (row) {
+        return toNumber(row.anno) === state.distributionYear;
+      }).map(function (row) { return row.sesso; }));
+      Array.from(distributionSex.options).forEach(function (option) {
+        option.disabled = !available.has(option.value);
+      });
+      if (!available.has(state.distributionSex)) {
+        state.distributionSex = available.has("Totale") ? "Totale" : Array.from(available)[0];
+      }
+      distributionSex.value = state.distributionSex || "";
+      distributionSex.disabled = available.size <= 1;
     }
+
     function fillDistributionYears() {
-      if (!distributionYear) return;
-      var config = distributionConfig();
-      var years = distributionYears(config.population, config.measure.indicator).sort(function (a, b) { return a - b; });
+      var years = rowYears(distributionRows()).sort(function (a, b) { return a - b; });
       clear(distributionYear);
-      years.forEach(function (year) {
-        var option = document.createElement("option");
-        option.value = year;
-        option.textContent = year;
-        distributionYear.appendChild(option);
-      });
-      state.distributionYear = years.indexOf(state.distributionYear) >= 0 ? state.distributionYear : years[years.length - 1];
-      distributionYear.value = state.distributionYear;
+      years.forEach(function (year) { distributionYear.add(new Option(year, year)); });
+      if (years.indexOf(state.distributionYear) < 0) state.distributionYear = years[years.length - 1];
+      distributionYear.value = state.distributionYear || "";
+      fillDistributionSex();
     }
+
     function fillDistributionMetrics() {
-      if (!distributionMetric) return;
-      var options = distributionMetricOptions();
-      var selected = options.some(function (option) { return option.value === state.distributionMetric; }) ? state.distributionMetric : "count";
+      var measures = distributionMeasures(state.distributionScope);
       clear(distributionMetric);
-      options.forEach(function (item) {
-        var option = document.createElement("option");
-        option.value = item.value;
-        option.textContent = item.label;
-        distributionMetric.appendChild(option);
+      Object.keys(measures).forEach(function (key) {
+        distributionMetric.add(new Option(measures[key].label, key));
       });
-      state.distributionMetric = selected;
-      distributionMetric.value = selected;
-    }
-    if (distributionScope) {
-      distributionScope.value = state.distributionScope;
-      distributionScope.addEventListener("change", function () {
-        state.distributionScope = distributionScope.value;
-        fillDistributionMetrics();
-        fillDistributionYears();
-        renderDistributions();
-      });
-    }
-    if (distributionMetric) {
-      fillDistributionMetrics();
-      distributionMetric.addEventListener("change", function () {
-        state.distributionMetric = distributionMetric.value;
-        fillDistributionYears();
-        renderDistributions();
-      });
-    }
-    if (distributionSex) {
-      distributionSex.value = state.distributionSex;
-      distributionSex.addEventListener("change", function () {
-        state.distributionSex = distributionSex.value;
-        renderDistributions();
-      });
-    }
-    if (distributionYear) {
+      if (!measures[state.distributionMetric]) state.distributionMetric = "count";
+      distributionMetric.value = state.distributionMetric;
       fillDistributionYears();
-      distributionYear.addEventListener("change", function () {
-        state.distributionYear = toNumber(distributionYear.value);
-        renderDistributions();
-      });
     }
+
+    distributionScope.value = state.distributionScope;
+    fillDistributionMetrics();
+    distributionScope.addEventListener("change", function () {
+      state.distributionScope = distributionScope.value;
+      fillDistributionMetrics();
+      renderDistributions();
+    });
+    distributionMetric.addEventListener("change", function () {
+      state.distributionMetric = distributionMetric.value;
+      fillDistributionYears();
+      renderDistributions();
+    });
+    distributionYear.addEventListener("change", function () {
+      state.distributionYear = toNumber(distributionYear.value);
+      fillDistributionSex();
+      renderDistributions();
+    });
+    distributionSex.addEventListener("change", function () {
+      state.distributionSex = distributionSex.value;
+      renderDistributions();
+    });
 
     var ageYear = byId("piAgeDistributionYear");
     var ageSex = byId("piAgeDistributionSex");
@@ -1674,19 +1651,23 @@
   function load() {
     Promise.all([
       fetch(DATA_URL, { cache: "no-store" }),
-      fetch(GEOJSON_URL, { cache: "force-cache" })
+      fetch(GEOJSON_URL, { cache: "force-cache" }).then(function (response) {
+        return response.ok ? response.json() : null;
+      }).catch(function () { return null; })
     ])
       .then(function (responses) {
         if (!responses[0].ok) throw new Error("Payload HTTP " + responses[0].status);
-        if (!responses[1].ok) throw new Error("Mappa HTTP " + responses[1].status);
-        return Promise.all([responses[0].json(), responses[1].json()]);
+        return Promise.all([responses[0].json(), responses[1]]);
       })
       .then(function (results) {
         state.payload = results[0];
         state.geojson = results[1];
         setupControls();
         renderAll();
-        setStatus("Dashboard generata il " + italianDate(state.payload.meta && (state.payload.meta.prepared_at || state.payload.meta.updated_at)));
+        var meta = state.payload.meta || {};
+        var status = "Dati elaborati il " + italianDate(meta.prepared_at || meta.updated_at);
+        if (meta.updated_at && meta.updated_at !== meta.prepared_at) status += " · Ultima revisione del " + italianDate(meta.updated_at);
+        setStatus(status);
       })
       ["catch"](function (error) {
         setStatus("Dati temporaneamente non disponibili: " + error.message, true);
