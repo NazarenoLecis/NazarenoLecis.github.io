@@ -95,7 +95,7 @@
 
 .dp-kpi-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
   margin-top: 18px;
 }
@@ -110,6 +110,8 @@
 
 .dp-kpi span {
   display: block;
+  min-height: 2.5em;
+  line-height: 1.25;
   color: var(--muted);
   font-size: .82rem;
   font-weight: 800;
@@ -121,7 +123,7 @@
   display: block;
   margin-top: 8px;
   color: var(--text);
-  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  font-size: clamp(1.25rem, 1.94vw, 1.95rem);
   line-height: 1.05;
 }
 
@@ -289,6 +291,10 @@
   gap: 12px;
   flex-wrap: wrap;
   min-width: 0;
+}
+
+.dp-title-controls > span {
+  margin-right: 5px;
 }
 
 .dp-segmented {
@@ -463,6 +469,29 @@
   display: none !important;
 }
 
+.dp-asof {
+  color: var(--orange);
+  margin: 8px 0 0;
+  font-weight: 750;
+}
+
+.dp-table-scroll th {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+}
+
+.dp-table td:not(:first-child) {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 1140px) {
+  .dp-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 980px) {
   .dp-dashboard .dash-head,
   .dp-grid-2,
@@ -485,6 +514,26 @@
   .dp-card,
   .dp-kpi {
     padding: 15px;
+  }
+
+  .dp-asof { font-size: .92rem; }
+  .dp-kpi span { min-height: 0; }
+
+  .dp-card-title label,
+  .dp-title-controls label {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .dp-table td, .dp-table th {
+    padding: 10px 5px;
+    font-size: .8rem;
+    letter-spacing: 0;
+  }
+
+  #composizione .dp-table td:nth-child(2),
+  #composizione .dp-table th:nth-child(2) {
+    display: none;
   }
 
   .dp-card-title {

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var DATA_URL = "https://data.nazarenolecis.com/debito-pubblico/data.json?v=20260721-9";
+  var DATA_URL = "https://data.nazarenolecis.com/debito-pubblico/data.json?v=20261213-1";
   var STATE = { payload: null, composition: "debt_by_instrument", debtMode: "nominal", maturityMode: "amount", costMode: "nominal", rateSeries: "btp_10y", timeRanges: {} };
   var COLORS = ["#ff5a1f", "#4e79a7", "#76b7b2", "#f2a541", "#e15759", "#b07aa1", "#59a14f", "#9c755f"];
   var PLOT_CONFIG = { responsive: true, displayModeBar: false, scrollZoom: false, doubleClick: false, showTips: false };
@@ -9,7 +9,10 @@
     "debt_by_instrument",
     "debt_by_subsector",
     "debt_by_holder",
-    "debt_by_residual_maturity"
+    "debt_by_residual_maturity",
+    "debt_by_original_term",
+    "debt_by_currency",
+    "debt_by_residency"
   ];
   var SERIES_WINDOW_OPTIONS = [
     { id: "all", label: "Tutti gli anni", years: null },
@@ -18,6 +21,10 @@
     { id: "5", label: "Ultimi 5 anni", years: 5 }
   ];
 
+  function local(it, en) { return document.documentElement.lang === "en" ? en : it; }
+  function translated(value) {
+    return window.SiteLanguage ? window.SiteLanguage.t(value) : value;
+  }
   function byId(id) { return document.getElementById(id); }
   function toArray(value) { return Array.isArray(value) ? value : []; }
   function text(value, fallback) {
@@ -25,6 +32,7 @@
     return String(value);
   }
   function num(value) {
+    if (value == null || String(value).trim() === "") return null;
     var parsed = Number(value);
     return Number.isFinite(parsed) ? parsed : null;
   }
@@ -36,23 +44,25 @@
     var value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     return value || fallback;
   }
-  function compactLabel(value, maxLength) {
-    var label = text(value);
-    maxLength = maxLength || 42;
-    return label.length > maxLength ? label.slice(0, maxLength - 3).trim() + "..." : label;
-  }
   function fmt(value, digits) {
     var n = num(value);
     if (n === null) return "ND";
-    return n.toLocaleString("it-IT", { maximumFractionDigits: digits || 0, minimumFractionDigits: digits || 0 });
+    return n.toLocaleString(local("it-IT", "en-GB"), { maximumFractionDigits: digits || 0, minimumFractionDigits: digits || 0 });
   }
   function fmtLoose(value, digits) {
     var n = num(value);
     if (n === null) return "ND";
-    return n.toLocaleString("it-IT", { maximumFractionDigits: digits || 1, minimumFractionDigits: 0 });
+    return n.toLocaleString(local("it-IT", "en-GB"), { maximumFractionDigits: digits || 1, minimumFractionDigits: 0 });
   }
-  function pct(value) { return num(value) === null ? "ND" : fmtLoose(value, 1) + "%"; }
-  function mld(value) { return num(value) === null ? "ND" : fmtLoose(value, 1) + " mld"; }
+  function pct(value) { return num(value) === null ? "ND" : fmtLoose(value, Math.abs(value) < 0.1 ? 3 : 2) + "%"; }
+  function mld(value) { return num(value) === null ? "ND" : fmtLoose(value, Math.abs(value) < 1 ? 3 : 1) + local(" mld", " bn"); }
+  function localDate(value, monthly) {
+    var date = new Date(String(value).slice(0, 10) + "T00:00:00Z");
+    if (isNaN(date.getTime())) return "ND";
+    return date.toLocaleDateString(document.documentElement.lang === "en" ? "en-GB" : "it-IT", {
+      timeZone: "UTC", day: monthly ? undefined : "numeric", month: "long", year: "numeric"
+    });
+  }
   function dateYear(date) { return text(date).slice(0, 4) || "ND"; }
   function isMobile() { return window.matchMedia && window.matchMedia("(max-width: 640px)").matches; }
   function yearFromDate(date) {
@@ -107,7 +117,10 @@
       select.className = "dp-select dp-select-small";
       select.addEventListener("change", function () {
         STATE.timeRanges[chartId] = select.value;
-        if (STATE.payload) renderAll(STATE.payload);
+        if (!STATE.payload) return;
+        if (chartId === "dpDebtChart") renderMainCharts(STATE.payload);
+        if (chartId === "dpRatesChart") renderRates(STATE.payload);
+        if (chartId === "dpDebtCostChart") renderDebtCost(STATE.payload);
       });
 
       label.appendChild(select);
@@ -121,7 +134,7 @@
       var item = document.createElement("option");
       item.value = option.id;
       item.textContent = option.label;
-      item.disabled = option.years !== null && years.length > 0 && years.length < option.years;
+      item.disabled = option.years !== null && years.length > 0 && years[years.length - 1] - years[0] + 1 < option.years;
       select.appendChild(item);
     });
     if (!Array.prototype.some.call(select.options, function (option) {
@@ -134,8 +147,8 @@
   }
   function filterPointsByTimeRange(chartId, points) {
     var years = availableYearsFromPoints(points);
-    var start = timeRangeStart(chartId, years);
     ensureTimeRangeControl(chartId, years);
+    var start = timeRangeStart(chartId, years);
     if (start === null) return points;
     return toArray(points).filter(function (point) {
       var year = yearFromDate(point.date);
@@ -163,6 +176,7 @@
     var panel = cssVar("--panel", "#090909");
     var layout = Object.assign({
       autosize: true,
+      separators: local(",.", ".,"),
       paper_bgcolor: "rgba(0,0,0,0)",
       plot_bgcolor: "rgba(0,0,0,0)",
       font: { color: textColor, family: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", size: 12 },
@@ -202,9 +216,12 @@
     var label = document.createElement("span");
     var value = document.createElement("strong");
     var date = document.createElement("em");
-    label.textContent = item.label;
-    value.textContent = item.unit === "anni" ? fmt(item.value, 1) + " " + item.unit : fmtLoose(item.value, 1) + " " + item.unit;
-    date.textContent = item.date ? "Ultimo dato: " + item.date : "Ultimo dato ND";
+    label.textContent = item.id === "btp_10y_yield" ? "BTP a 10 anni all’emissione" : item.label;
+    var annual = item.id === "debt_cost" || item.id === "debt_to_gdp";
+    var rate = item.id === "btp_10y_yield";
+    var unit = item.unit === "mld euro" ? local(" mld €", " bn €") : item.unit === "% PIL" || rate ? "%" : " " + (item.unit === "anni" ? local("anni", "years") : item.unit);
+    value.textContent = num(item.value) === null ? "ND" : fmt(item.value, rate ? 2 : 1) + unit;
+    date.textContent = annual ? dateYear(item.date) : localDate(item.date, rate);
     node.appendChild(label);
     node.appendChild(value);
     node.appendChild(date);
@@ -220,6 +237,7 @@
   function setDebtButtons() {
     document.querySelectorAll("[data-debt-mode]").forEach(function (button) {
       button.classList.toggle("is-active", button.getAttribute("data-debt-mode") === STATE.debtMode);
+      button.setAttribute("aria-pressed", String(button.classList.contains("is-active")));
     });
   }
 
@@ -230,20 +248,22 @@
     var selected = isNominal ? total : debtGdp;
     var points = filterPointsByTimeRange("dpDebtChart", seriesPoints(selected, !isNominal));
     var unitNode = byId("dpDebtUnit");
-    if (unitNode) unitNode.textContent = isNominal ? "Miliardi di euro" : "Percentuale del PIL";
+    if (unitNode) unitNode.textContent = isNominal
+      ? local("Miliardi di euro · fine mese", "Billion euros · end of month")
+      : local("Percentuale del PIL · fine anno", "Share of GDP · end of year");
     setDebtButtons();
     plot("dpDebtChart", [{
       type: "scatter",
       mode: isNominal ? "lines" : "lines+markers",
       name: isNominal ? "Debito pubblico" : "Debito/PIL",
-      x: points.map(function (point) { return point.date; }),
+      x: points.map(function (point) { return isNominal ? point.date : dateYear(point.date); }),
       y: points.map(function (point) { return point.value; }),
       line: { color: isNominal ? cssVar("--orange", COLORS[0]) : COLORS[1], width: 2.5 },
       marker: { size: 5, color: isNominal ? cssVar("--orange", COLORS[0]) : COLORS[1] },
-      hovertemplate: isNominal ? "%{x}<br>%{y:.1f} mld euro<extra></extra>" : "%{x}<br>%{y:.1f}% PIL<extra></extra>"
+      hovertemplate: isNominal ? "%{x|%d/%m/%Y}<br>%{y:.1f}" + local(" mld €", " bn €") + "<extra></extra>" : "%{x}<br>%{y:.1f}% " + local("PIL", "GDP") + "<extra></extra>"
     }], {
-      yaxis: { title: isNominal ? "Miliardi di euro" : "% PIL", ticksuffix: isNominal ? "" : "%" },
-      xaxis: { title: "" },
+      yaxis: { title: isNominal ? local("Miliardi di euro", "Billion euros") : local("% PIL", "% GDP"), ticksuffix: isNominal ? "" : "%" },
+      xaxis: { title: "", type: isNominal ? "date" : "category", nticks: isMobile() ? 5 : 10 },
       showlegend: false
     });
   }
@@ -255,12 +275,6 @@
     });
   }
 
-  function latestRows(payload, key) {
-    var section = payload.sections && payload.sections[key];
-    return toArray(section && section.latest).slice().sort(function (a, b) {
-      return (num(b.value_bln_eur) || 0) - (num(a.value_bln_eur) || 0);
-    });
-  }
 
   function tableRows(tbody, rows) {
     clear(tbody);
@@ -276,7 +290,7 @@
     }
     rows.forEach(function (row) {
       var tr = document.createElement("tr");
-      [text(row.label), text(row.date), mld(row.value_bln_eur), row.share_percent === undefined ? "ND" : pct(row.share_percent)].forEach(function (value) {
+      [text(row.label), text(row.date).split("-").reverse().join("/"), mld(row.value_bln_eur), row.share_percent === undefined ? "ND" : pct(row.share_percent)].forEach(function (value) {
         var td = document.createElement("td");
         td.textContent = value;
         tr.appendChild(td);
@@ -285,10 +299,20 @@
     });
   }
 
+  function wrapLabel(label, maxLength) {
+    var lines = [""];
+    text(label).split(" ").forEach(function (word) {
+      var last = lines.length - 1;
+      if (lines[last] && lines[last].length + 1 + word.length > maxLength) lines.push(word);
+      else lines[last] += (lines[last] ? " " : "") + word;
+    });
+    return lines.join("<br>");
+  }
+
   function renderHorizontalBar(id, rows, valueKey, unit, title, useShare) {
     if (!rows.length) return showEmpty(id, "Nessun dato disponibile");
     var mobile = isMobile();
-    var labels = uniqueLabels(rows.map(function (row) { return compactLabel(row.label, mobile ? 24 : 38); })).reverse();
+    var labels = uniqueLabels(rows.map(function (row) { return wrapLabel(translated(row.label), mobile ? 15 : 34); })).reverse();
     var values = rows.map(function (row) { return num(row[valueKey]); }).reverse();
     var numericValues = values.filter(function (value) { return value !== null; });
     var maxValue = numericValues.length ? Math.max.apply(null, numericValues) : 1;
@@ -301,13 +325,13 @@
       text: values.map(function (value) { return useShare ? pct(value) : mld(value); }),
       textposition: "outside",
       cliponaxis: false,
-      customdata: rows.map(function (row) { return [row.label, row.date, mld(row.value_bln_eur), pct(row.share_percent)]; }).reverse(),
-      hovertemplate: "%{customdata[0]}<br>%{customdata[1]}<br>%{customdata[2]}<br>Quota: %{customdata[3]}<extra></extra>"
+      customdata: rows.map(function (row) { return [translated(row.label), localDate(row.date), mld(row.value_bln_eur), pct(row.share_percent)]; }).reverse(),
+      hovertemplate: "%{customdata[0]}<br>%{customdata[1]}<br>%{customdata[2]} · %{customdata[3]}<extra></extra>"
     }], {
       title: { text: title || "", font: { size: 13 } },
-      margin: { t: title ? 34 : 20, r: 60, b: 48, l: mobile ? 118 : 230 },
-      xaxis: { title: unit, ticksuffix: useShare ? "%" : "", range: [0, maxValue * 1.16] },
-      yaxis: { title: "" },
+      margin: { t: title ? 34 : 20, r: mobile ? 50 : 64, b: 48, l: mobile ? 100 : 229 },
+      xaxis: { title: local(unit, "Share of debt"), ticksuffix: useShare ? "%" : "", nticks: mobile ? 3 : 8, range: [0, maxValue * 1.12] },
+      yaxis: { title: "", tickfont: { size: mobile ? 11 : 12 } },
       showlegend: false
     });
   }
@@ -317,7 +341,7 @@
     clear(select);
     COMPOSITION_ORDER.forEach(function (key) {
       var section = payload.sections && payload.sections[key];
-      if (!section) return;
+      if (!section || !toArray(section.composition).length) return;
       var option = document.createElement("option");
       option.value = key;
       option.textContent = section.label || key;
@@ -333,14 +357,21 @@
     var section = payload.sections && payload.sections[STATE.composition];
     var title = byId("dpCompositionTitle");
     if (title) title.textContent = section && section.label ? section.label : "Composizione";
-    renderHorizontalBar("dpCompositionChart", rows, "share_percent", "Quota sul debito", "Ultima osservazione", true);
+    var asOf = byId("dpCompositionDate");
+    var total = rows.reduce(function (sum, r) { return sum + num(r.value_mln_eur); }, 0) / 1000;
+    var sum = rows.reduce(function (sum, r) { return sum + num(r.share_percent); }, 0);
+    if (!rows.length || Math.abs(sum - 100) > 0.001 || rows.some(function (r) {
+      return r.date !== rows[0].date || num(r.share_percent) === null || num(r.value_mln_eur) === null;
+    })) {
+      if (asOf) asOf.textContent = "Composizione in aggiornamento";
+      tableRows(byId("dpCompositionRows"), []);
+      return showEmpty("dpCompositionChart", "Ripartizione incompleta");
+    }
+    if (asOf) asOf.textContent = localDate(rows[0].date) + " · " + mld(total) + "\u00a0€";
+    renderHorizontalBar("dpCompositionChart", rows, "share_percent", "Quota sul debito", "", true);
     tableRows(byId("dpCompositionRows"), rows);
   }
 
-  function renderMaturity(payload) {
-    renderHorizontalBar("dpMaturityChart", compositionRows(payload, "debt_by_residual_maturity"), "share_percent", "Quota sul debito", "", true);
-    renderHorizontalBar("dpProfileChart", latestRows(payload, "debt_by_original_maturity_currency_residency"), "value_bln_eur", "Miliardi di euro", "", false);
-  }
 
   function maturityShare(row, total) {
     var direct = num(row && row.share_percent);
@@ -352,6 +383,7 @@
   function setMaturityButtons() {
     document.querySelectorAll("[data-maturity-mode]").forEach(function (button) {
       button.classList.toggle("is-active", button.getAttribute("data-maturity-mode") === STATE.maturityMode);
+      button.setAttribute("aria-pressed", String(button.classList.contains("is-active")));
     });
   }
 
@@ -381,22 +413,23 @@
 
   function renderRedemptionProfile(payload) {
     var profile = payload.maturity_profile || {};
+    if (!profile.outstanding_only) profile = {};
     var yearly = toArray(profile.yearly);
     var quarterly = toArray(profile.quarterly);
     var meta = byId("dpMaturityProfileMeta");
     var duration = byId("dpMaturityProfileDuration");
-    if (meta) meta.textContent = profile.snapshot_date ? "Aggiornato al " + profile.snapshot_date : "MEF";
+    if (meta) meta.textContent = profile.snapshot_date ? localDate(profile.snapshot_date) + " · " + mld(profile.total_amount_bln_eur_revalued) + "\u00a0€" : "MEF";
     var yearlyTotal = yearly.reduce(function (total, row) {
       return total + (num(row.amount_bln_eur_revalued) || 0);
     }, 0);
     var weightedYears = num(profile.weighted_average_residual_years);
-    if (duration) duration.textContent = weightedYears === null ? "Vita media ND" : "Vita media stimata " + fmt(weightedYears, 1) + " anni";
+    if (duration) duration.textContent = weightedYears === null ? "Vita media ND" : local("Vita residua dei titoli · ", "Average remaining life of securities · ") + fmt(weightedYears, 2) + local(" anni", " years");
     setMaturityButtons();
     renderProfileTable(quarterly, yearlyTotal);
     if (!yearly.length) return showEmpty("dpRedemptionProfileChart", "Nessun dato disponibile");
 
     var isShare = STATE.maturityMode === "share";
-    var years = yearly.map(function (row) { return row.year; });
+    var years = yearly.map(function (row) { return Number(row.year); });
     var amounts = yearly.map(function (row) { return num(row.amount_bln_eur_revalued); });
     var shares = yearly.map(function (row) { return maturityShare(row, yearlyTotal); });
     var values = isShare ? shares : amounts;
@@ -413,18 +446,15 @@
       customdata: yearly.map(function (row) {
         return [mld(row.amount_bln_eur_revalued), pct(maturityShare(row, yearlyTotal))];
       }),
-      hovertemplate: "Anno %{x}<br>%{customdata[0]}<br>%{customdata[1]} del totale<extra></extra>"
+      hovertemplate: "%{x:.0f}<br>%{customdata[0]} · %{customdata[1]}<extra></extra>"
     }], {
       margin: { t: 22, r: 24, b: 86, l: 72 },
-      xaxis: { title: "Anno di scadenza", tickangle: -90 },
-      yaxis: { title: isShare ? "% del totale in scadenza" : "Miliardi di euro", ticksuffix: isShare ? "%" : "" },
+      xaxis: { title: local("Anno di scadenza", "Maturity year"), tickangle: -90, type: "linear", tickformat: "d", tick0: years[0], dtick: isMobile() ? 5 : 2 },
+      yaxis: { title: isShare ? local("% dei titoli", "% of securities") : local("Miliardi di euro", "Billion euros"), ticksuffix: isShare ? "%" : "" },
       showlegend: false
     });
   }
 
-  function renderHolders(payload) {
-    renderHorizontalBar("dpHoldersChart", compositionRows(payload, "debt_by_holder"), "share_percent", "Quota sul debito", "", true);
-  }
 
   function securityYieldSeries(payload) {
     return toArray(payload.security_yields && payload.security_yields.series);
@@ -462,7 +492,19 @@
       return point.date && point.value !== null;
     }));
     var meta = byId("dpRatesMeta");
-    if (meta) meta.textContent = series.rate_kind || "Rendimento lordo all'emissione";
+    if (meta) meta.textContent = local(series.rate_kind || "Rendimento lordo all'emissione",
+      STATE.rateSeries === "bot_12m" ? "Gross auction rate" : "Gross yield at issue") + " · " +
+      (rows.length ? localDate(rows[rows.length - 1].date, true) + " · " + fmt(rows[rows.length - 1].value, 2) + "%" : "ND");
+    if (!rows.length) return showEmpty("dpRatesChart");
+    // Una serie di aste può avere mesi senza collocamenti.
+    var calendar = [];
+    rows.forEach(function (row, i) {
+      if (i && Date.parse(row.date) - Date.parse(rows[i - 1].date) > 32 * 86400000) {
+        calendar.push({ date: row.date, value: null });
+      }
+      calendar.push(row);
+    });
+    rows = calendar;
     plot("dpRatesChart", [{
       type: "scatter",
       mode: "lines+markers",
@@ -471,20 +513,21 @@
       y: rows.map(function (row) { return row.value; }),
       line: { color: cssVar("--orange", COLORS[0]), width: 2.2 },
       marker: { size: 4, color: cssVar("--orange", COLORS[0]) },
-      hovertemplate: "%{x}<br>%{y:.2f}%<extra></extra>"
+      hovertemplate: "%{x|%m/%Y}<br>%{y:.3f}%<extra></extra>"
     }], { yaxis: { title: "%", ticksuffix: "%" }, xaxis: { title: "" }, showlegend: false });
   }
 
   function setCostButtons() {
     document.querySelectorAll("[data-cost-mode]").forEach(function (button) {
       button.classList.toggle("is-active", button.getAttribute("data-cost-mode") === STATE.costMode);
+      button.setAttribute("aria-pressed", String(button.classList.contains("is-active")));
     });
   }
 
   function renderDebtCost(payload) {
     var cost = payload.debt_cost || {};
     var measures = cost.measures || {};
-    var measure = measures[STATE.costMode] || measures.nominal;
+    var measure = measures[STATE.costMode];
     if (!measure) return showEmpty("dpDebtCostChart", "Nessun dato disponibile");
 
     var isNominal = STATE.costMode === "nominal";
@@ -495,21 +538,21 @@
     });
     points = filterPointsByTimeRange("dpDebtCostChart", points);
     var unitNode = byId("dpDebtCostUnit");
-    if (unitNode) unitNode.textContent = isNominal ? "Miliardi di euro" : "Percentuale del PIL";
+    if (unitNode) unitNode.textContent = isNominal ? local("Miliardi di euro all’anno", "Billion euros per year") : local("Percentuale del PIL annuo", "Share of annual GDP");
     setCostButtons();
     plot("dpDebtCostChart", [{
       type: "scatter",
       mode: "lines+markers",
       name: isNominal ? "Interessi passivi" : "Interessi passivi/PIL",
-      x: points.map(function (point) { return point.date; }),
+      x: points.map(function (point) { return dateYear(point.date); }),
       y: points.map(function (point) { return point.value; }),
       fill: "tozeroy",
       line: { color: cssVar("--orange", COLORS[0]), width: 2.6 },
       marker: { size: 5, color: cssVar("--orange", COLORS[0]) },
-      hovertemplate: isNominal ? "%{x}<br>%{y:.1f} mld euro<extra></extra>" : "%{x}<br>%{y:.1f}% PIL<extra></extra>"
+      hovertemplate: isNominal ? "%{x}<br>%{y:.1f}" + local(" mld €", " bn €") + "<extra></extra>" : "%{x}<br>%{y:.1f}% " + local("PIL", "GDP") + "<extra></extra>"
     }], {
-      yaxis: { title: isNominal ? "Miliardi di euro" : "% PIL", ticksuffix: isNominal ? "" : "%" },
-      xaxis: { title: "" },
+      yaxis: { title: isNominal ? local("Miliardi di euro", "Billion euros") : local("% PIL", "% GDP"), ticksuffix: isNominal ? "" : "%" },
+      xaxis: { title: "", type: "category", nticks: isMobile() ? 5 : 10 },
       showlegend: false
     });
   }
@@ -539,8 +582,20 @@
   function renderMeta(payload) {
     var status = byId("dpStatus");
     var meta = byId("dpSourceMeta");
-    if (status) status.textContent = "Dati aggiornati al " + text(payload.meta && payload.meta.latest_bankitalia_date) + ". Refresh automatico il 16 di ogni mese.";
-    if (meta) meta.textContent = "Ultimo dato Banca d'Italia: " + text(payload.meta && payload.meta.latest_bankitalia_date) + ". Refresh automatico il 16 di ogni mese.";
+    var data = payload.meta || {};
+    if (status) {
+      var dates = seriesPoints(payload.main_series && payload.main_series.total_debt, false);
+      var last = dates[dates.length - 1];
+      var prev = dates[dates.length - 2];
+      status.textContent = local("Debito delle amministrazioni pubbliche al ", "General government debt at ") +
+        localDate(data.latest_bankitalia_date);
+      if (last && prev && Date.parse(last.date) - Date.parse(prev.date) <= 32 * 86400000) {
+        var change = last.value - prev.value;
+        status.textContent += " · " + (change > 0 ? "+" : "") + mld(change) +
+          local(" € rispetto al mese precedente", " € compared with the previous month");
+      }
+    }
+    if (meta) meta.textContent = local("Dati elaborati il ", "Data processed on ") + localDate(data.generated_at) + local(". Aggiornamento mensile previsto il 16.", ". Monthly update scheduled for the 16th.");
   }
 
   function renderAll(payload) {
@@ -548,9 +603,7 @@
     renderKpis(payload);
     renderMainCharts(payload);
     renderComposition(payload);
-    renderMaturity(payload);
     renderRedemptionProfile(payload);
-    renderHolders(payload);
     renderDebtCost(payload);
     renderRates(payload);
     renderNotes(payload);
@@ -604,6 +657,9 @@
   function load() {
     initControls();
     initThemeObserver();
+    window.addEventListener("site-language-change", function () {
+      if (STATE.payload) renderAll(STATE.payload);
+    });
     fetch(DATA_URL, { cache: "no-store", mode: "cors" })
       .then(function (response) {
         if (!response.ok) throw new Error("HTTP " + response.status);
@@ -616,7 +672,7 @@
       .catch(function (error) {
         var status = byId("dpStatus");
         if (status) status.textContent = "Errore nel caricamento dei dati: " + error.message;
-        ["dpDebtChart", "dpCompositionChart", "dpMaturityChart", "dpRedemptionProfileChart", "dpProfileChart", "dpHoldersChart", "dpDebtCostChart", "dpRatesChart"].forEach(function (id) {
+        ["dpDebtChart", "dpCompositionChart", "dpRedemptionProfileChart", "dpDebtCostChart", "dpRatesChart"].forEach(function (id) {
           showEmpty(id, "Dati non caricati");
         });
       });
