@@ -8,11 +8,10 @@
   <link rel="stylesheet" href="../../assets/base.css">
   <link rel="stylesheet" href="../../assets/layout.css">
   <link rel="stylesheet" href="../../assets/components.css">
-  <link rel="stylesheet" href="../../assets/debito-pubblico-dashboard.css?v=20260721-9">
-  <link rel="preload" href="https://data.nazarenolecis.com/debito-pubblico/data.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="../../assets/debito-pubblico-dashboard.css?v=20261213-1">
   <script defer src="../../assets/theme.js?v=20260821-media-fix-2"></script>
   <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
-  <script defer src="../../assets/debito-pubblico-dashboard.js?v=20260721-9"></script>
+  <script defer src="../../assets/debito-pubblico-dashboard.js?v=20261213-1"></script>
 </head>
 <body>
   <header class="site-header">
@@ -35,13 +34,13 @@
       <div>
         <span class="eyebrow">Finanza pubblica</span>
         <h1>Debito pubblico italiano</h1>
-        <p class="lead">Serie storiche e composizione del debito pubblico: stock, costo, strumenti, detentori, vita residua, scadenza originaria, valuta, residenza dei creditori e rendimenti all'emissione.</p>
+        <p class="lead">Il debito delle amministrazioni pubbliche, i creditori, le scadenze dei titoli e la spesa per interessi.</p>
       </div>
       <div class="source-panel">
         <span class="logo"></span>
         <div>
           <strong>Fonti: Banca d'Italia, MEF, Eurostat</strong>
-          <span id="dpSourceMeta">Dati ufficiali aggiornati automaticamente. Refresh automatico il 16 di ogni mese.</span>
+          <span id="dpSourceMeta">Aggiornamento mensile previsto il 16.</span>
           <a class="related-link" href="https://github.com/NazarenoLecis/Debito_pubblico_italiano" target="_blank" rel="noopener">Apri repository dati</a>
         </div>
       </div>
@@ -56,17 +55,17 @@
       <a href="#metodo">Metodo</a>
     </nav>
 
-    <p id="dpStatus" class="dp-status">Caricamento dati debito pubblico ...</p>
+    <p role="status" id="dpStatus" class="dp-status">Caricamento dati debito pubblico ...</p>
     <section id="dpKpis" class="dp-kpi-grid" aria-label="KPI debito pubblico italiano"></section>
 
     <section class="workflow-grid" aria-label="Come leggere la dashboard">
-      <div class="workflow-step"><span>1</span><h2>Stock</h2><p>Parti da livello del debito e rapporto debito/PIL, tenendo separati dati mensili e annuali.</p></div>
-      <div class="workflow-step"><span>2</span><h2>Struttura</h2><p>Usa il selettore per passare tra strumenti, sottosettori, detentori e vita residua.</p></div>
-      <div class="workflow-step"><span>3</span><h2>Rischio</h2><p>Usa costo/PIL, profilo scadenze e tassi per leggere rifinanziamento e sensibilita' finanziaria.</p></div>
+      <div class="workflow-step"><span>1</span><h2>Stock</h2><p>Il debito è misurato a fine mese. Il rapporto con il PIL si riferisce alla fine di ciascun anno.</p></div>
+      <div class="workflow-step"><span>2</span><h2>Struttura</h2><p>Puoi confrontare strumenti, debitori, creditori, valute e scadenze. Ogni ripartizione usa una data comune.</p></div>
+      <div class="workflow-step"><span>3</span><h2>Rifinanziamento</h2><p>I tassi sulle nuove emissioni incidono gradualmente sulla spesa per interessi, man mano che i titoli vengono rinnovati.</p></div>
     </section>
 
     <section class="dashboard-section" id="scadenze">
-      <div class="section-head"><span class="eyebrow">Profilo scadenze</span><div><h2>Quanto debito deve essere rinnovato</h2><p>Ammontare dei titoli in circolazione per anno e trimestre di scadenza.</p></div></div>
+      <div class="section-head"><span class="eyebrow">Profilo scadenze</span><div><h2>Quando scadono i titoli di Stato</h2><p>Ammontare dei titoli in circolazione per anno e trimestre di scadenza.</p></div></div>
       <article class="dp-card">
         <div class="dp-card-title">
           <h3>Profilo scadenze per anno</h3>
@@ -81,7 +80,7 @@
         </div>
         <div class="dp-chart dp-chart-profile" id="dpRedemptionProfileChart"></div>
         <p class="dp-chart-credit">Fonte: MEF, Scadenze suddivise per anno. Elaborazione di Nazareno Lecis.</p>
-        <p class="dp-chart-note">Le barre mostrano il circolante in scadenza per anno: sono rimborsi/refinanziamenti attesi dei titoli esistenti, non nuovo debito. Il filtro % totale calcola la quota sul totale del profilo MEF. La vita media e' stimata dalle singole date di scadenza dei titoli e dagli importi rivalutati; non e' una duration finanziaria con cedole e flussi intermedi.</p>
+        <p class="dp-chart-note">Ogni barra mostra il capitale da rimborsare sui titoli in circolazione alla data del prospetto del Tesoro. Le quote si riferiscono al totale dei titoli. La vita residua media dei titoli è ponderata per gli importi rivalutati. Quella del debito pubblico comprende anche prestiti e depositi.</p>
         <div class="dp-table-wrap dp-table-scroll"><table class="dp-table"><thead><tr><th>Anno</th><th>Trimestre</th><th>Mld euro</th><th>% totale</th></tr></thead><tbody id="dpRedemptionProfileRows"></tbody></table></div>
       </article>
     </section>
@@ -102,27 +101,28 @@
           </div>
           <div class="dp-chart dp-chart-wide" id="dpDebtChart"></div>
           <p class="dp-chart-credit">Fonte: Banca d'Italia, Base Dati Statistica FPI. Elaborazione di Nazareno Lecis.</p>
-          <p class="dp-chart-note">Il filtro cambia tra stock lordo delle Amministrazioni pubbliche a fine mese e rapporto debito/PIL annuale. Le frequenze sono diverse: il dato nominale segue l'aggiornamento mensile, mentre il rapporto con il PIL va letto come misura annuale della dimensione del debito rispetto all'economia.</p>
+          <p class="dp-chart-note">Il debito lordo consolidato comprende le amministrazioni centrali, quelle locali e gli enti di previdenza. Il rapporto annuo divide il debito di fine dicembre per il PIL nominale dello stesso anno.</p>
         </article>
       </div>
     </section>
 
     <section class="dashboard-section" id="composizione">
-      <div class="section-head"><span class="eyebrow">Composizione</span><div><h2>Come e' fatto il debito</h2><p>Cambia sezione per confrontare strumenti, sottosettori, detentori e vita residua sull'ultima data disponibile.</p></div></div>
+      <div class="section-head"><span class="eyebrow">Composizione</span><div><h2>Com’è composto il debito</h2><p>Le quote sono calcolate sul debito lordo del mese più recente per cui sono disponibili tutte le voci selezionate.</p></div></div>
       <article class="dp-card">
         <div class="dp-card-title"><h3 id="dpCompositionTitle">Composizione</h3><label><span>Sezione</span><select id="dpCompositionSelect"></select></label></div>
+        <p class="dp-asof" id="dpCompositionDate" aria-live="polite"></p>
         <div class="dp-chart dp-chart-wide" id="dpCompositionChart"></div>
         <p class="dp-chart-credit">Fonte: Banca d'Italia, Base Dati Statistica FPI. Elaborazione di Nazareno Lecis.</p>
-        <p class="dp-chart-note">La quota e' calcolata sull'aggregato del debito lordo. Le serie selezionate evitano di sommare aggregati e sotto-aggregati della stessa tavola.</p>
+        <p class="dp-chart-note">La durata originaria decorre dalla data di emissione. La vita residua misura il tempo che manca alla scadenza alla data di osservazione.</p>
         <div class="dp-table-wrap"><table class="dp-table"><thead><tr><th>Voce</th><th>Data</th><th>Mld euro</th><th>Quota</th></tr></thead><tbody id="dpCompositionRows"></tbody></table></div>
       </article>
     </section>
 
     <section class="dashboard-section" id="costo">
-      <div class="section-head"><span class="eyebrow">Costo del debito/PIL</span><div><h2>Interessi passivi nel tempo</h2><p>Serie annuale Eurostat sugli interessi passivi delle Amministrazioni pubbliche, leggibile in miliardi di euro o in percentuale del PIL.</p></div></div>
+      <div class="section-head"><span class="eyebrow">Spesa per interessi</span><div><h2>Interessi passivi nel tempo</h2><p>Serie annuale Eurostat sugli interessi passivi delle Amministrazioni pubbliche, leggibile in miliardi di euro o in percentuale del PIL.</p></div></div>
       <article class="dp-card">
         <div class="dp-card-title">
-          <h3>Costo del debito pubblico sul PIL</h3>
+          <h3>Interessi passivi delle amministrazioni pubbliche</h3>
           <div class="dp-title-controls">
             <span id="dpDebtCostUnit">Miliardi di euro</span>
             <div class="dp-segmented" aria-label="Misura costo del debito">
@@ -133,7 +133,7 @@
         </div>
         <div class="dp-chart dp-chart-wide" id="dpDebtCostChart"></div>
         <p class="dp-chart-credit">Fonte: Eurostat, dataset <code>gov_10a_main</code>, voce <code>D41PAY</code>. Elaborazione di Nazareno Lecis.</p>
-        <p class="dp-chart-note">Per costo del debito si intendono gli interessi passivi pagati dalle Amministrazioni pubbliche. Il filtro usa due misure ufficiali Eurostat della stessa voce: importo nominale in euro e peso in percentuale del PIL.</p>
+
       </article>
     </section>
 
@@ -149,12 +149,12 @@
         </div>
         <div class="dp-chart dp-chart-wide" id="dpRatesChart"></div>
         <p class="dp-chart-credit">Fonte: Banca d'Italia, Base Dati Statistica RTIT0100. Elaborazione di Nazareno Lecis.</p>
-        <p class="dp-chart-note">Il BOT a 1 anno corrisponde alla serie ufficiale sul BOT a 12 mesi e usa il tasso lordo di aggiudicazione; i BTP a 5, 10 e 20 anni usano il rendimento lordo all'emissione. Sono rendimenti sui nuovi collocamenti e non rappresentano il costo medio dello stock gia' emesso. Quando si parla di BTP benchmark si intende il titolo di riferimento per una specifica scadenza, per esempio il BTP decennale usato dal mercato come riferimento sul lungo periodo.</p>
+        <p class="dp-chart-note">Per i BOT a 12 mesi si usa il tasso lordo di aggiudicazione. Per i BTP si usa il rendimento lordo all’emissione. I punti corrispondono ai mesi con dati disponibili.</p>
       </article>
     </section>
 
     <section class="dashboard-section" id="metodo">
-      <div class="section-head"><span class="eyebrow">Metodo</span><div><h2>Fonti e perimetri</h2><p>I dati sono costruiti dal repository dati a partire da fonti ufficiali e aggiornati automaticamente.</p></div></div>
+      <div class="section-head"><span class="eyebrow">Metodo</span><div><h2>Fonti e perimetri</h2><p>Il debito e i rendimenti provengono dalla Banca d’Italia, le scadenze dal Tesoro e gli interessi da Eurostat.</p></div></div>
       <div class="dp-notes-panel">
         <div><h3>Note metodologiche</h3><ul id="dpNotes"></ul></div>
         <div>
