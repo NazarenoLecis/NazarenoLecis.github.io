@@ -1,0 +1,38 @@
+﻿ambito,periodo,misura,unita,valore,metodo,fonte
+Lazio,2025,giorni_tra_lezioni,giorni di calendario,99,calcolo su date regionali,https://www.regione.lazio.it/notizie/scuola-universita/Calendario-scolastico-2024-2025 | https://www.regione.lazio.it/sites/default/files/documentazione/2025/SCU-DGR-42-30-01-2025-AllegatoA.pdf#page=1
+Italia,2025,pausa_estiva_primaria,settimane,12,lettura indicativa della figura D1.2,https://www.oecd.org/en/publications/education-at-a-glance-2025_1c0d9c79-en/full-report/how-much-time-do-students-spend-in-the-classroom_5ae440db.html
+Spagna,2025,pausa_estiva_primaria,settimane,11,lettura indicativa della figura D1.2,https://www.oecd.org/en/publications/education-at-a-glance-2025_1c0d9c79-en/full-report/how-much-time-do-students-spend-in-the-classroom_5ae440db.html
+Francia,2025,pausa_estiva_primaria,settimane,8,lettura indicativa della figura D1.2,https://www.oecd.org/en/publications/education-at-a-glance-2025_1c0d9c79-en/full-report/how-much-time-do-students-spend-in-the-classroom_5ae440db.html
+Germania,2025,pausa_estiva_primaria,settimane,6.5,lettura indicativa della figura D1.2 | Renania Settentrionale-Vestfalia,https://www.oecd.org/en/publications/education-at-a-glance-2025_1c0d9c79-en/full-report/how-much-time-do-students-spend-in-the-classroom_5ae440db.html
+Inghilterra,2025,pausa_estiva_primaria,settimane,6,lettura indicativa della figura D1.2 | minimo,https://www.oecd.org/en/publications/education-at-a-glance-2025_1c0d9c79-en/full-report/how-much-time-do-students-spend-in-the-classroom_5ae440db.html
+Paesi Bassi,2025,pausa_estiva_primaria,settimane,6,lettura indicativa della figura D1.2,https://www.oecd.org/en/publications/education-at-a-glance-2025_1c0d9c79-en/full-report/how-much-time-do-students-spend-in-the-classroom_5ae440db.html
+Italia,2025,pause_annue_primaria,settimane,13.8,scheda nazionale OCSE,https://www.oecd.org/it/publications/uno-sguardo-sull-istruzione-2025_5300488b-it/italia_4ffdb23f-it.html
+Francia,2025,pause_annue_primaria,settimane,16,scheda nazionale OCSE,https://www.oecd.org/en/publications/2025/09/education-at-a-glance-2025-country-notes_9749f4ff/france_0639c7fb.html
+Italia,2024/25,righe,righe,60030,archivio impianti MIM,https://dati.istruzione.it/opendata/opendata/catalogo/elements1/EDITIPORISCSTA202120242520250806.csv
+Italia,2024/25,edifici_distinti,edifici,39351,archivio impianti MIM,https://dati.istruzione.it/opendata/opendata/catalogo/elements1/EDITIPORISCSTA202120242520250806.csv
+Italia,2024/25,presente,edifici,2835,archivio impianti MIM,https://dati.istruzione.it/opendata/opendata/catalogo/elements1/EDITIPORISCSTA202120242520250806.csv
+Italia,2024/25,assente,edifici,23739,archivio impianti MIM,https://dati.istruzione.it/opendata/opendata/catalogo/elements1/EDITIPORISCSTA202120242520250806.csv
+Italia,2024/25,non_definito,edifici,12777,archivio impianti MIM,https://dati.istruzione.it/opendata/opendata/catalogo/elements1/EDITIPORISCSTA202120242520250806.csv
+Italia,2024/25,edifici_modello,edifici,38823,campione dashboard,https://data.nazarenolecis.com/ciclo-unico-caldo/dashboard_caldo.json
+Italia,2024/25,presente_modello,edifici,2784,campione dashboard,https://data.nazarenolecis.com/ciclo-unico-caldo/dashboard_caldo.json
+comfort_termico,2013–2025,PROGETTI_COMPARABILI,progetti,37,progetti comparabili | percentili ponderati per recenza,https://opencoesione.gov.it/it/opendata/
+comfort_termico,2013–2025,PROGETTI_DURATA_EFFETTIVA,progetti,34,progetti comparabili | percentili ponderati per recenza,https://opencoesione.gov.it/it/opendata/
+comfort_termico,2013–2025,PROGETTI_DURATA_PREVISTA,progetti,3,progetti comparabili | percentili ponderati per recenza,https://opencoesione.gov.it/it/opendata/
+comfort_termico,2013–2025,COSTO_MEDIANO_EUR,euro,49995.6,progetti comparabili | percentili ponderati per recenza,https://opencoesione.gov.it/it/opendata/
+comfort_termico,2013–2025,DURATA_P50_MESI,mesi,4.37,progetti comparabili | percentili ponderati per recenza,https://opencoesione.gov.it/it/opendata/
+comfort_termico,2013–2025,DURATA_P95_MESI,mesi,18.2,progetti comparabili | percentili ponderati per recenza,https://opencoesione.gov.it/it/opendata/
+comfort_termico,programma pluriennale,SPESA_MIN,euro,3918635884.16,simulazione con margine del 15% | valori arrotondati ai centesimi,https://www.nazarenolecis.com/articoli/calendario-scolastico-vacanze-estive.html#costi
+comfort_termico,programma pluriennale,SPESA_BASE,euro,4354039871.28,simulazione con margine del 15% | valori arrotondati ai centesimi,https://www.nazarenolecis.com/articoli/calendario-scolastico-vacanze-estive.html#costi
+comfort_termico,programma pluriennale,SPESA_MAX,euro,6313357813.36,simulazione con margine del 15% | valori arrotondati ai centesimi,https://www.nazarenolecis.com/articoli/calendario-scolastico-vacanze-estive.html#costi
+mitigazione_caldo_calendario,2015–2026,PROGETTI_COMPARABILI,progetti,152,progetti comparabili | percentili ponderati per recenza,https://opencoesione.gov.it/it/opendata/
+mitigazione_caldo_calendario,2015–2026,PROGETTI_DURATA_EFFETTIVA,progetti,140,progetti comparabili | percentili ponderati per recenza,https://opencoesione.gov.it/it/opendata/
+mitigazione_caldo_calendario,2015–2026,PROGETTI_DURATA_PREVISTA,progetti,12,progetti comparabili | percentili ponderati per recenza,https://opencoesione.gov.it/it/opendata/
+mitigazione_caldo_calendario,2015–2026,COSTO_MEDIANO_EUR,euro,46789.0,progetti comparabili | percentili ponderati per recenza,https://opencoesione.gov.it/it/opendata/
+mitigazione_caldo_calendario,2015–2026,DURATA_P50_MESI,mesi,4.27,progetti comparabili | percentili ponderati per recenza,https://opencoesione.gov.it/it/opendata/
+mitigazione_caldo_calendario,2015–2026,DURATA_P95_MESI,mesi,35.97,progetti comparabili | percentili ponderati per recenza,https://opencoesione.gov.it/it/opendata/
+mitigazione_caldo_calendario,programma pluriennale,SPESA_MIN,euro,1981992527.84,simulazione con margine del 15% | valori arrotondati ai centesimi,https://www.nazarenolecis.com/articoli/calendario-scolastico-vacanze-estive.html#costi
+mitigazione_caldo_calendario,programma pluriennale,SPESA_BASE,euro,2252264236.18,simulazione con margine del 15% | valori arrotondati ai centesimi,https://www.nazarenolecis.com/articoli/calendario-scolastico-vacanze-estive.html#costi
+mitigazione_caldo_calendario,programma pluriennale,SPESA_MAX,euro,3378396354.28,simulazione con margine del 15% | valori arrotondati ai centesimi,https://www.nazarenolecis.com/articoli/calendario-scolastico-vacanze-estive.html#costi
+totale,programma pluriennale,SPESA_MIN,euro,5900628412.0,simulazione | totale prima degli arrotondamenti,https://www.nazarenolecis.com/articoli/calendario-scolastico-vacanze-estive.html#costi
+totale,programma pluriennale,SPESA_BASE,euro,6606304107.46,simulazione | totale prima degli arrotondamenti,https://www.nazarenolecis.com/articoli/calendario-scolastico-vacanze-estive.html#costi
+totale,programma pluriennale,SPESA_MAX,euro,9691754167.64,simulazione | totale prima degli arrotondamenti,https://www.nazarenolecis.com/articoli/calendario-scolastico-vacanze-estive.html#costi

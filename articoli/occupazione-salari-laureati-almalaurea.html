@@ -1,441 +1,247 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Quale università scegliere? Dati AlmaLaurea 2025 | Nazareno Lecis</title>
-  <meta name="description" content="Quale università scegliere? Analisi AlmaLaurea 2025 su occupazione, salari, atenei e gruppi disciplinari a 1 e 5 anni dalla laurea.">
+  <title>Quale università scegliere? | Nazareno Lecis</title>
+  <meta name="description" content="Quanti laureati lavorano, quanto guadagnano e quanti proseguono gli studi. I dati AlmaLaurea 2025 per ateneo, tipo di corso e gruppo disciplinare.">
+  <meta name="author" content="Nazareno Lecis">
+  <link rel="canonical" href="https://www.nazarenolecis.com/articoli/occupazione-salari-laureati-almalaurea.html">
+  <link rel="alternate" hreflang="it" href="https://www.nazarenolecis.com/articoli/occupazione-salari-laureati-almalaurea.html">
+  <link rel="alternate" hreflang="en" href="https://www.nazarenolecis.com/en/articoli/occupazione-salari-laureati-almalaurea.html">
+  <meta property="og:url" content="https://www.nazarenolecis.com/articoli/occupazione-salari-laureati-almalaurea.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Quale università scegliere?">
-  <meta property="og:description" content="Un confronto data-driven con i dati AlmaLaurea 2025 su occupazione, retribuzione, atenei e gruppi disciplinari.">
-  <meta property="og:url" content="https://nazarenolecis.github.io/articoli/occupazione-salari-laureati-almalaurea.html">
+  <meta property="og:description" content="Quanti laureati lavorano, quanto guadagnano e quanti proseguono gli studi. I dati AlmaLaurea 2025 per ateneo, tipo di corso e gruppo disciplinare.">
+  <meta property="article:published_time" content="2026-06-30">
+  <meta property="article:modified_time" content="2026-12-18">
+  <meta property="og:image" content="https://www.nazarenolecis.com/assets/logo.png">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Quale università scegliere?">
-  <meta name="twitter:description" content="Dati AlmaLaurea 2025 su occupazione e salari dei laureati italiani.">
+  <meta name="color-scheme" content="dark light">
+  <script>try { if(localStorage.getItem('theme')==='light') document.documentElement.dataset.theme='light' } catch(e) {}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Quale università scegliere?", "author": {"@type": "Person", "name": "Nazareno Lecis", "url": "https://www.nazarenolecis.com/about/"}, "mainEntityOfPage": "https://www.nazarenolecis.com/articoli/occupazione-salari-laureati-almalaurea.html", "description": "Quanti laureati lavorano, quanto guadagnano e quanti proseguono gli studi. I dati AlmaLaurea 2025 per ateneo, tipo di corso e gruppo disciplinare.", "inLanguage": "it", "datePublished": "2026-06-30", "dateModified": "2026-12-18", "image": "https://www.nazarenolecis.com/assets/logo.png", "articleSection": "Università e lavoro"}</script>
   <link rel="stylesheet" href="../assets/base.css">
   <link rel="stylesheet" href="../assets/layout.css">
   <link rel="stylesheet" href="../assets/components.css">
-  <script defer src="../assets/theme.js?v=20260821-media-fix-2"></script>
-  <style>
-    .article{max-width:940px;margin:auto;padding:56px 0 72px}
-    .article-header{border-bottom:1px solid var(--line);padding-bottom:32px;margin-bottom:34px}
-    .article h1{font-size:clamp(2.5rem,6vw,4.8rem);line-height:.95;letter-spacing:-.07em;margin:.22em 0}
-    .article h2{font-size:clamp(1.55rem,3vw,2.2rem);letter-spacing:-.04em;margin:54px 0 16px;color:var(--orange)}
-    .article h3{font-size:1.25rem;letter-spacing:-.03em;margin:34px 0 12px;color:var(--orange)}
-    .article p{font-size:1.08rem;line-height:1.75;color:var(--text);margin:0 0 18px}
-    .article .lead{max-width:850px}
-    .article a{color:var(--orange);font-weight:750}
-    .article h2[id]{scroll-margin-top:130px}
-    .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;color:var(--muted);font-size:.95rem}
-    .pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;background:var(--panel)}
-    .header-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-    .chart{margin:34px 0 42px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
-    .chart img{display:block;width:100%;height:auto;background:#fff}
-    .chart iframe{display:block;width:100%;height:640px;border:0;background:var(--bg)}
-    .chart-context{padding:18px 18px 14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--panel) 88%,transparent)}
-    .chart-context h3{margin:0;font-size:1.14rem;letter-spacing:-.02em}
-    .chart-context p{margin:8px 0 0;color:var(--muted);font-size:.96rem;line-height:1.5}
-    .chart figcaption{padding:14px 18px;color:var(--muted);font-size:.92rem;line-height:1.45;border-top:1px solid var(--line)}
-    .best-course-card{padding:16px 18px 18px;background:var(--card)}
-    .best-course-head{display:grid;grid-template-columns:minmax(240px,1.25fr) minmax(160px,.9fr) 86px minmax(120px,.7fr);gap:12px;padding:0 0 10px;color:var(--muted);font-size:.78rem;font-weight:850;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--line)}
-    .best-course-rows{max-height:720px;overflow:auto;-webkit-overflow-scrolling:touch}
-    .best-course-row{display:grid;grid-template-columns:minmax(240px,1.25fr) minmax(160px,.9fr) 86px minmax(120px,.7fr);gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 72%,transparent)}
-    .best-course-main strong{display:block;font-size:.98rem}
-    .best-course-main span,.best-course-meta{display:block;margin-top:4px;color:var(--muted);font-size:.88rem;line-height:1.35}
-    .best-course-bar{height:12px;border-radius:999px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
-    .best-course-bar span{display:block;width:calc(var(--rate) * 1%);height:100%;border-radius:999px;background:var(--orange)}
-    .best-course-value{font-weight:850;color:var(--orange);font-variant-numeric:tabular-nums;text-align:right}
-    .dashboard-callout{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:22px;margin:28px 0 34px}
-    .dashboard-callout h2{font-size:1.35rem;margin:0 0 10px;letter-spacing:-.03em}
-    .dashboard-callout p{font-size:1rem;color:var(--muted);line-height:1.6}
-    .dashboard-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
-    .article-toc{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 34px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .article-toc a{display:inline-flex;align-items:center;min-height:40px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);font-size:.95rem}
-    .article-toc a:hover{border-color:var(--orange);color:var(--orange)}
-    .note,.method{border-left:3px solid var(--orange);padding:15px 0 15px 18px;margin:28px 0;color:var(--muted)}
-    .note p,.method p{color:var(--muted);font-size:1rem;margin:0 0 10px;line-height:1.6}
-    .note p:last-child,.method p:last-child{margin-bottom:0}
-    .note ul{margin:10px 0 18px 20px;padding:0;color:var(--muted)}
-    .note li{font-size:1rem;line-height:1.6;margin:0 0 8px;color:var(--muted)}
-    .data-table{width:100%;border-collapse:collapse;margin:26px 0 36px;font-size:.98rem}
-    .data-table th,.data-table td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left}
-    .data-table th{color:var(--orange);font-weight:800}
-    .data-table td:last-child,.data-table th:last-child{text-align:right}
-    .back{display:inline-flex;margin-bottom:22px;color:var(--orange);font-weight:750}
-    @media(max-width:760px){.article{padding:32px 0 52px}.article h1{font-size:clamp(2.35rem,13vw,3.4rem)}.article p{font-size:1rem;line-height:1.65}.article-toc{flex-wrap:nowrap;overflow-x:auto;margin-left:-12px;margin-right:-12px;padding:12px;scrollbar-width:none}.article-toc::-webkit-scrollbar{display:none}.article-toc a{white-space:nowrap}.chart{margin-left:-12px;margin-right:-12px;border-radius:10px}.chart iframe{height:560px}.chart.dashboard-live{overflow-x:auto;-webkit-overflow-scrolling:touch}.chart.dashboard-live iframe,.chart.dashboard-live figcaption{min-width:720px}.best-course-head{display:none}.best-course-row{grid-template-columns:1fr 78px;gap:9px}.best-course-bar{grid-column:1/3}.best-course-meta{grid-column:1/3}.dashboard-actions,.header-actions{display:grid}.data-table{display:block;overflow-x:auto;white-space:nowrap;font-size:.9rem}}
-  </style>
+  <link rel="stylesheet" href="../assets/articoli-istruzione.css?v=20261218">
+  <script defer src="../assets/theme.js?v=20261211-forfettario-3"></script>
+  <script defer src="../assets/almalaurea-article-static.js?v=20261218" data-almarticlestatic="1"></script>
 </head>
 <body>
-<header class="site-header">
+  <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="../index.html"><span class="logo"></span><span><span class="brand-name">Nazareno Lecis</span><span class="brand-tag">Data & Risk Analysis</span></span></a>
-    <nav class="nav"><a href="../index.html">Home</a><a class="active" href="index.html">Articoli</a><a href="../dashboard/index.html">Dashboard</a><a href="../media/index.html">Media</a><a href="../about/index.html">Chi sono</a><a href="https://github.com/NazarenoLecis">GitHub</a></nav><span class="sun">☼</span>
+    <a class="brand" href="../index.html"><span class="logo"></span><span><span class="brand-name">Nazareno Lecis</span><span class="brand-tag">Data &amp; Risk Analysis</span></span></a>
+    <nav class="nav" aria-label="Navigazione principale"><a href="../index.html">Home</a><a class="active" href="index.html">Articoli</a><a href="../dashboard/index.html">Dashboard</a><a href="../media/index.html">Media</a><a href="../about/index.html">Chi sono</a><a href="https://github.com/NazarenoLecis">GitHub</a></nav><button class="sun" type="button" aria-label="Cambia tema">☼</button>
   </div>
 </header>
-<main class="wrap">
-<article class="article">
-<a class="back" href="index.html">← Torna agli articoli</a>
-<header class="article-header">
-  <span class="orange">AlmaLaurea 2025</span>
-  <h1>Quale università scegliere?</h1>
-  <p class="lead">Una lettura data-driven dei dati AlmaLaurea 2025 su occupazione e salari dei laureati italiani. Il confronto tra atenei, gruppi disciplinari e tipi di corso aiuta a distinguere i percorsi che portano più rapidamente al lavoro, quelli che pagano di più e quelli che richiedono più tempo per stabilizzarsi.</p>
-  <div class="meta"><span class="pill">Fonte: AlmaLaurea 2025</span><span class="pill">Coorti osservate: 2024 e 2020</span><span class="pill">Elaborazione: Nazareno Lecis</span></div>
-  <div class="header-actions">
-    <a class="button primary" href="../dashboard/almalaurea/index.html">Apri la dashboard interattiva</a>
-  </div>
-</header>
-
-<p>L’analisi usa l’indagine AlmaLaurea 2025. I laureati osservati a 1 anno sono quelli della coorte 2024. I laureati osservati a 5 anni sono quelli della coorte 2020. La definizione di occupazione usata è quella meno restrittiva, che include anche attività di formazione retribuite.</p>
-<p>I file usati per costruire i grafici sono generati dal repository <a href="https://github.com/NazarenoLecis/analisi_almalaurea" target="_blank" rel="noopener">analisi_almalaurea</a>. Le figure dell'articolo sono viste incorporate dalla <a href="../dashboard/almalaurea/index.html">dashboard interattiva AlmaLaurea</a> oppure elaborazioni costruite dagli stessi dati.</p>
-<p>Le note metodologiche complete di AlmaLaurea sono disponibili qui: <a href="https://www2.almalaurea.it/cgi-php/universita/statistiche/note-metodologiche.php?lang=it&amp;config=occupazione&amp;anno=2025" target="_blank" rel="noopener">Note metodologiche alle schede-dati online, indagine occupazione 2025</a>.</p>
-
-<section class="dashboard-callout" aria-label="Dashboard interattiva AlmaLaurea">
-  <h2>Esplora i dati nella dashboard</h2>
-  <p>La dashboard permette di cambiare anno di indagine, coorte, distanza dalla laurea, definizione di occupazione, ateneo, gruppo disciplinare, tipo di corso e classe di laurea. Include scatterplot, boxplot e serie storiche, compresa la lettura della stessa coorte a 1 e 5 anni quando disponibile.</p>
-  <div class="dashboard-actions">
-    <a class="button primary" href="../dashboard/almalaurea/index.html">Apri la dashboard</a>
-    <a class="button" href="../dashboard/almalaurea/index.html?chart=time&amp;time_mode=cohort_path&amp;cohort=2020&amp;definition=broad&amp;metric=employment_rate">Segui la coorte 2020</a>
-  </div>
-</section>
-
-<nav class="article-toc" aria-label="Indice dell'articolo">
-  <a href="#copertura">Copertura</a>
-  <a href="#lettura">Come leggere</a>
-  <a href="#un-anno">A 1 anno</a>
-  <a href="#triennali">Triennali</a>
-  <a href="#magistrali">Magistrali</a>
-  <a href="#coorte">Coorte</a>
-  <a href="#cinque-anni">A 5 anni</a>
-  <a href="#atenei">Atenei</a>
-  <a href="#note">Note</a>
-</nav>
-
-<h2 id="copertura">Che cosa coprono le schede AlmaLaurea 2025</h2>
-<p>La rilevazione 2025 ha coinvolto quasi 700 mila laureati di primo e secondo livello di 78 università italiane aderenti ad AlmaLaurea. Il blocco principale riguarda 320 mila laureati del 2024 osservati a 1 anno dal titolo. La rilevazione include anche 129 mila laureati di secondo livello del 2022 osservati a 3 anni e 125 mila laureati di secondo livello del 2020 osservati a 5 anni.</p>
-<p>Questo punto è importante per leggere i grafici a 5 anni. Nelle schede-dati online usate qui, la documentazione a 3 e 5 anni riguarda i laureati di secondo livello. I laureati di primo livello del 2022 e del 2020 che non hanno proseguito la formazione universitaria sono stati rilevati separatamente, con metodologia solo CAWI, e non hanno le stesse schede-dati. Quindi nei grafici a 5 anni il filtro totale non va letto come totale di tutti i laureati di primo e secondo livello. Va letto come totale del perimetro disponibile nelle schede a 5 anni, cioè il secondo livello.</p>
-<p>La rilevazione a 1 anno usa CAWI e CATI. Il tasso di risposta sul totale dei laureati 2024 è pari al 60,8 per cento, con valori molto simili tra primo livello e secondo livello. A 5 anni, per i laureati di secondo livello del 2020, il tasso di risposta sul totale è pari al 52,6 per cento. Considerando solo i laureati contattabili, il tasso sale al 64,7 per cento a 1 anno e al 61,6 per cento a 5 anni per il secondo livello.</p>
-<p>Le schede-dati non sono sottoposte alla procedura di calibrazione usata invece per il rapporto annuale sul complesso dei laureati. Sono pensate per documentare collettivi molto dettagliati, fino al livello di corso e ateneo. Questa scelta migliora la granularità, ma richiede cautela quando si trasformano i risultati in confronti generali.</p>
-
-<h2 id="lettura">Come leggere i dati</h2>
-<p>Gli scatter mostrano ogni gruppo disciplinare come un punto. Sull’asse orizzontale c’è la retribuzione mensile netta. Sull’asse verticale c’è il tasso di occupazione. La dimensione della bolla indica il numero di laureati osservati.</p>
-<p>I valori dello scatter sono aggregati. Il punto di un gruppo disciplinare non rappresenta una persona. Rappresenta la media osservata per quel gruppo, dopo i filtri applicati su coorte, distanza dalla laurea, definizione occupazionale e tipo di corso.</p>
-<p>Le serie storiche vanno lette con una distinzione ulteriore. Osservare sempre i laureati a 1 anno dal titolo significa confrontare coorti diverse nello stesso momento del percorso. Seguire la stessa coorte significa invece guardare, quando i dati sono disponibili, la stessa coorte a 1 e 5 anni dalla laurea. Nella dashboard questa differenza e' esplicitata con il filtro "Lettura".</p>
-<p>Questa distinzione conta anche quando nel testo compaiono mediane. La mediana delle retribuzioni medie dei gruppi disciplinari non è la mediana salariale individuale dei laureati. è una sintesi calcolata sui valori medi dei gruppi. Per calcolare mediane individuali servirebbero microdati.</p>
-<div class="method"><p>I boxplot mostrano la distribuzione delle retribuzioni tra atenei dentro ciascun gruppo disciplinare. La linea interna alla scatola indica la mediana degli atenei. La scatola contiene la parte centrale della distribuzione. I baffi seguono la convenzione standard del boxplot, basata sull’intervallo interquartile. I punti mostrano gli atenei.</p><p>Un punto molto alto o molto basso va letto insieme al numero di laureati. Un valore estremo con poche decine di osservazioni può dipendere da composizione del corso, territorio, selezione degli studenti o casualità campionaria.</p></div>
-
-<h2 id="definizione">Definizione di occupato</h2>
-<p>A partire dalla rilevazione 2023, le schede-dati sono consultabili usando la definizione meno restrittiva di occupato. Sono considerati occupati tutti coloro che dichiarano di svolgere un’attività retribuita, comprese attività di formazione post-laurea retribuite.</p>
-<p>Questa definizione è più ampia della definizione restrittiva usata in alcune rilevazioni precedenti. Per confronti storici con vecchie dashboard o vecchi video, bisogna quindi controllare sempre quale definizione di occupato è stata usata.</p>
-<p>Per i laureati di primo livello, AlmaLaurea distingue anche la condizione occupazionale e formativa. Il tasso di occupazione è dato dalla somma di chi lavora e non è iscritto a una laurea di secondo livello e di chi lavora mentre è iscritto a una laurea di secondo livello. Chi non lavora perché sta proseguendo gli studi non entra tra gli occupati. Per questo i tassi delle triennali possono sembrare molto bassi, soprattutto nei gruppi in cui la magistrale è il proseguimento normale del percorso.</p>
-
-<h2 id="limiti">Limiti metodologici da tenere presenti</h2>
-<p>Le informazioni sul percorso universitario provengono dagli archivi amministrativi degli atenei. Le informazioni sulla condizione occupazionale derivano invece dall’indagine sugli esiti occupazionali. La retribuzione mensile netta non è verificata tramite contratto, dichiarazione fiscale o dato contributivo.</p>
-<p>La domanda sulla retribuzione usa fasce di importo. La media è calcolata usando il valore centrale della fascia, con regole specifiche per la prima e l’ultima classe. A partire dall’indagine 2024, in alcune interviste telefoniche è stata usata una seconda domanda con fasce più ampie per ridurre le mancate risposte. Quindi la retribuzione media non è una media calcolata su importi puntuali dichiarati al centesimo.</p>
-<p>Le mancate risposte sulla retribuzione sono escluse dal calcolo. AlmaLaurea segnala che la quota di mancate risposte è contenuta, ma non nulla. Per i laureati di primo livello a 1 anno è pari al 2,3 per cento. Per i magistrali biennali è pari all’1,6 per cento a 1 anno e all’1,7 per cento a 5 anni. Per i laureati magistrali a ciclo unico è pari all’1,8 per cento a 1 anno e all’1,8 per cento a 5 anni.</p>
-<p>Alcune combinazioni tra ateneo, gruppo disciplinare, tipo di corso e anno possono mancare. Le statistiche non sono calcolate per collettivi inferiori a 5 unità. In alcuni casi, per evitare il rischio di identificazione, AlmaLaurea oscura anche ulteriori colonne. L’assenza di un punto non va letta come assenza del corso o dell’ateneo.</p>
-<p>I risultati per ateneo non sono una classifica pura della qualità universitaria. Possono riflettere il mercato del lavoro locale, il luogo in cui i laureati lavorano dopo il titolo, la composizione dei corsi, il settore di sbocco, la dimensione del campione, la quota di studenti che prosegue gli studi e la selezione iniziale degli iscritti.</p>
-<p>AlmaLaurea raccomanda cautela anche per gruppi con percorsi post-laurea particolari. Medicina e chirurgia e giurisprudenza sono esempi tipici, perché una quota elevata di laureati svolge attività formative post-laurea, praticantato, specializzazione o percorsi di accesso alla professione. Questo può ritardare l’ingresso nel mercato del lavoro e alterare il confronto con percorsi più direttamente spendibili.</p>
-
-<figure class="chart dashboard-live">
-  <div class="chart-context">
-    <h3>Distribuzione della retribuzione a 1 anno per gruppo disciplinare</h3>
-    <p>Coorte 2024 osservata nell'indagine 2025, definizione di occupazione ampia. Ogni punto rappresenta un ateneo disponibile; il boxplot sintetizza la dispersione tra atenei, non la distribuzione individuale dei salari.</p>
-  </div>
-  <iframe loading="lazy" title="Boxplot interattivo AlmaLaurea 2025 a 1 anno dalla laurea" src="../dashboard/almalaurea/index.html?embed=1&amp;lite=1&amp;chart=box&amp;survey=2025&amp;years=1&amp;cohort=2024&amp;definition=broad&amp;split=disciplinary_group"></iframe>
-  <figcaption>Fonte: AlmaLaurea 2025. Elaborazione di Nazareno Lecis. Retribuzione mensile netta dichiarata in fasce e aggregata per ateneo/gruppo disciplinare.</figcaption>
-</figure>
-
-<h2 id="un-anno">A un anno dalla laurea le differenze sono già ampie</h2>
-<p>A 1 anno dalla laurea il quadro è molto eterogeneo. Nel totale dei corsi, la retribuzione mensile netta va da 1.022 euro per Scienze motorie e sportive a 1.672 euro per Medico-sanitario e farmaceutico. Informatica e Tecnologie ICT arriva a 1.608 euro, Ingegneria industriale e dell’informazione a 1.635 euro.</p>
-<p>La differenza riguarda anche il tasso di occupazione. Psicologico registra il valore più basso, con il 47,3 per cento. Medico-sanitario e farmaceutico arriva all’86,7 per cento. Educazione e Formazione è al 76,2 per cento. Informatica e Tecnologie ICT è al 71,9 per cento.</p>
-<figure class="chart dashboard-live">
-  <div class="chart-context">
-    <h3>Occupazione e retribuzione a 1 anno dal titolo</h3>
-    <p>Ogni punto e' un gruppo disciplinare: asse orizzontale = retribuzione mensile netta, asse verticale = tasso di occupazione, dimensione della bolla = numero di laureati. Il totale include i tipi di corso disponibili nelle schede a 1 anno.</p>
-  </div>
-  <iframe loading="lazy" title="Scatterplot interattivo AlmaLaurea 2025 a 1 anno dalla laurea" src="../dashboard/almalaurea/index.html?embed=1&amp;lite=1&amp;chart=scatter&amp;survey=2025&amp;years=1&amp;cohort=2024&amp;definition=broad&amp;dimension=disciplinary_group"></iframe>
-  <figcaption>Fonte: AlmaLaurea 2025. Coorte 2024 osservata a 1 anno dalla laurea; occupati incluse attivita' di formazione retribuite. Elaborazione di Nazareno Lecis.</figcaption>
-</figure>
-<p>A 1 anno dal titolo i percorsi sono in fasi diverse. Alcuni gruppi entrano subito nel mercato del lavoro. Altri hanno transizioni più lente, maggiore prosecuzione formativa, più instabilità iniziale o tempi più lunghi di assestamento professionale.</p>
-
-<h2 id="triennali">Le lauree triennali hanno una transizione più debole</h2>
-<p>La differenza per tipo di corso è rilevante. Tra le lauree di primo livello, la mediana delle retribuzioni medie dei gruppi disciplinari è pari a 1.144 euro. La mediana dei tassi di occupazione dei gruppi disciplinari è pari al 47,4 per cento. Alcuni gruppi hanno valori particolarmente bassi. Scientifico ha un tasso di occupazione del 29,4 per cento. Letterario-umanistico è al 33,7 per cento. Psicologico è al 36,1 per cento.</p>
-<figure class="chart dashboard-live">
-  <div class="chart-context">
-    <h3>Lauree di primo livello: occupazione e salari a 1 anno</h3>
-    <p>Vista filtrata sulle triennali. Il tasso di occupazione va letto insieme alla prosecuzione degli studi: in molti gruppi una quota elevata dei laureati si iscrive alla magistrale e non entra subito nel mercato del lavoro.</p>
-  </div>
-  <iframe loading="lazy" title="Scatterplot interattivo AlmaLaurea 2025 per lauree di primo livello" src="../dashboard/almalaurea/index.html?embed=1&amp;lite=1&amp;chart=scatter&amp;survey=2025&amp;years=1&amp;cohort=2024&amp;definition=broad&amp;course=laurea%20di%20primo%20livello&amp;dimension=disciplinary_group"></iframe>
-  <figcaption>Fonte: AlmaLaurea 2025. Coorte 2024, 1 anno dal titolo, lauree di primo livello; punti per gruppo disciplinare. Elaborazione di Nazareno Lecis.</figcaption>
-</figure>
-<p>La spiegazione più probabile è istituzionale. In molti ambiti la triennale non è trattata come titolo terminale. Una parte consistente dei laureati prosegue verso la magistrale. Il dato a 1 anno misura quindi una fase intermedia del percorso formativo.</p>
-<p>Questo meccanismo è particolarmente importante nei gruppi dove la prosecuzione degli studi è frequente. Scientifico, psicologico, letterario-umanistico e una parte dei percorsi politico-sociali possono avere una transizione più lunga perché il titolo triennale apre meno sbocchi diretti o perché il percorso professionalizzante richiede un secondo livello.</p>
-
-<h2 id="magistrali">Le magistrali biennali mostrano esiti migliori già a 1 anno</h2>
-<p>Le lauree magistrali biennali mostrano una transizione più forte. A 1 anno dalla laurea, la mediana delle retribuzioni medie dei gruppi disciplinari è pari a 1.415 euro e la mediana dei tassi di occupazione è pari all’83,6 per cento. Informatica e Tecnologie ICT arriva a 1.771 euro e al 93,3 per cento di occupazione. Ingegneria industriale e dell’informazione arriva a 1.787 euro e al 93,6 per cento.</p>
-<figure class="chart dashboard-live">
-  <div class="chart-context">
-    <h3>Lauree magistrali biennali: confronto tra gruppi disciplinari</h3>
-    <p>Vista filtrata sulle magistrali biennali. Il grafico confronta gruppi disciplinari allo stesso orizzonte temporale, 1 anno dalla laurea, mostrando insieme inserimento occupazionale e retribuzione media.</p>
-  </div>
-  <iframe loading="lazy" title="Scatterplot interattivo AlmaLaurea 2025 per lauree magistrali biennali" src="../dashboard/almalaurea/index.html?embed=1&amp;lite=1&amp;chart=scatter&amp;survey=2025&amp;years=1&amp;cohort=2024&amp;definition=broad&amp;course=laurea%20magistrale%20biennale&amp;dimension=disciplinary_group"></iframe>
-  <figcaption>Fonte: AlmaLaurea 2025. Coorte 2024, 1 anno dal titolo, lauree magistrali biennali; dimensione bolla proporzionale ai laureati osservati. Elaborazione di Nazareno Lecis.</figcaption>
-</figure>
-<p>ICT e ingegneria combinano domanda elevata, competenze trasferibili e maggiore spendibilità immediata nel settore privato. La dimensione dei gruppi conta. ICT ha meno laureati rispetto a economia, ingegneria o medico-sanitario. Una domanda elevata su una platea più piccola può sostenere salari più alti già all’ingresso.</p>
-<p>Medico-sanitario e farmaceutico ha tassi di occupazione molto elevati. Il gruppo contiene percorsi professionalizzanti e professioni sanitarie con domanda strutturale. Il valore medio del gruppo va letto ricordando che non si tratta solo di medicina.</p>
-<p>Economico ha numeri molto grandi e sbocchi diffusi in imprese, consulenza, finanza, amministrazione, controllo, marketing e pubblica amministrazione. La media del gruppo è meno estrema di ICT e ingegneria, ma il volume dei laureati è molto alto.</p>
-
-<h2 id="giuridico">Giuridico, praticantato e tempi di accesso alla professione</h2>
-<p>Il gruppo giuridico richiede una lettura specifica. A 1 anno dalla laurea molti laureati sono ancora dentro praticantato, tirocinio, concorsi, preparazione all’esame di Stato o percorsi di accesso alla magistratura. Queste fasi possono produrre redditi bassi o intermittenti anche quando il percorso successivo migliora.</p>
-<p>La struttura del settore pesa. Una parte rilevante degli sbocchi tradizionali passa da studi professionali, lavoro autonomo o forme ibride di collaborazione. Il primo anno dopo il titolo può quindi catturare un periodo di investimento professionale, non solo il valore finale della competenza giuridica.</p>
-
-<h2 id="coorte">Seguire la stessa coorte</h2>
-<p>Il confronto tra coorte 2024 a 1 anno e coorte 2020 a 5 anni e' utile per leggere due momenti del percorso, ma non segue gli stessi laureati. Per seguire una coorte bisogna fissare l'anno di laurea. La coorte 2020, per esempio, e' osservabile a 1 anno nell'indagine 2021 e a 5 anni nell'indagine 2025.</p>
-<figure class="chart dashboard-live">
-  <div class="chart-context">
-    <h3>Percorso della stessa coorte: laureati 2020</h3>
-    <p>Questa vista non confronta anni di indagine generici: fissa la coorte 2020 e osserva gli orizzonti disponibili, 1 e 5 anni dalla laurea. L'asse orizzontale indica gli anni dalla laurea, non l'anno solare.</p>
-  </div>
-  <iframe loading="lazy" title="Percorso interattivo della coorte AlmaLaurea 2020" src="../dashboard/almalaurea/index.html?embed=1&amp;lite=1&amp;chart=time&amp;time_mode=cohort_path&amp;cohort=2020&amp;definition=broad&amp;metric=employment_rate&amp;dimension=disciplinary_group"></iframe>
-  <figcaption>Fonte: AlmaLaurea 2021 e 2025. Serie per coorte di laurea 2020; serie per gruppo disciplinare. Elaborazione di Nazareno Lecis.</figcaption>
-</figure>
-
-<h2 id="cinque-anni">A cinque anni l’occupazione è alta, ma il perimetro è diverso</h2>
-<p>A 5 anni dalla laurea il quadro cambia. I tassi di occupazione sono molto più elevati e più concentrati. Il valore minimo tra i gruppi disciplinari è l’88,1 per cento del Letterario-umanistico. Il valore massimo è il 97,5 per cento di Ingegneria industriale e dell’informazione.</p>
-<p>Questi dati a 5 anni vanno letti sul perimetro dei laureati di secondo livello. Non sono il seguito diretto del grafico totale a 1 anno, perché il totale a 1 anno include anche le lauree di primo livello. Per un confronto più pulito bisogna isolare la stessa tipologia di corso, per esempio magistrale biennale con magistrale biennale.</p>
-<figure class="chart dashboard-live">
-  <div class="chart-context">
-    <h3>Occupazione e retribuzione a 5 anni dalla laurea</h3>
-    <p>Coorte 2020 osservata nell'indagine 2025. Il perimetro a 5 anni non coincide con il totale a 1 anno: nelle schede usate qui riguarda soprattutto i laureati di secondo livello.</p>
-  </div>
-  <iframe loading="lazy" title="Scatterplot interattivo AlmaLaurea 2025 a 5 anni dalla laurea" src="../dashboard/almalaurea/index.html?embed=1&amp;lite=1&amp;chart=scatter&amp;survey=2025&amp;years=5&amp;cohort=2020&amp;definition=broad&amp;dimension=disciplinary_group"></iframe>
-  <figcaption>Fonte: AlmaLaurea 2025. Coorte 2020 osservata a 5 anni; punti per gruppo disciplinare, dimensione bolla proporzionale ai laureati. Elaborazione di Nazareno Lecis.</figcaption>
-</figure>
-<p>Il dato segnala una forte normalizzazione dell’ingresso nel lavoro dopo la fase iniziale. Una parte dei laureati completa la magistrale, supera fasi di tirocinio, entra in concorsi, trova il primo impiego stabile o cambia settore. A 5 anni il mercato ha avuto più tempo per assorbire percorsi inizialmente più lenti.</p>
-
-<h2 id="salari-cinque-anni">I salari restano molto diversi anche a 5 anni</h2>
-<p>A 5 anni dalla laurea, dentro il perimetro del secondo livello, la retribuzione mensile netta va da 1.477 euro per Educazione e Formazione a 2.226 euro per Informatica e Tecnologie ICT.</p>
-<table class="data-table"><thead><tr><th>Gruppo disciplinare</th><th>Retribuzione netta mensile</th></tr></thead><tbody><tr><td>Informatica e Tecnologie ICT</td><td>2.226 €</td></tr><tr><td>Ingegneria industriale e dell’informazione</td><td>2.185 €</td></tr><tr><td>Economico</td><td>2.006 €</td></tr><tr><td>Medico-sanitario e farmaceutico</td><td>1.993 €</td></tr><tr><td>Architettura e Ingegneria civile</td><td>1.988 €</td></tr></tbody></table>
-<p>I gruppi più bassi sono Educazione e Formazione, con 1.477 euro, Letterario-umanistico, con 1.562 euro, Arte e Design, con 1.563 euro, Psicologico, con 1.641 euro, Linguistico, con 1.646 euro.</p>
-<figure class="chart dashboard-live">
-  <div class="chart-context">
-    <h3>Distribuzione dei salari a 5 anni per gruppo disciplinare</h3>
-    <p>Il boxplot mostra quanto variano le retribuzioni tra atenei dentro ciascun gruppo disciplinare. La linea nel box e' la mediana degli atenei; i punti sono gli atenei disponibili, non singoli laureati.</p>
-  </div>
-  <iframe loading="lazy" title="Boxplot interattivo AlmaLaurea 2025 a 5 anni dalla laurea" src="../dashboard/almalaurea/index.html?embed=1&amp;lite=1&amp;chart=box&amp;survey=2025&amp;years=5&amp;cohort=2020&amp;definition=broad&amp;split=disciplinary_group"></iframe>
-  <figcaption>Fonte: AlmaLaurea 2025. Coorte 2020 osservata a 5 anni; retribuzione mensile netta aggregata a livello di ateneo e gruppo disciplinare. Elaborazione di Nazareno Lecis.</figcaption>
-</figure>
-<p>Il messaggio principale resta stabile. L’occupazione tende a essere alta a 5 anni, mentre la retribuzione continua a variare molto tra gruppi disciplinari.</p>
-
-<h2 id="atenei">La lettura per ateneo va separata per tipo di laurea</h2>
-<p>Dopo aver distinto triennali, magistrali e distanza dalla laurea si può cambiare unità di osservazione. La domanda non è più solo quale gruppo disciplinare abbia esiti migliori, ma dove si collocano gli atenei dentro uno stesso perimetro di corso. Anche qui mischiare primo livello e secondo livello sarebbe fuorviante, perché misurano fasi diverse del percorso.</p>
-
-<figure class="chart dashboard-live">
-  <div class="chart-context">
-    <h3>Atenei e lauree triennali a 1 anno</h3>
-    <p>Ogni punto è un ateneo, filtrato sulle lauree di primo livello. Il tasso di occupazione resta legato alla quota di laureati che prosegue verso la magistrale: un valore basso può indicare prosecuzione degli studi, non necessariamente difficoltà occupazionale definitiva.</p>
-  </div>
-  <iframe loading="lazy" title="Scatterplot interattivo AlmaLaurea 2025 per ateneo e lauree triennali" src="../dashboard/almalaurea/index.html?embed=1&amp;lite=1&amp;chart=scatter&amp;survey=2025&amp;years=1&amp;cohort=2024&amp;definition=broad&amp;course=laurea%20di%20primo%20livello&amp;dimension=university"></iframe>
-  <figcaption>Fonte: AlmaLaurea 2025. Coorte 2024 osservata a 1 anno; punti per ateneo, filtro su lauree di primo livello. Elaborazione di Nazareno Lecis.</figcaption>
-</figure>
-
-<figure class="chart dashboard-live">
-  <div class="chart-context">
-    <h3>Atenei e lauree magistrali biennali a 1 anno</h3>
-    <p>La stessa lettura viene ripetuta sulle magistrali biennali, dove il titolo è più spesso terminale e il tasso di occupazione è meno influenzato dalla prosecuzione immediata degli studi. Il confronto tra atenei va comunque letto insieme a territorio, composizione dei corsi e dimensione del campione.</p>
-  </div>
-  <iframe loading="lazy" title="Scatterplot interattivo AlmaLaurea 2025 per ateneo e lauree magistrali biennali" src="../dashboard/almalaurea/index.html?embed=1&amp;lite=1&amp;chart=scatter&amp;survey=2025&amp;years=1&amp;cohort=2024&amp;definition=broad&amp;course=laurea%20magistrale%20biennale&amp;dimension=university"></iframe>
-  <figcaption>Fonte: AlmaLaurea 2025. Coorte 2024 osservata a 1 anno; punti per ateneo, filtro su lauree magistrali biennali. Elaborazione di Nazareno Lecis.</figcaption>
-</figure>
-
-<p>La lettura per ateneo può essere spinta un passo oltre, ma con una cautela importante: nel dataset della dashboard il dettaglio più stabile disponibile per ateneo combina gruppo disciplinare e tipo di corso, non sempre la singola classe MUR. Per questo le due tabelle sotto parlano di migliore ambito disponibile, non di migliore corso in senso stretto.</p>
-
-<figure class="chart">
-  <div class="chart-context">
-    <h3>Miglior ambito disponibile nelle lauree triennali, per ateneo</h3>
-    <p>Per ciascun ateneo viene selezionata la combinazione pubblicata con il tasso di occupazione più alto a 1 anno tra i gruppi disciplinari delle lauree di primo livello. Sono incluse solo combinazioni con almeno 20 laureati osservati.</p>
-  </div>
-  <div class="best-course-card">
-    <div class="best-course-head" aria-hidden="true">
-      <span>Ateneo e ambito</span>
-      <span>Indicatore</span>
-      <span>Tasso</span>
-      <span>Base</span>
-    </div>
-    <div class="best-course-rows" id="bestCourseRowsFirstLevel">Caricamento dati...</div>
-  </div>
-  <figcaption>Fonte: AlmaLaurea 2025. Elaborazione di Nazareno Lecis su coorte 2024 osservata a 1 anno; definizione di occupazione ampia. La retribuzione indicata, quando disponibile, è mensile netta.</figcaption>
-</figure>
-
-<figure class="chart">
-  <div class="chart-context">
-    <h3>Miglior ambito disponibile nel secondo livello, per ateneo</h3>
-    <p>La stessa selezione viene ripetuta per magistrali biennali e ciclo unico. Questa separazione evita di confrontare direttamente percorsi triennali, percorsi magistrali e corsi a ciclo unico, che hanno tempi di ingresso professionale diversi.</p>
-  </div>
-  <div class="best-course-card">
-    <div class="best-course-head" aria-hidden="true">
-      <span>Ateneo e ambito</span>
-      <span>Indicatore</span>
-      <span>Tasso</span>
-      <span>Base</span>
-    </div>
-    <div class="best-course-rows" id="bestCourseRowsSecondLevel">Caricamento dati...</div>
-  </div>
-  <figcaption>Fonte: AlmaLaurea 2025. Elaborazione di Nazareno Lecis su coorte 2024 osservata a 1 anno; magistrali biennali e lauree magistrali a ciclo unico. La retribuzione indicata, quando disponibile, è mensile netta.</figcaption>
-</figure>
-
-<h2 id="scelta">Come usare questi dati per scegliere</h2>
-<p>Questi dati non devono sostituire preferenze, capacità, vincoli familiari, luogo in cui si vuole vivere e interesse personale. Servono a rendere esplicita una parte dell’informazione che spesso gli studenti ricevono tardi o in modo confuso.</p>
-<p>La scelta dell’università dovrebbe includere almeno tre domande. Quali sono gli sbocchi medi del percorso. Quanto varia il risultato tra atenei e territori. Quanto il corso è terminale o richiede quasi sempre un livello successivo.</p>
-<p>Mettere questi dati dentro l’orientamento scolastico aiuterebbe gli studenti a scegliere con più informazioni. Non serve dire a tutti di studiare la stessa cosa. Serve rendere visibili costi, tempi e risultati medi dei percorsi.</p>
-
-<h2 id="note">Note di lettura</h2>
-<div class="note">
-  <p><strong>Composizione dei gruppi disciplinari principali.</strong> I gruppi usati da AlmaLaurea seguono la classificazione MUR delle classi di laurea. Non coincidono sempre con le categorie usate nel linguaggio comune.</p>
-  <ul>
-    <li><strong>Scientifico:</strong> matematica, fisica, chimica, biologia, geologia, statistica e altri percorsi affini. Non include ingegneria e non include ICT.</li>
-    <li><strong>Ingegneria industriale e dell’informazione:</strong> ingegneria industriale, ingegneria dell’informazione e percorsi collegati.</li>
-    <li><strong>Architettura e Ingegneria civile:</strong> architettura, ingegneria civile, edilizia, urbanistica e percorsi affini.</li>
-    <li><strong>Informatica e Tecnologie ICT:</strong> informatica, sicurezza informatica, tecniche e metodi per la società dell’informazione e percorsi affini.</li>
-    <li><strong>Medico-sanitario e farmaceutico:</strong> medicina, farmacia, professioni sanitarie e percorsi collegati. Non significa solo medicina.</li>
-    <li><strong>Economico:</strong> economia, gestione aziendale, finanza, turismo e percorsi collegati.</li>
-    <li><strong>Giuridico:</strong> giurisprudenza, scienze giuridiche e percorsi collegati.</li>
-  </ul>
-  <p><strong>I risultati per ateneo non misurano solo l’ateneo.</strong> Possono riflettere mercato del lavoro locale, composizione dei corsi, luogo in cui i laureati lavorano, dimensione del campione e selezione iniziale degli studenti. Un ateneo con pochi laureati può mostrare valori molto alti o molto bassi per ragioni poco generalizzabili.</p>
-  <p><strong>I dati a 5 anni non hanno lo stesso perimetro del totale a 1 anno.</strong> Le schede a 5 anni riguardano il secondo livello. Il totale a 1 anno include anche le lauree di primo livello. Per confronti più puliti bisogna confrontare lo stesso tipo di corso.</p>
-  <p><strong>Le retribuzioni sono nette mensili e dichiarate in fasce.</strong> Non sono importi amministrativi verificati tramite busta paga o dichiarazione fiscale. La media è calcolata usando valori centrali delle fasce e regole specifiche indicate da AlmaLaurea nelle note metodologiche.</p>
-</div>
-
-<h2>Conclusione</h2>
-<p>I dati descrivono associazioni, non effetti causali. Non permettono di dire quanto del risultato dipenda dal corso di laurea, quanto dall’ateneo, quanto dal territorio, quanto dalla selezione degli studenti, quanto dal settore di ingresso e quanto dalle caratteristiche individuali.</p>
-<p>La lettura più prudente è questa. In Italia il valore economico della laurea varia molto per ambito disciplinare, tipo di corso e fase del percorso post-laurea. A 1 anno i tassi delle triennali possono essere bassi perché molti laureati stanno proseguendo gli studi. A 5 anni il perimetro standard delle schede riguarda il secondo livello. Dentro questo perimetro l’occupazione è alta quasi ovunque, mentre le differenze salariali restano ampie.</p>
-</article>
-</main>
-<script>
-(function () {
-  var firstLevelContainer = document.getElementById("bestCourseRowsFirstLevel");
-  var secondLevelContainer = document.getElementById("bestCourseRowsSecondLevel");
-  if (!firstLevelContainer && !secondLevelContainer) return;
-
-  function escapeHtml(value) {
-    return String(value == null ? "" : value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
-  }
-
-  function isNumber(value) {
-    return typeof value === "number" && Number.isFinite(value);
-  }
-
-  function formatPercent(value) {
-    return value.toLocaleString("it-IT", { maximumFractionDigits: 1 }) + "%";
-  }
-
-  function formatEuro(value) {
-    return Math.round(value).toLocaleString("it-IT") + " euro";
-  }
-
-  function courseLabel(value) {
-    return String(value || "").replace(/^laurea /i, "");
-  }
-
-  function rowKey(record) {
-    return [
-      record.employment_rate || -1,
-      record.graduates || -1,
-      record.net_monthly_salary || -1,
-    ];
-  }
-
-  function betterThan(candidate, current) {
-    if (!current) return true;
-    var a = rowKey(candidate);
-    var b = rowKey(current);
-    for (var i = 0; i < a.length; i += 1) {
-      if (a[i] !== b[i]) return a[i] > b[i];
-    }
-    return String(candidate.disciplinary_group).localeCompare(String(current.disciplinary_group), "it") < 0;
-  }
-
-  function isFirstLevel(record) {
-    return record.course_type === "laurea di primo livello";
-  }
-
-  function isSecondLevel(record) {
-    return record.course_type === "laurea magistrale biennale" ||
-      record.course_type === "laurea magistrale a ciclo unico";
-  }
-
-  function render(records, container, coursePredicate) {
-    if (!container) return;
-    var bestByUniversity = new Map();
-    records.forEach(function (record) {
-      if (record.survey_year !== 2025) return;
-      if (record.years_after_degree !== 1) return;
-      if (record.graduation_year !== 2024) return;
-      if (record.employment_definition !== "broad") return;
-      if (record.university === "*" || record.disciplinary_group === "*" || record.course_type === "*") return;
-      if (record.degree_class !== "*") return;
-      if (record.degree_course !== "*") return;
-      if (!coursePredicate(record)) return;
-      if (!isNumber(record.employment_rate) || !isNumber(record.graduates) || record.graduates < 20) return;
-      if (betterThan(record, bestByUniversity.get(record.university))) {
-        bestByUniversity.set(record.university, record);
-      }
-    });
-
-    var rows = Array.from(bestByUniversity.values()).sort(function (a, b) {
-      if (b.employment_rate !== a.employment_rate) return b.employment_rate - a.employment_rate;
-      if (b.graduates !== a.graduates) return b.graduates - a.graduates;
-      return String(a.university).localeCompare(String(b.university), "it");
-    });
-
-    if (!rows.length) {
-      container.textContent = "Nessun dato disponibile per questa selezione.";
-      return;
-    }
-
-    container.innerHTML = rows.map(function (record) {
-      var salary = isNumber(record.net_monthly_salary) ? " - " + formatEuro(record.net_monthly_salary) : "";
-      var label = escapeHtml(record.disciplinary_group) + " - " + escapeHtml(courseLabel(record.course_type));
-      return [
-        '<div class="best-course-row" style="--rate:', record.employment_rate.toFixed(1), '">',
-          '<div class="best-course-main"><strong>', escapeHtml(record.university), '</strong><span>', label, '</span></div>',
-          '<div class="best-course-bar" aria-hidden="true"><span></span></div>',
-          '<div class="best-course-value">', formatPercent(record.employment_rate), '</div>',
-          '<div class="best-course-meta">', record.graduates.toLocaleString("it-IT"), ' laureati', salary, '</div>',
-        '</div>',
-      ].join("");
-    }).join("");
-  }
-
-  fetch("https://data.nazarenolecis.com/almalaurea/almalaurea_article_data.json?v=20260704-5")
-    .then(function (response) {
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      return response.json();
-    })
-    .then(function (payload) {
-      var records = payload.records || [];
-      render(records, firstLevelContainer, isFirstLevel);
-      render(records, secondLevelContainer, isSecondLevel);
-    })
-    .catch(function () {
-      if (firstLevelContainer) {
-        firstLevelContainer.textContent = "Non riesco a caricare i dati per questo grafico.";
-      }
-      if (secondLevelContainer) {
-        secondLevelContainer.textContent = "Non riesco a caricare i dati per questo grafico.";
-      }
-    });
-})();
-</script>
-<footer class="footer"><div class="wrap footer-inner social-links"><a class="social-link" href="https://x.com/LecisNazareno" target="_blank" rel="noopener" aria-label="X"><svg><use href="../assets/social-icons.svg#x"></use></svg><span>X</span></a><a class="social-link" href="https://www.instagram.com/nazarenolecis/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="../assets/social-icons.svg#instagram"></use></svg><span>Instagram</span></a><a class="social-link" href="https://www.linkedin.com/in/nazareno-lecis/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="../assets/social-icons.svg#linkedin"></use></svg><span>LinkedIn</span></a><a class="social-link" href="https://github.com/NazarenoLecis" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="../assets/social-icons.svg#github"></use></svg><span>GitHub</span></a></div></footer>
+  <main class="wrap">
+    <article class="article istruzione">
+      <header class="article-header">
+        <div class="byline"><a href="index.html">Articoli</a> / Università e lavoro</div>
+        <h1>Quale università scegliere?</h1>
+        <p class="author">Nazareno Lecis · <time datetime="2026-06-30">30 giugno 2026</time> · Aggiornato il 18 dicembre 2026</p>
+        <nav class="contents" aria-label="Indice dell’articolo">
+          <a href="#introduzione">Introduzione</a>
+          <a href="#copertura">Indagine</a>
+          <a href="#lettura">Come leggere i dati</a>
+          <a href="#un-anno">A un anno</a>
+          <a href="#triennali">Triennali</a>
+          <a href="#magistrali">Magistrali</a>
+          <a href="#coorte">Coorte 2020</a>
+          <a href="#cinque-anni">A cinque anni</a>
+          <a href="#salari-cinque-anni">Retribuzioni</a>
+          <a href="#atenei">Atenei</a>
+          <a href="#scelta">La scelta</a>
+          <a href="#note">Note</a>
+          <a href="#fonti">Fonti e dati</a>
+        </nav>
+      </header>
+      <section aria-labelledby="introduzione">
+      <h2 id="introduzione">Introduzione</h2>
+      <p class="opening">A un anno dalla laurea triennale lavora il 29,4% dei laureati del gruppo scientifico. Nello stesso gruppo l’84,3% è iscritto a una laurea di secondo livello. La somma delle due percentuali supera il 100% perché una parte dei laureati studia e lavora contemporaneamente.</p>
+      <p>Per capire quali sbocchi offre un corso di laurea guarderei insieme <strong>quanti lavorano, quanto guadagnano e quanti proseguono gli studi</strong>. Con i dati dell’<a class="citation" id="richiamo-almalaurea" href="#fonte-almalaurea" title="Vai alla fonte · AlmaLaurea · Esiti occupazionali della laurea, rilevazione 2025">indagine AlmaLaurea del 2025</a>, pubblicati nel Rapporto 2026, confronto i risultati per gruppo disciplinare, tipo di corso e ateneo.</p>
+      <a class="jumplink" href="../dashboard/almalaurea/index.html">Apri la dashboard AlmaLaurea →</a>
+      </section>
+      <section aria-labelledby="copertura">
+      <h2 id="copertura">Chi ha partecipato all’indagine</h2>
+      <p>La rilevazione del 2025 ha coinvolto <a class="citation" id="richiamo-campione" href="#fonte-campione" title="Vai alla fonte · AlmaLaurea · Popolazione e partecipazione all’indagine">quasi 700 mila laureati di 78 università italiane</a>. A un anno dal titolo considera circa 320 mila laureati del 2024, tra primo e secondo livello. A tre e a cinque anni le schede che uso qui riguardano il secondo livello, rispettivamente 129.319 laureati del 2022 e 125.312 del 2020.</p>
+      <p>AlmaLaurea ha contattato anche i laureati triennali del 2022 e del 2020 che non hanno proseguito gli studi universitari. Per loro ha usato soltanto un questionario online. I loro risultati restano fuori dalle schede a tre e cinque anni che uso per i grafici.</p>
+      <p>Fra i laureati del 2024 il <a class="citation" id="richiamo-campione-2" href="#fonte-campione" title="Vai alla fonte · AlmaLaurea · Popolazione e partecipazione all’indagine">tasso di risposta</a> è stato del 60,8%. A cinque anni ha risposto il 52,6% dei laureati di secondo livello del 2020. Considerando soltanto le persone contattabili, le quote salgono al 64,7% e al 61,6%. Per questi gruppi AlmaLaurea ha usato questionari online e interviste telefoniche.</p>
+      <p>Per il rapporto nazionale AlmaLaurea ripesa le risposte per rappresentare il complesso dei laureati italiani. Le schede per corso e ateneo mantengono i dati senza questa correzione. Per questo una media ricavata dalle schede può differire da quella del rapporto.</p>
+      </section>
+      <section aria-labelledby="lettura">
+      <h2 id="lettura">Come leggere i dati</h2>
+      <h3 id="definizione">Chi rientra tra gli occupati</h3>
+      <p>Dal 2023 le schede usano una sola <a class="citation" id="richiamo-occupati" href="#fonte-occupati" title="Vai alla fonte · AlmaLaurea · Definizione di occupato">definizione di occupato</a>. È occupato chi svolge un’attività retribuita, compresa la formazione post-laurea retribuita. Per gli anni precedenti seleziono la stessa definizione.</p>
+      <p>Fra i laureati triennali rientrano negli occupati anche gli iscritti alla magistrale che lavorano. Chi continua gli studi senza lavorare resta nel denominatore del tasso di occupazione. Da quel dato, da solo, non si può dedurre quante persone cerchino lavoro senza trovarlo.</p>
+      <h3 id="limiti">Come si misura la retribuzione</h3>
+      <p>Gli atenei forniscono i dati sul percorso universitario. Gli occupati indicano la propria <a class="citation" id="richiamo-salari" href="#fonte-salari" title="Vai alla fonte · AlmaLaurea · Retribuzione mensile netta e dati mancanti">retribuzione mensile netta</a> scegliendo una fascia di importo. Per calcolare la media, AlmaLaurea assegna a ciascuno il valore centrale della fascia. Per la prima e l’ultima usa rispettivamente 200 e 4.250 euro.</p>
+      <p>Dal 2024, durante le interviste telefoniche, a chi non indica la retribuzione viene proposta una seconda domanda con fasce più ampie. Per quelle risposte AlmaLaurea stima l’importo usando le risposte più dettagliate di laureati con percorsi simili. Esclude dal calcolo le <a class="citation" id="richiamo-salari-2" href="#fonte-salari" title="Vai alla fonte · AlmaLaurea · Retribuzione mensile netta e dati mancanti">mancate risposte</a>. A un anno sono il 2,3% per le triennali, l’1,6% per le magistrali biennali e l’1,8% per il ciclo unico.</p>
+      <p>AlmaLaurea oscura le statistiche riferite a meno di cinque persone e, quando serve per tutelare la riservatezza, anche altre celle. Un corso può quindi essere attivo anche se manca il punto corrispondente nel grafico.</p>
+      </section>
+      <section aria-labelledby="un-anno">
+      <h2 id="un-anno">A un anno dalla laurea</h2>
+      <p>Tra i <a class="citation" id="richiamo-gruppi" href="#fonte-gruppi" title="Vai alla fonte · Nazareno Lecis su dati AlmaLaurea · Gruppi disciplinari">15 gruppi disciplinari</a>, considerando insieme tutti i tipi di laurea, la retribuzione media va da <strong>1.022 euro netti al mese</strong> per Scienze motorie e sportive a <strong>1.672 euro</strong> per il gruppo medico-sanitario e farmaceutico. Per il gruppo Informatica e tecnologie dell’informazione e della comunicazione (ICT) la media è di 1.608 euro. Per Ingegneria industriale e dell’informazione è di 1.635 euro.</p>
+      <p>La quota di occupati va dal 47,3% del gruppo psicologico all’86,7% di quello medico-sanitario e farmaceutico. Per Educazione e formazione è del 76,2%, per Informatica del 71,9%.</p>
+      <figure class="viz chart dashboard-live" id="fig-alma-2" aria-labelledby="tit-alma-2"><h4 id="tit-alma-2">Occupazione e retribuzione a un anno</h4>
+      <div class="unit">Laureati del 2024. Ogni punto indica un gruppo. Sull’asse orizzontale c’è la retribuzione media netta mensile, su quello verticale la quota di occupati. La dimensione cresce con il numero di laureati.</div>
+      <div class="plot-wrap" tabindex="0" role="region" aria-label="Occupazione e retribuzione a un anno"><iframe loading="lazy" title="Occupazione e retribuzione a un anno" src="../dashboard/almalaurea/index.html?embed=1&amp;lite=1&amp;chart=scatter&amp;survey=2025&amp;years=1&amp;cohort=2024&amp;definition=broad&amp;dimension=disciplinary_group"></iframe></div>
+      <figcaption><a class="citation" id="richiamo-gruppi-2" href="#fonte-gruppi" title="Vai alla fonte · Nazareno Lecis su dati AlmaLaurea · Gruppi disciplinari">AlmaLaurea, indagine 2025</a>. Elaborazione di Nazareno Lecis. <a class="data-link" href="../dashboard/almalaurea/index.html?chart=scatter&amp;survey=2025&amp;years=1&amp;cohort=2024&amp;definition=broad&amp;dimension=disciplinary_group#scatterSection">Apri il grafico nella dashboard →</a></figcaption></figure>
+      <p>Anche all’interno dello stesso gruppo le retribuzioni cambiano da un’università all’altra. Nel grafico seguente ogni punto rappresenta la media di un ateneo. La linea nella scatola indica la mediana delle medie dei singoli atenei. La scatola comprende il 50% centrale della distribuzione.</p>
+      <figure class="viz chart dashboard-live" id="fig-alma-1" aria-labelledby="tit-alma-1"><h4 id="tit-alma-1">Quanto variano le retribuzioni tra atenei</h4>
+      <div class="unit">Laureati del 2024 a un anno. La distribuzione riguarda le medie degli atenei per ciascun gruppo disciplinare.</div>
+      <div class="plot-wrap" tabindex="0" role="region" aria-label="Quanto variano le retribuzioni tra atenei"><iframe loading="lazy" title="Quanto variano le retribuzioni tra atenei" src="../dashboard/almalaurea/index.html?embed=1&amp;lite=1&amp;chart=box&amp;survey=2025&amp;years=1&amp;cohort=2024&amp;definition=broad&amp;split=disciplinary_group"></iframe></div>
+      <figcaption><a class="citation" id="richiamo-atenei" href="#fonte-atenei" title="Vai alla fonte · AlmaLaurea · Dati per ateneo e gruppo disciplinare">AlmaLaurea, indagine 2025</a>. Elaborazione di Nazareno Lecis. <a class="data-link" href="../dashboard/almalaurea/index.html?chart=box&amp;survey=2025&amp;years=1&amp;cohort=2024&amp;definition=broad&amp;split=disciplinary_group#boxSection">Apri il grafico nella dashboard →</a></figcaption></figure>
+      <h3 id="triennali">Cosa fanno i laureati triennali</h3>
+      <p>Per le <a class="citation" id="richiamo-gruppi-3" href="#fonte-gruppi" title="Vai alla fonte · Nazareno Lecis su dati AlmaLaurea · Gruppi disciplinari">lauree triennali</a> la mediana delle retribuzioni medie dei gruppi è di <strong>1.144 euro</strong>. La mediana dei tassi di occupazione è del <strong>47,4%</strong>. Ordino i 15 valori e prendo l’ottavo. Ogni gruppo pesa allo stesso modo, indipendentemente dal numero dei laureati. Per calcolare la mediana dei singoli lavoratori servirebbero i dati individuali.</p>
+      <p>Nel gruppo scientifico il 29,4% lavora e l’84,3% è iscritto al secondo livello. Nel letterario-umanistico le quote sono il 33,7% e l’83,2%, nello psicologico il 36,1% e l’86,5%. Per chi ha in mente di proseguire gli studi, il primo anno dopo la triennale è spesso una fase intermedia.</p>
+      <figure class="viz chart dashboard-live" id="fig-alma-3" aria-labelledby="tit-alma-3"><h4 id="tit-alma-3">Lauree triennali, un anno dopo il titolo</h4>
+      <div class="unit">Laureati del 2024. Ogni punto indica un gruppo disciplinare. Si può essere occupati e iscritti alla magistrale.</div>
+      <div class="plot-wrap" tabindex="0" role="region" aria-label="Lauree triennali, un anno dopo il titolo"><iframe loading="lazy" title="Lauree triennali, un anno dopo il titolo" src="../dashboard/almalaurea/index.html?embed=1&amp;lite=1&amp;chart=scatter&amp;survey=2025&amp;years=1&amp;cohort=2024&amp;definition=broad&amp;course=laurea%20di%20primo%20livello&amp;dimension=disciplinary_group"></iframe></div>
+      <figcaption><a class="citation" id="richiamo-gruppi-4" href="#fonte-gruppi" title="Vai alla fonte · Nazareno Lecis su dati AlmaLaurea · Gruppi disciplinari">AlmaLaurea, indagine 2025</a>. Elaborazione di Nazareno Lecis. <a class="data-link" href="../dashboard/almalaurea/index.html?chart=scatter&amp;survey=2025&amp;years=1&amp;cohort=2024&amp;definition=broad&amp;course=laurea%20di%20primo%20livello&amp;dimension=disciplinary_group#scatterSection">Apri il grafico nella dashboard →</a></figcaption></figure>
+      <h3 id="magistrali">Le magistrali biennali</h3>
+      <p>Per le <a class="citation" id="richiamo-gruppi-5" href="#fonte-gruppi" title="Vai alla fonte · Nazareno Lecis su dati AlmaLaurea · Gruppi disciplinari">magistrali biennali</a>, a un anno dal titolo, la mediana delle retribuzioni medie dei gruppi sale a <strong>1.415 euro</strong> e quella dei tassi di occupazione all’<strong>83,6%</strong>. Per Informatica i valori sono 1.771 euro e il 93,3%, per Ingegneria industriale e dell’informazione 1.787 euro e il 93,6%.</p>
+      <figure class="viz chart dashboard-live" id="fig-alma-4" aria-labelledby="tit-alma-4"><h4 id="tit-alma-4">Magistrali biennali, un anno dopo il titolo</h4>
+      <div class="unit">Laureati del 2024, esclusi i corsi a ciclo unico.</div>
+      <div class="plot-wrap" tabindex="0" role="region" aria-label="Magistrali biennali, un anno dopo il titolo"><iframe loading="lazy" title="Magistrali biennali, un anno dopo il titolo" src="../dashboard/almalaurea/index.html?embed=1&amp;lite=1&amp;chart=scatter&amp;survey=2025&amp;years=1&amp;cohort=2024&amp;definition=broad&amp;course=laurea%20magistrale%20biennale&amp;dimension=disciplinary_group"></iframe></div>
+      <figcaption><a class="citation" id="richiamo-gruppi-6" href="#fonte-gruppi" title="Vai alla fonte · Nazareno Lecis su dati AlmaLaurea · Gruppi disciplinari">AlmaLaurea, indagine 2025</a>. Elaborazione di Nazareno Lecis. <a class="data-link" href="../dashboard/almalaurea/index.html?chart=scatter&amp;survey=2025&amp;years=1&amp;cohort=2024&amp;definition=broad&amp;course=laurea%20magistrale%20biennale&amp;dimension=disciplinary_group#scatterSection">Apri il grafico nella dashboard →</a></figcaption></figure>
+      <p>Quanto dipenda dalla magistrale è un’altra domanda. Chi si ferma dopo tre anni può avere obiettivi, vincoli e opportunità diversi da chi si iscrive a un altro corso. La differenza fra i due gruppi comprende anche queste caratteristiche.</p>
+      <h3 id="giuridico">Praticantato e accesso alle professioni</h3>
+      <p>Pensiamo a chi si laurea in giurisprudenza e comincia il praticantato o si prepara per un concorso. Se il praticantato è retribuito, AlmaLaurea lo considera occupato. Chi studia per il concorso e non svolge attività retribuite rimane tra i non occupati. Il dato a un anno risente quindi anche dei tempi di accesso alla professione.</p>
+      </section>
+      <section aria-labelledby="coorte">
+      <h2 id="coorte">Seguire la stessa coorte</h2>
+      <p>Confrontare chi si è laureato nel 2024 con chi si è laureato nel 2020 significa confrontare due generazioni diverse di laureati. Per seguire la stessa coorte, ossia chi ha ottenuto il titolo nello stesso anno, seleziono le <a class="citation" id="richiamo-serie" href="#fonte-serie" title="Vai alla fonte · AlmaLaurea · Laureati magistrali biennali del 2020">magistrali biennali del 2020</a>. Osservo questo gruppo nel 2021, nel 2023 e nel 2025.</p>
+      <p>Nel gruppo psicologico lavorava il <strong>48,4% a un anno</strong>, il <strong>79,4% a tre anni</strong> e il <strong>93,6% a cinque anni</strong>. L’anno di laurea e il tipo di corso restano gli stessi. A ogni intervista possono rispondere persone diverse.</p>
+      <figure class="viz chart dashboard-live" id="fig-alma-5" aria-labelledby="tit-alma-5"><h4 id="tit-alma-5">Occupazione a uno, tre e cinque anni dalla magistrale</h4>
+      <div class="unit">Magistrali biennali del 2020. Ogni linea segue un gruppo disciplinare. L’asse orizzontale indica gli anni trascorsi dalla laurea.</div>
+      <div class="plot-wrap" tabindex="0" role="region" aria-label="Occupazione a uno, tre e cinque anni dalla magistrale"><iframe loading="lazy" title="Occupazione a uno, tre e cinque anni dalla magistrale" src="../dashboard/almalaurea/index.html?embed=1&amp;lite=1&amp;chart=time&amp;time_mode=cohort_path&amp;cohort=2020&amp;definition=broad&amp;metric=employment_rate&amp;dimension=disciplinary_group&amp;course=laurea%20magistrale%20biennale"></iframe></div>
+      <figcaption><a class="citation" id="richiamo-serie-2" href="#fonte-serie" title="Vai alla fonte · AlmaLaurea · Laureati magistrali biennali del 2020">AlmaLaurea, indagini 2021, 2023 e 2025</a>. Elaborazione di Nazareno Lecis. <a class="data-link" href="../dashboard/almalaurea/index.html?chart=time&amp;time_mode=cohort_path&amp;cohort=2020&amp;definition=broad&amp;metric=employment_rate&amp;dimension=disciplinary_group&amp;course=laurea%20magistrale%20biennale#timeSection">Apri il grafico nella dashboard →</a></figcaption></figure>
+      </section>
+      <section aria-labelledby="cinque-anni">
+      <h2 id="cinque-anni">A cinque anni dalla laurea</h2>
+      <p>Nei <a class="citation" id="richiamo-gruppi-7" href="#fonte-gruppi" title="Vai alla fonte · Nazareno Lecis su dati AlmaLaurea · Gruppi disciplinari">dati a cinque anni</a> includo tutte le lauree di secondo livello del 2020, comprese le magistrali a ciclo unico. La quota di occupati va dall’<strong>88,1%</strong> del gruppo letterario-umanistico al <strong>97,5%</strong> di Ingegneria industriale e dell’informazione.</p>
+      <p>Nel <a href="#un-anno">totale a un anno</a> rientrano anche i laureati triennali. Per capire come cambia l’occupazione nel tempo conviene tornare al <a href="#coorte">confronto a parità di titolo e anno di laurea</a>.</p>
+      <figure class="viz chart dashboard-live" id="fig-alma-6" aria-labelledby="tit-alma-6"><h4 id="tit-alma-6">Occupazione e retribuzione a cinque anni</h4>
+      <div class="unit">Laureati di secondo livello del 2020, intervistati nel 2025. Ogni punto indica un gruppo disciplinare.</div>
+      <div class="plot-wrap" tabindex="0" role="region" aria-label="Occupazione e retribuzione a cinque anni"><iframe loading="lazy" title="Occupazione e retribuzione a cinque anni" src="../dashboard/almalaurea/index.html?embed=1&amp;lite=1&amp;chart=scatter&amp;survey=2025&amp;years=5&amp;cohort=2020&amp;definition=broad&amp;dimension=disciplinary_group"></iframe></div>
+      <figcaption><a class="citation" id="richiamo-gruppi-8" href="#fonte-gruppi" title="Vai alla fonte · Nazareno Lecis su dati AlmaLaurea · Gruppi disciplinari">AlmaLaurea, indagine 2025</a>. Elaborazione di Nazareno Lecis. <a class="data-link" href="../dashboard/almalaurea/index.html?chart=scatter&amp;survey=2025&amp;years=5&amp;cohort=2020&amp;definition=broad&amp;dimension=disciplinary_group#scatterSection">Apri il grafico nella dashboard →</a></figcaption></figure>
+      <h3 id="salari-cinque-anni">Quanto guadagnano i laureati dopo cinque anni</h3>
+      <p>In Educazione e formazione gli occupati guadagnano in media 1.477 euro netti al mese. In Informatica e tecnologie ICT arrivano a 2.226 euro. La differenza è di <strong>749 euro netti al mese</strong>.</p>
+      <figure class="viz" id="fig-retribuzioni" aria-labelledby="tit-retribuzioni"><h4 id="tit-retribuzioni">I cinque gruppi con la retribuzione media più alta</h4>
+      <div class="unit">Secondo livello, laureati del 2020 a cinque anni · Euro netti al mese</div>
+      <div class="table-wrap"><table class=""><thead><tr><th scope="col">Gruppo disciplinare</th><th scope="col">Media mensile</th></tr></thead><tbody>
+      <tr><th scope="row">Informatica e tecnologie ICT</th><td>2.226 €</td></tr>
+      <tr><th scope="row">Ingegneria industriale e dell’informazione</th><td>2.185 €</td></tr>
+      <tr><th scope="row">Economico</th><td>2.006 €</td></tr>
+      <tr><th scope="row">Medico-sanitario e farmaceutico</th><td>1.993 €</td></tr>
+      <tr><th scope="row">Architettura e ingegneria civile</th><td>1.988 €</td></tr>
+      </tbody></table></div>
+      <figcaption><a class="citation" id="richiamo-gruppi-9" href="#fonte-gruppi" title="Vai alla fonte · Nazareno Lecis su dati AlmaLaurea · Gruppi disciplinari">AlmaLaurea, indagine 2025</a>.</figcaption></figure>
+      <p>Dopo Educazione e formazione, le medie più basse si osservano nel gruppo letterario-umanistico (1.562 euro), in Arte e design (1.563), nel gruppo psicologico (1.641) e in quello linguistico (1.646).</p>
+      <figure class="viz chart dashboard-live" id="fig-alma-7" aria-labelledby="tit-alma-7"><h4 id="tit-alma-7">La distribuzione delle retribuzioni a cinque anni</h4>
+      <div class="unit">Ogni punto indica la retribuzione media degli occupati di un ateneo all’interno del gruppo.</div>
+      <div class="plot-wrap" tabindex="0" role="region" aria-label="La distribuzione delle retribuzioni a cinque anni"><iframe loading="lazy" title="La distribuzione delle retribuzioni a cinque anni" src="../dashboard/almalaurea/index.html?embed=1&amp;lite=1&amp;chart=box&amp;survey=2025&amp;years=5&amp;cohort=2020&amp;definition=broad&amp;split=disciplinary_group"></iframe></div>
+      <figcaption><a class="citation" id="richiamo-atenei-2" href="#fonte-atenei" title="Vai alla fonte · AlmaLaurea · Dati per ateneo e gruppo disciplinare">AlmaLaurea, indagine 2025</a>. Elaborazione di Nazareno Lecis. <a class="data-link" href="../dashboard/almalaurea/index.html?chart=box&amp;survey=2025&amp;years=5&amp;cohort=2020&amp;definition=broad&amp;split=disciplinary_group#boxSection">Apri il grafico nella dashboard →</a></figcaption></figure>
+      </section>
+      <section aria-labelledby="atenei">
+      <h2 id="atenei">Come confrontare gli atenei</h2>
+      <p>Un’università con molti iscritti alle professioni sanitarie e una con tanti iscritti a corsi che proseguono quasi sempre con la magistrale possono avere tassi di occupazione molto diversi. Per scegliere dove studiare, confronterei prima lo stesso tipo di laurea e poi lo stesso gruppo disciplinare.</p>
+      <figure class="viz chart dashboard-live" id="fig-alma-8" aria-labelledby="tit-alma-8"><h4 id="tit-alma-8">Atenei e lauree triennali a un anno</h4>
+      <div class="unit">Laureati del 2024. Ogni punto rappresenta un ateneo. Il risultato dipende anche da quanti proseguono gli studi.</div>
+      <div class="plot-wrap" tabindex="0" role="region" aria-label="Atenei e lauree triennali a un anno"><iframe loading="lazy" title="Atenei e lauree triennali a un anno" src="../dashboard/almalaurea/index.html?embed=1&amp;lite=1&amp;chart=scatter&amp;survey=2025&amp;years=1&amp;cohort=2024&amp;definition=broad&amp;course=laurea%20di%20primo%20livello&amp;dimension=university"></iframe></div>
+      <figcaption><a class="citation" id="richiamo-atenei-3" href="#fonte-atenei" title="Vai alla fonte · AlmaLaurea · Dati per ateneo e gruppo disciplinare">AlmaLaurea, indagine 2025</a>. Elaborazione di Nazareno Lecis. <a class="data-link" href="../dashboard/almalaurea/index.html?chart=scatter&amp;survey=2025&amp;years=1&amp;cohort=2024&amp;definition=broad&amp;course=laurea%20di%20primo%20livello&amp;dimension=university#scatterSection">Apri il grafico nella dashboard →</a></figcaption></figure>
+      <figure class="viz chart dashboard-live" id="fig-alma-9" aria-labelledby="tit-alma-9"><h4 id="tit-alma-9">Atenei e magistrali biennali a un anno</h4>
+      <div class="unit">Laureati del 2024. Anche il mercato del lavoro locale e la composizione dei corsi incidono sul confronto.</div>
+      <div class="plot-wrap" tabindex="0" role="region" aria-label="Atenei e magistrali biennali a un anno"><iframe loading="lazy" title="Atenei e magistrali biennali a un anno" src="../dashboard/almalaurea/index.html?embed=1&amp;lite=1&amp;chart=scatter&amp;survey=2025&amp;years=1&amp;cohort=2024&amp;definition=broad&amp;course=laurea%20magistrale%20biennale&amp;dimension=university"></iframe></div>
+      <figcaption><a class="citation" id="richiamo-atenei-4" href="#fonte-atenei" title="Vai alla fonte · AlmaLaurea · Dati per ateneo e gruppo disciplinare">AlmaLaurea, indagine 2025</a>. Elaborazione di Nazareno Lecis. <a class="data-link" href="../dashboard/almalaurea/index.html?chart=scatter&amp;survey=2025&amp;years=1&amp;cohort=2024&amp;definition=broad&amp;course=laurea%20magistrale%20biennale&amp;dimension=university#scatterSection">Apri il grafico nella dashboard →</a></figcaption></figure>
+      <p>Nelle due tabelle seleziono per ciascun ateneo il gruppo con il tasso di occupazione più alto a un anno tra quelli con almeno 20 laureati. La soglia si applica al numero di laureati del gruppo. Le persone che hanno risposto possono essere meno di 20.</p>
+      <figure class="viz" id="fig-ambiti-1" aria-labelledby="tit-ambiti-1"><h4 id="tit-ambiti-1">Triennali · Il gruppo con la quota di occupati più alta per ateneo</h4>
+      <div class="unit">Laureati del 2024 a un anno. Retribuzione media mensile netta, dove disponibile.</div>
+      <div class="best-course-rows" id="bestCourseRowsFirstLevel" tabindex="0" role="region" aria-label="Triennali · Il gruppo con la quota di occupati più alta per ateneo">Caricamento dei dati…</div>
+      <figcaption><a class="citation" id="richiamo-atenei-5" href="#fonte-atenei" title="Vai alla fonte · AlmaLaurea · Dati per ateneo e gruppo disciplinare">AlmaLaurea, indagine 2025</a>. Elaborazione di Nazareno Lecis.</figcaption></figure>
+      <figure class="viz" id="fig-ambiti-2" aria-labelledby="tit-ambiti-2"><h4 id="tit-ambiti-2">Secondo livello · Il gruppo con la quota di occupati più alta per ateneo</h4>
+      <div class="unit">Magistrali biennali e ciclo unico concorrono alla selezione. Il tipo di corso è indicato accanto al gruppo.</div>
+      <div class="best-course-rows" id="bestCourseRowsSecondLevel" tabindex="0" role="region" aria-label="Secondo livello · Il gruppo con la quota di occupati più alta per ateneo">Caricamento dei dati…</div>
+      <figcaption><a class="citation" id="richiamo-atenei-6" href="#fonte-atenei" title="Vai alla fonte · AlmaLaurea · Dati per ateneo e gruppo disciplinare">AlmaLaurea, indagine 2025</a>. Elaborazione di Nazareno Lecis.</figcaption></figure>
+      </section>
+      <section aria-labelledby="scelta">
+      <h2 id="scelta">Come usare questi dati per scegliere</h2>
+      <p>Se dovessi scegliere oggi un corso di laurea mi farei tre domande. Quali lavori potrei fare con quel titolo? Per accedervi mi basterebbe la triennale o dovrei mettere in conto altri anni di studio? Quanto cambiano i risultati fra gli atenei nelle città in cui potrei vivere?</p>
+      <p>A parità di corso considererei anche il costo di trasferirmi, il tempo necessario per finire gli studi e la possibilità di lavorare mentre studio. Metterei queste informazioni a disposizione degli studenti già durante l’orientamento alle superiori.</p>
+      <h3 id="note">Cosa comprendono i gruppi disciplinari</h3>
+      <p>Il gruppo scientifico comprende, tra gli altri, matematica, fisica, chimica, biologia, geologia e statistica. Informatica e tecnologie ICT costituisce un gruppo a sé. Ingegneria industriale e dell’informazione è separata da Architettura e ingegneria civile.</p>
+      <p>Il gruppo medico-sanitario e farmaceutico comprende medicina, farmacia e professioni sanitarie. Il gruppo economico include anche gestione aziendale e finanza. Nel giuridico rientrano sia giurisprudenza sia altri corsi di area giuridica.</p>
+      <h3 id="conclusione">Conclusione</h3>
+      <p>Due atenei possono avere esiti diversi anche perché attirano studenti con caratteristiche diverse e perché i loro laureati lavorano in territori e settori diversi. I dati aiutano a farsi un’idea degli sbocchi del corso. Da soli non dicono quanto guadagnerebbe in più la stessa persona scegliendo un ateneo al posto di un altro.</p>
+      </section>
+      <section id="fonti" aria-labelledby="titolo-fonti"><h2 id="titolo-fonti">Fonti e dati</h2>
+      <p class="nota">Il CSV contiene i risultati nazionali per gruppo disciplinare e tipo di laurea a uno e cinque anni nell’indagine 2025 e le tre rilevazioni sulle magistrali biennali del 2020. Le celle vuote indicano dati mancanti o non applicabili. Per il dettaglio dei singoli atenei sono disponibili le schede e il file dei grafici.</p>
+      <a class="jumplink download" download href="dati/almalaurea-occupazione.csv">Scarica i dati dell’articolo in CSV ↓</a>
+      <ol class="references">
+      <li id="fonte-almalaurea" tabindex="-1"><span class="source-author">AlmaLaurea · Esiti occupazionali della laurea, rilevazione 2025</span>
+      <span class="method">Schede-dati del Rapporto 2026. Per i risultati a un anno seleziono i laureati del 2024, per quelli a cinque anni i laureati del 2020.</span>
+      <a class="original" href="https://statistiche.almalaurea.it/cgi-php/universita/statistiche/tendine.php?config=occupazione&amp;lang=it" target="_blank" rel="noopener noreferrer">Consulta le schede per anno, tipo di corso, ateneo e gruppo disciplinare</a>
+      <a class="original" href="https://www2.almalaurea.it/cgi-php/universita/statistiche/note-metodologiche.php?lang=it&amp;config=occupazione&amp;anno=2025#page=3" target="_blank" rel="noopener noreferrer">Popolazione dell’indagine, pagg. 3–4 del PDF</a>
+      <a class="return" href="#richiamo-almalaurea" aria-label="Torna al testo · indagine AlmaLaurea del 2025">Torna al testo</a>
+      </li>
+      <li id="fonte-campione" tabindex="-1"><span class="source-author">AlmaLaurea · Popolazione e partecipazione all’indagine</span>
+      <span class="method">La tavola 1 distingue i tassi sul totale dei laureati da quelli sui soli laureati contattabili. Per triennali e secondo livello le modalità di intervista a tre e cinque anni differiscono.</span>
+      <a class="original" href="https://www2.almalaurea.it/cgi-php/universita/statistiche/note-metodologiche.php?lang=it&amp;config=occupazione&amp;anno=2025#page=8" target="_blank" rel="noopener noreferrer">Note metodologiche 2025, tavola 1, pag. 8 del PDF</a>
+      <a class="original" href="https://www2.almalaurea.it/cgi-php/universita/statistiche/note-metodologiche.php?lang=it&amp;config=occupazione&amp;anno=2025#page=4" target="_blank" rel="noopener noreferrer">Differenze tra schede e rapporto annuale, pag. 4</a>
+      <a class="return" href="#richiamo-campione" aria-label="Torna al testo · quasi 700 mila laureati di 78 università italiane">Torna al testo</a>
+      <a class="return" href="#richiamo-campione-2" aria-label="Torna ai tassi di risposta · tasso di risposta">Torna ai tassi di risposta</a>
+      </li>
+      <li id="fonte-occupati" tabindex="-1"><span class="source-author">AlmaLaurea · Definizione di occupato</span>
+      <span class="method">Uso la definizione che comprende la formazione retribuita per tutte le rilevazioni considerate.</span>
+      <a class="original" href="https://www2.almalaurea.it/cgi-php/universita/statistiche/note-metodologiche.php?lang=it&amp;config=occupazione&amp;anno=2025#page=19" target="_blank" rel="noopener noreferrer">Definizioni e condizione occupazionale, pagg. 19–21</a>
+      <a class="return" href="#richiamo-occupati" aria-label="Torna al testo · definizione di occupato">Torna al testo</a>
+      </li>
+      <li id="fonte-salari" tabindex="-1"><span class="source-author">AlmaLaurea · Retribuzione mensile netta e dati mancanti</span>
+      <span class="method">Le medie sono calcolate sulle risposte valide. Le note spiegano come vengono trattate le fasce aperte e le risposte recuperate con la seconda domanda telefonica.</span>
+      <a class="original" href="https://www2.almalaurea.it/cgi-php/universita/statistiche/note-metodologiche.php?lang=it&amp;config=occupazione&amp;anno=2025#page=29" target="_blank" rel="noopener noreferrer">Fasce retributive e calcolo delle medie, pagg. 29–30</a>
+      <a class="original" href="https://www2.almalaurea.it/cgi-php/universita/statistiche/note-metodologiche.php?lang=it&amp;config=occupazione&amp;anno=2025#page=15" target="_blank" rel="noopener noreferrer">Mancate risposte e soglie di pubblicazione, pagg. 15–16</a>
+      <a class="return" href="#richiamo-salari" aria-label="Torna al testo · retribuzione mensile netta">Torna al testo</a>
+      <a class="return" href="#richiamo-salari-2" aria-label="Torna alle risposte mancanti · mancate risposte">Torna alle risposte mancanti</a>
+      </li>
+      <li id="fonte-gruppi" tabindex="-1"><span class="source-author">Nazareno Lecis su dati AlmaLaurea · Gruppi disciplinari</span>
+      <span class="method">Ogni gruppo pesa una volta nel calcolo delle mediane. Le righe di totale comprendono i tipi di corso disponibili alla distanza dal titolo indicata.</span>
+      <a class="original" href="dati/almalaurea-occupazione.csv">Dati per gruppo e tipo di corso (CSV)</a>
+      <a class="original" href="../dashboard/almalaurea/index.html?chart=scatter&amp;survey=2025&amp;years=1&amp;cohort=2024&amp;definition=broad&amp;dimension=disciplinary_group#scatterSection">Dashboard · Confronto a un anno</a>
+      <a class="original" href="https://data.nazarenolecis.com/almalaurea/almalaurea_timeseries_aggregated_data.json" target="_blank" rel="noopener noreferrer">Serie aggregate utilizzate per i calcoli (JSON)</a>
+      <a class="return" href="#richiamo-gruppi" aria-label="Torna al testo · 15 gruppi disciplinari">Torna al testo</a>
+      <a class="return" href="#richiamo-gruppi-2" aria-label="Torna al grafico a un anno · AlmaLaurea, indagine 2025">Torna al grafico a un anno</a>
+      <a class="return" href="#richiamo-gruppi-3" aria-label="Torna alle triennali · lauree triennali">Torna alle triennali</a>
+      <a class="return" href="#richiamo-gruppi-4" aria-label="Torna al grafico delle triennali · AlmaLaurea, indagine 2025">Torna al grafico delle triennali</a>
+      <a class="return" href="#richiamo-gruppi-5" aria-label="Torna alle magistrali · magistrali biennali">Torna alle magistrali</a>
+      <a class="return" href="#richiamo-gruppi-6" aria-label="Torna al grafico delle magistrali · AlmaLaurea, indagine 2025">Torna al grafico delle magistrali</a>
+      <a class="return" href="#richiamo-gruppi-7" aria-label="Torna ai dati a cinque anni · dati a cinque anni">Torna ai dati a cinque anni</a>
+      <a class="return" href="#richiamo-gruppi-8" aria-label="Torna al grafico a cinque anni · AlmaLaurea, indagine 2025">Torna al grafico a cinque anni</a>
+      <a class="return" href="#richiamo-gruppi-9" aria-label="Torna alle retribuzioni · AlmaLaurea, indagine 2025">Torna alle retribuzioni</a>
+      </li>
+      <li id="fonte-atenei" tabindex="-1"><span class="source-author">AlmaLaurea · Dati per ateneo e gruppo disciplinare</span>
+      <span class="method">I punti del grafico di distribuzione corrispondono alle medie dei singoli atenei all’interno del gruppo. Per le due tabelle seleziono il tasso più alto tra i gruppi e i tipi di corso con almeno 20 laureati per ateneo. A parità di tasso, considero prima la numerosità e poi la retribuzione media.</span>
+      <a class="original" href="https://statistiche.almalaurea.it/cgi-php/universita/statistiche/tendine.php?config=occupazione&amp;lang=it" target="_blank" rel="noopener noreferrer">Schede originali di AlmaLaurea</a>
+      <a class="original" href="https://data.nazarenolecis.com/almalaurea/almalaurea_article_data.json" target="_blank" rel="noopener noreferrer">Dati dei grafici per ateneo (JSON, circa 13 MB)</a>
+      <a class="original" href="https://github.com/NazarenoLecis/analisi_almalaurea" target="_blank" rel="noopener noreferrer">Codice per l’estrazione e la preparazione dei dati</a>
+      <a class="return" href="#richiamo-atenei" aria-label="Torna alla distribuzione a un anno · AlmaLaurea, indagine 2025">Torna alla distribuzione a un anno</a>
+      <a class="return" href="#richiamo-atenei-2" aria-label="Torna alla distribuzione a cinque anni · AlmaLaurea, indagine 2025">Torna alla distribuzione a cinque anni</a>
+      <a class="return" href="#richiamo-atenei-3" aria-label="Torna agli atenei, triennali · AlmaLaurea, indagine 2025">Torna agli atenei, triennali</a>
+      <a class="return" href="#richiamo-atenei-4" aria-label="Torna agli atenei, magistrali · AlmaLaurea, indagine 2025">Torna agli atenei, magistrali</a>
+      <a class="return" href="#richiamo-atenei-5" aria-label="Torna alla tabella · Triennali · AlmaLaurea, indagine 2025">Torna alla tabella · Triennali</a>
+      <a class="return" href="#richiamo-atenei-6" aria-label="Torna alla tabella · Secondo livello · AlmaLaurea, indagine 2025">Torna alla tabella · Secondo livello</a>
+      </li>
+      <li id="fonte-serie" tabindex="-1"><span class="source-author">AlmaLaurea · Laureati magistrali biennali del 2020</span>
+      <span class="method">Nei tre anni di indagine mantengo fissi l’anno di laurea, il tipo di corso e la definizione di occupato. Possono cambiare gli atenei coperti e i rispondenti.</span>
+      <a class="original" href="https://www2.almalaurea.it/cgi-php/universita/statistiche/note-metodologiche.php?lang=it&amp;config=occupazione&amp;anno=2021#page=3" target="_blank" rel="noopener noreferrer">Indagine 2021 · Note metodologiche</a>
+      <a class="original" href="https://www2.almalaurea.it/cgi-php/universita/statistiche/note-metodologiche.php?lang=it&amp;config=occupazione&amp;anno=2023#page=3" target="_blank" rel="noopener noreferrer">Indagine 2023 · Note metodologiche</a>
+      <a class="original" href="https://www2.almalaurea.it/cgi-php/universita/statistiche/note-metodologiche.php?lang=it&amp;config=occupazione&amp;anno=2025#page=3" target="_blank" rel="noopener noreferrer">Indagine 2025 · Note metodologiche</a>
+      <a class="return" href="#richiamo-serie" aria-label="Torna al testo · magistrali biennali del 2020">Torna al testo</a>
+      <a class="return" href="#richiamo-serie-2" aria-label="Torna al grafico della coorte · AlmaLaurea, indagini 2021, 2023 e 2025">Torna al grafico della coorte</a>
+      </li>
+      </ol></section>
+    </article>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner social-links"><a class="social-link" href="https://x.com/LecisNazareno" target="_blank" rel="noopener" aria-label="X"><svg><use href="../assets/social-icons.svg#x"></use></svg><span>X</span></a><a class="social-link" href="https://www.instagram.com/nazarenolecis/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="../assets/social-icons.svg#instagram"></use></svg><span>Instagram</span></a><a class="social-link" href="https://www.linkedin.com/in/nazareno-lecis/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="../assets/social-icons.svg#linkedin"></use></svg><span>LinkedIn</span></a><a class="social-link" href="https://github.com/NazarenoLecis" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="../assets/social-icons.svg#github"></use></svg><span>GitHub</span></a></div></footer>
 </body>
 </html>
-
-
-
-
