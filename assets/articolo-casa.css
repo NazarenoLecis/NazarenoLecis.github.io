@@ -218,3 +218,37 @@ html[data-theme="light"] .casa{--accent:#a33810;--bar:#d4460c}
  .casa #cities .fields small.compact{font-size:.85em}
 }
 @media print{.casa #stipendi{break-inside:auto}.casa #cities tr{break-inside:avoid}.casa #cities{font-size:9pt}}
+/* Italy and the EU share a single scale for both measures. */
+.casa #europa .pair-plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.55rem;row-gap:1.15rem;margin:1.1em 0 .45em}
+.casa #europa h5{font-size:1.04rem;line-height:1.36;margin:0 0 .3em}
+.casa #europa svg{display:block;width:100%;height:auto;overflow:visible;font-variant-numeric:tabular-nums}
+.casa #europa svg .rule{stroke:var(--line);stroke-width:1}
+.casa #europa svg .base{stroke:var(--muted);stroke-width:1.1}
+.casa #europa svg .series{stroke:var(--bar);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.casa #europa svg .series.eu27{stroke:var(--muted);stroke-width:2.55;stroke-dasharray:6 6}
+.casa #europa svg text{font-size:13px;fill:var(--muted)}
+.casa #europa svg .endvalue{font-size:14px;font-weight:720;fill:var(--text)}
+.casa #europa svg .endvalue.ita,.casa #europa svg circle.ita{fill:var(--accent)}
+.casa #europa svg circle.eu27{fill:var(--text)}
+.casa #europa table{font-size:.94rem}
+.casa #europa th[colspan]{text-align:center}
+.casa #europa table tr>*:nth-last-child(2){border-left:1px solid var(--line)}
+.casa #europa table tr>*:nth-last-child(3){padding-right:.65em}
+.casa #variazioni td,.casa #variazioni th{white-space:nowrap;line-height:1.35}
+.casa #variazioni tbody th,.casa #variazioni td strong{font-weight:650}
+.casa #variazioni td strong{color:var(--accent)}
+.casa #variazioni .nota{margin:.75rem 0 .2rem;font-size:.925rem}
+.casa #variazioni .unit,.casa #europa .unit{margin-bottom:.55em}
+.casa #variazioni table{font-size:1rem}
+@media(max-width:740px){
+ .casa #europa .pair-plots{grid-template-columns:1fr}
+ .casa #europa .pair-plots>div{width:100%;max-width:460px;margin:0 auto}
+}
+@media(max-width:480px){
+ .casa #variazioni table{font-size:clamp(.8rem,3.8vw,.96rem)}
+ .casa #europa table{font-size:clamp(.755rem,3.7vw,.925rem)}
+ .casa #europa :is(td,th),.casa #variazioni :is(td,th){padding-inline:.17em}
+ .casa #europa table tr>*:nth-last-child(3){padding-right:.38em}
+ .casa #europa svg text{font-size:14px}
+ .casa #europa svg .endvalue{font-size:14.5px}
+}
