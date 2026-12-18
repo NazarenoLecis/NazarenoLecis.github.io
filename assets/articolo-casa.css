@@ -142,29 +142,10 @@ html[data-theme="light"] .casa{--accent:#a33810;--bar:#d4460c}
  .casa .viz{break-inside:avoid;print-color-adjust:exact}
  .casa .viz h4,.casa h3,.casa h2{break-after:avoid}
 }
-.casa #cities td a{color:inherit;text-decoration-color:var(--bar);display:inline-block;padding:.28em 0;white-space:nowrap;line-height:1.35}
-.casa #cities td a:hover{color:var(--accent)}
-.casa #cities th button{border:0;background:transparent;padding:.15em 0;min-height:36px;font-size:inherit;color:inherit;font-weight:700}
-.casa #cities th button:after{content:" ↕";color:var(--accent);font-size:.91em}
-.casa #cities th[aria-sort="descending"] button:after{content:" ↓"}
-.casa #cities th[aria-sort="ascending"] button:after{content:" ↑"}
-.casa #cities th button:hover{text-decoration:underline;text-underline-offset:.2em}
-.casa #cities th small{margin-top:0}
-.casa #cities tbody th{white-space:nowrap}
-.casa #cities td{padding-block:.58em .4em}
-.casa #cities td small{margin-top:0}
-.casa #cities thead th{padding-top:.12em}
-.casa #cities tbody tr:hover{background:var(--glow)}
-.casa #stipendi .switch{display:inline-flex;vertical-align:top;margin:0 .6em .7em 0}
-.casa #pay-summary{margin:0 0 .4em;font-size:1rem;color:var(--text);font-weight:600}
-.casa #stipendi #pay-summary+p{margin-block:.35em}
 .casa details.sale-facts summary{line-height:1.5}
 .casa .sale-facts td{white-space:nowrap}
 .casa .sale-facts th{overflow-wrap:normal}
 @media(max-width:560px){
- .casa #cities td,.casa #cities th{padding-inline:.16em}
- .casa #cities td small{font-size:.89em}
- .casa #cities thead th small{white-space:normal;line-height:1.24}
  .casa .sale-facts thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .casa .sale-facts tr{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;padding:.5em 0;border-bottom:1px solid var(--line);gap:.2em}
  .casa .sale-facts tbody th{grid-row:1/4;font-weight:650}
@@ -173,11 +154,67 @@ html[data-theme="light"] .casa{--accent:#a33810;--bar:#d4460c}
  .casa .sale-facts td:before{content:attr(data-caption);color:var(--muted);font-size:.9em}
 }
 @media(max-width:365px){
- .casa #cities th button{font-size:.94em}
- .casa #cities td small{font-size:.88em}
- .casa #cities{font-size:.83rem}
- .casa #cities thead th small{font-size:.83em}
- .casa #cities tbody th{font-size:.95em}
  .casa #stipendi .switch{margin-right:.08em}
  .casa .sale-facts tr{grid-template-columns:1fr 1.65fr}
 }
+/* The left figure in each pair uses earnings in the municipality. */
+.casa #stipendi .unit{font-size:.98rem;margin:.5em 0 .72em}
+.casa #stipendi .switch{margin:.5em 0 .75em}
+.casa #stipendi #pay-summary{font-size:1.04rem;line-height:1.52;margin-bottom:.3em}
+.casa #stipendi #pay-key{margin:.5em 0 1.15em}
+.casa #pay-key b{color:var(--accent)}
+.casa #cities {width:100%;font-size:clamp(.895rem,1.35vw,1.01rem);margin:.5rem 0 1rem}
+.casa #cities th,.casa #cities td{white-space:nowrap;vertical-align:middle;padding:.79em .33em;line-height:1.34}
+.casa #cities th:first-child{padding-left:0;text-align:left}
+.casa #cities td:last-child,.casa #cities th:last-child{padding-right:0}
+.casa #cities td strong{font-size:1.045em;color:var(--accent);font-weight:720}
+.casa #cities .compact{display:none}
+.casa #cities thead .head-groups th{border-block:1px solid var(--line);font-size:1.03em;padding:.6em 0 .5em;text-align:center;line-height:1.3}
+.casa #cities thead .head-groups small{font-size:.87em;display:inline;margin:0 0 0 .2em}
+.casa #cities .fields th{font-size:.94em;padding:.29em .33em}
+.casa #cities .fields th:first-child{padding-left:0}
+.casa #cities .fields th:last-child{padding-right:0}
+.casa #cities th button{font:inherit;color:inherit;background:transparent;border:0;padding:0;min-height:36px;font-weight:650;white-space:nowrap}
+.casa #cities th button::after{content:" ↕";color:var(--muted);font-size:.92em}
+.casa #cities th[aria-sort="descending"] button::after{content:" ↓";color:var(--accent)}
+.casa #cities th[aria-sort="ascending"] button::after{content:" ↑";color:var(--accent)}
+.casa #cities th button:hover{text-decoration:underline;text-underline-offset:.2em}
+.casa #cities a{white-space:nowrap;display:inline-block;color:inherit;line-height:1.35;padding:.22em 0;text-decoration-color:var(--bar)}
+.casa #cities a:hover{color:var(--accent)}
+.casa #cities tbody tr:hover{background:var(--glow)}
+.casa #cities .r-it,.casa #cities .s-it,.casa #cities .national-label{color:var(--muted)}
+@media(min-width:761px){
+ .casa #cities .head-groups th+th,.casa #cities :is(.fields,tbody tr)>:is(:nth-child(3),:nth-child(6)){border-left:1px solid var(--line)}
+ .casa #cities :is(.fields,tbody tr)>:is(:nth-child(2),:nth-child(5)){padding-right:.8em}
+ .casa #cities :is(.fields,tbody tr)>:is(:nth-child(3),:nth-child(6)){padding-left:.8em}
+}
+@media(max-width:760px){
+ .casa #cities{display:block;font-size:clamp(.86rem,3.8vw,1.05rem)}
+ .casa #cities :is(thead,tbody){display:block;width:100%}
+ .casa #cities tr{display:grid;grid-template-columns:1.43fr 1fr 1fr;grid-template-areas:"city rent sale" "pay rloc sloc" "pay rit sit";align-items:center;padding:.74em 0 .69em;row-gap:.31em;border-bottom:1px solid var(--line)}
+ .casa #cities .head-groups,.casa #cities .wide,.casa #cities .fields th:is(:nth-child(2),:nth-child(3),:nth-child(5),:nth-child(6),:nth-child(8)){display:none}
+ .casa #cities .compact{display:inline}
+ .casa #cities .fields{grid-template-areas:"city rent sale";padding:.09em 0 .6em;border-top:1px solid var(--line)}
+ .casa #cities .fields th,.casa #cities tbody td,.casa #cities tbody th{border:0;padding:0}
+ .casa #cities .fields th{font-size:1em}
+ .casa #cities .fields small.compact{display:block;line-height:1.25;margin:0;font-size:.885em}
+ .casa #cities th:first-child{grid-area:city}
+ .casa #cities tbody th{font-size:1.055em;font-weight:700}
+ .casa #cities .rent,.casa #cities .fields th:nth-child(4){grid-area:rent}
+ .casa #cities .sale,.casa #cities .fields th:nth-child(7){grid-area:sale}
+ .casa #cities .pay{grid-area:pay;text-align:left;display:grid;grid-template-rows:1fr 1fr;row-gap:.31em;align-items:center;align-self:stretch}
+ .casa #cities .pay .here{font-weight:600}
+ .casa #cities .r-local{grid-area:rloc}
+ .casa #cities .s-local{grid-area:sloc}
+ .casa #cities .r-it{grid-area:rit}
+ .casa #cities .s-it{grid-area:sit}
+ .casa #cities .rent,.casa #cities .sale{font-size:.975em;font-weight:600}
+ .casa #cities .national-label{display:block}
+}
+@media(max-width:375px){
+ .casa #cities{font-size:clamp(.80rem,3.9vw,.86rem)}
+ .casa #cities tr{grid-template-columns:1.42fr 1fr 1fr}
+ .casa #cities .pay{font-size:.955em}
+ .casa #cities .fields small.compact{font-size:.85em}
+}
+@media print{.casa #stipendi{break-inside:auto}.casa #cities tr{break-inside:avoid}.casa #cities{font-size:9pt}}

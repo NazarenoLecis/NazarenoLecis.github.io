@@ -39,388 +39,397 @@ Rapporto immobiliare;Palermo;2025;Affitto di 50 m² calcolato sul canone ordinar
 Rapporto immobiliare;Palermo;2025;Valore medio stimato delle abitazioni compravendute;euro per abitazione;132800;Agenzia delle Entrate e ABI, tabella 39
 Rapporto immobiliare;Palermo;2025;Superficie media delle abitazioni compravendute;m²;107,8;Agenzia delle Entrate e ABI, tabella 38
 Rapporto immobiliare;Palermo;2025;Rata iniziale media dei mutui;euro al mese;628;Agenzia delle Entrate e ABI, tabella 44
-Stipendi;Italia;2025;Retribuzione netta annua, single senza figli, lordo al 100% della media;euro;27787,67;Eurostat earn_nt_net, P1_NCH_AW100
-Stipendi;Italia;2025;Retribuzione netta annua, single senza figli, lordo al 67% della media;euro;21901,01;Eurostat earn_nt_net, P1_NCH_AW67
-Capoluoghi;Milano;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;11,7;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Milano;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;3462,5;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Milano;2025-S2;Affitto di riferimento, 50 m²;euro al mese;585,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Milano;2025-S2;Prezzo di riferimento, 50 m²;euro;173125,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Milano;2025-S2;Affitto di 50 m² sul netto, lordo al 100% della media;% dello stipendio netto;25,263;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Milano;2025-S2;Prezzo di 50 m² sul netto, lordo al 100% della media;annualità nette;6,23028;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Milano;2025-S2;Affitto di 50 m² sul netto, lordo al 67% della media;% dello stipendio netto;32,05332;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Milano;2025-S2;Prezzo di 50 m² sul netto, lordo al 67% della media;annualità nette;7,90489;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Milano;2025-S2;Affitto di riferimento, 80 m²;euro al mese;936,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Milano;2025-S2;Prezzo di riferimento, 80 m²;euro;277000,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Milano;2025-S2;Affitto di 80 m² sul netto, lordo al 100% della media;% dello stipendio netto;40,42081;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Milano;2025-S2;Prezzo di 80 m² sul netto, lordo al 100% della media;annualità nette;9,96845;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Milano;2025-S2;Affitto di 80 m² sul netto, lordo al 67% della media;% dello stipendio netto;51,28531;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Milano;2025-S2;Prezzo di 80 m² sul netto, lordo al 67% della media;annualità nette;12,64782;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Roma;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;11,2625;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Roma;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;2587,5;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Roma;2025-S2;Affitto di riferimento, 50 m²;euro al mese;563,125;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Roma;2025-S2;Prezzo di riferimento, 50 m²;euro;129375,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Roma;2025-S2;Affitto di 50 m² sul netto, lordo al 100% della media;% dello stipendio netto;24,31834;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Roma;2025-S2;Prezzo di 50 m² sul netto, lordo al 100% della media;annualità nette;4,65584;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Roma;2025-S2;Affitto di 50 m² sul netto, lordo al 67% della media;% dello stipendio netto;30,85474;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Roma;2025-S2;Prezzo di 50 m² sul netto, lordo al 67% della media;annualità nette;5,90726;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Roma;2025-S2;Affitto di riferimento, 80 m²;euro al mese;901,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Roma;2025-S2;Prezzo di riferimento, 80 m²;euro;207000,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Roma;2025-S2;Affitto di 80 m² sul netto, lordo al 100% della media;% dello stipendio netto;38,90934;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Roma;2025-S2;Prezzo di 80 m² sul netto, lordo al 100% della media;annualità nette;7,44935;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Roma;2025-S2;Affitto di 80 m² sul netto, lordo al 67% della media;% dello stipendio netto;49,36759;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Roma;2025-S2;Prezzo di 80 m² sul netto, lordo al 67% della media;annualità nette;9,45162;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Bologna;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;11,1375;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Bologna;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;2700,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Bologna;2025-S2;Affitto di riferimento, 50 m²;euro al mese;556,875;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Bologna;2025-S2;Prezzo di riferimento, 50 m²;euro;135000,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Bologna;2025-S2;Affitto di 50 m² sul netto, lordo al 100% della media;% dello stipendio netto;24,04844;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Bologna;2025-S2;Prezzo di 50 m² sul netto, lordo al 100% della media;annualità nette;4,85827;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Bologna;2025-S2;Affitto di 50 m² sul netto, lordo al 67% della media;% dello stipendio netto;30,51229;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Bologna;2025-S2;Prezzo di 50 m² sul netto, lordo al 67% della media;annualità nette;6,1641;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Bologna;2025-S2;Affitto di riferimento, 80 m²;euro al mese;891,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Bologna;2025-S2;Prezzo di riferimento, 80 m²;euro;216000,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Bologna;2025-S2;Affitto di 80 m² sul netto, lordo al 100% della media;% dello stipendio netto;38,4775;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Bologna;2025-S2;Prezzo di 80 m² sul netto, lordo al 100% della media;annualità nette;7,77323;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Bologna;2025-S2;Affitto di 80 m² sul netto, lordo al 67% della media;% dello stipendio netto;48,81967;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Bologna;2025-S2;Prezzo di 80 m² sul netto, lordo al 67% della media;annualità nette;9,86256;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Redditi da lavoro;Italia;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;585525374512;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Italia;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;24144620;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Italia;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;24250,759569;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;L’Aquila;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;737405258;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;L’Aquila;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;30700;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;L’Aquila;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;24019,715244;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Potenza;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;597034762;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Potenza;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;25114;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Potenza;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;23772,985665;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Catanzaro;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;639448897;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Catanzaro;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;29379;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Catanzaro;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;21765,509275;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Napoli;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;6334318498;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Napoli;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;285789;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Napoli;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;22164,318774;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Bologna;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;5283318030;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Bologna;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;182587;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Bologna;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;28935,893738;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Trieste;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;2356444756;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Trieste;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;89898;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Trieste;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;26212,426928;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Roma;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;33973021048;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Roma;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;1152004;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Roma;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;29490,367263;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Genova;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;6661883835;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Genova;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;268612;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Genova;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;24801,140064;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Milano;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;24315941943;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Milano;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;627248;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Milano;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;38766,073296;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Ancona;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;1072980493;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Ancona;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;45086;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Ancona;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;23798,529322;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Campobasso;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;416469515;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Campobasso;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;18425;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Campobasso;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;22603,501493;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Torino;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;9930007682;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Torino;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;359767;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Torino;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;27601,218794;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Bari;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;2892833055;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Bari;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;121856;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Bari;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;23739,767061;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Cagliari;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;1458386296;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Cagliari;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;55837;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Cagliari;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;26118,636316;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Palermo;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;4412412702;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Palermo;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;203552;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Palermo;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;21677,078594;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Firenze;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;4305562350;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Firenze;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;158000;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Firenze;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;27250,39462;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Trento;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;1517319649;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Trento;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;57721;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Trento;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;26287,133781;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Perugia;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;1677655875;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Perugia;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;70060;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Perugia;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;23945,987368;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Aosta;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;364915063;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Aosta;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;14898;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Aosta;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;24494,231642;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Venezia;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;2739097098;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Venezia;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;111775;MEF, dichiarazioni 2025, variabili IRPEF comunali
+Redditi da lavoro;Venezia;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;24505,453796;MEF, dichiarazioni 2025, variabili IRPEF comunali
 Capoluoghi;Venezia;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;10,625;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Venezia;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;2125,0;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Venezia;2025-S2;Affitto di riferimento, 50 m²;euro al mese;531,25;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Venezia;2025-S2;Prezzo di riferimento, 50 m²;euro;106250,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Venezia;2025-S2;Affitto di 50 m² sul netto, lordo al 100% della media;% dello stipendio netto;22,94183;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Venezia;2025-S2;Prezzo di 50 m² sul netto, lordo al 100% della media;annualità nette;3,82364;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Venezia;2025-S2;Affitto di 50 m² sul netto, lordo al 67% della media;% dello stipendio netto;29,10825;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Venezia;2025-S2;Prezzo di 50 m² sul netto, lordo al 67% della media;annualità nette;4,85137;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Capoluoghi;Venezia;2025-S2 / 2024;Affitto di 50 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;26,014617;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Venezia;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;4,33577;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Venezia;2025-S2 / 2024;Affitto di 50 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;26,287836;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Venezia;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;4,381306;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
 Capoluoghi;Venezia;2025-S2;Affitto di riferimento, 80 m²;euro al mese;850,0;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Venezia;2025-S2;Prezzo di riferimento, 80 m²;euro;170000,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Venezia;2025-S2;Affitto di 80 m² sul netto, lordo al 100% della media;% dello stipendio netto;36,70693;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Venezia;2025-S2;Prezzo di 80 m² sul netto, lordo al 100% della media;annualità nette;6,11782;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Venezia;2025-S2;Affitto di 80 m² sul netto, lordo al 67% della media;% dello stipendio netto;46,57319;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Venezia;2025-S2;Prezzo di 80 m² sul netto, lordo al 67% della media;annualità nette;7,7622;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Capoluoghi;Venezia;2025-S2 / 2024;Affitto di 80 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;41,623388;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Venezia;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;6,937231;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Venezia;2025-S2 / 2024;Affitto di 80 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;42,060538;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Venezia;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;7,01009;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Bologna;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;11,1375;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Bologna;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;2700,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Bologna;2025-S2;Affitto di riferimento, 50 m²;euro al mese;556,875;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Bologna;2025-S2;Prezzo di riferimento, 50 m²;euro;135000,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Bologna;2025-S2 / 2024;Affitto di 50 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;23,094154;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Bologna;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;4,665486;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Bologna;2025-S2 / 2024;Affitto di 50 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;27,555838;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Bologna;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;5,566836;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Bologna;2025-S2;Affitto di riferimento, 80 m²;euro al mese;891,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Bologna;2025-S2;Prezzo di riferimento, 80 m²;euro;216000,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Bologna;2025-S2 / 2024;Affitto di 80 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;36,950647;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Bologna;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;7,464777;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Bologna;2025-S2 / 2024;Affitto di 80 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;44,089341;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Bologna;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;8,906938;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Roma;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;11,2625;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Roma;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;2587,5;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Roma;2025-S2;Affitto di riferimento, 50 m²;euro al mese;563,125;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Roma;2025-S2;Prezzo di riferimento, 50 m²;euro;129375,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Roma;2025-S2 / 2024;Affitto di 50 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;22,914262;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Roma;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;4,387026;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Roma;2025-S2 / 2024;Affitto di 50 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;27,865107;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Roma;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;5,334884;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Roma;2025-S2;Affitto di riferimento, 80 m²;euro al mese;901,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Roma;2025-S2;Prezzo di riferimento, 80 m²;euro;207000,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Roma;2025-S2 / 2024;Affitto di 80 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;36,662819;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Roma;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;7,019241;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Roma;2025-S2 / 2024;Affitto di 80 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;44,584171;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Roma;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;8,535815;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
 Capoluoghi;Firenze;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;9,0;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Firenze;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;2575,0;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Firenze;2025-S2;Affitto di riferimento, 50 m²;euro al mese;450,0;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Firenze;2025-S2;Prezzo di riferimento, 50 m²;euro;128750,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Firenze;2025-S2;Affitto di 50 m² sul netto, lordo al 100% della media;% dello stipendio netto;19,43308;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Firenze;2025-S2;Prezzo di 50 m² sul netto, lordo al 100% della media;annualità nette;4,63335;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Firenze;2025-S2;Affitto di 50 m² sul netto, lordo al 67% della media;% dello stipendio netto;24,6564;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Firenze;2025-S2;Prezzo di 50 m² sul netto, lordo al 67% della media;annualità nette;5,87872;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Capoluoghi;Firenze;2025-S2 / 2024;Affitto di 50 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;19,816227;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Firenze;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;4,724702;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Firenze;2025-S2 / 2024;Affitto di 50 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;22,267344;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Firenze;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;5,309112;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
 Capoluoghi;Firenze;2025-S2;Affitto di riferimento, 80 m²;euro al mese;720,0;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Firenze;2025-S2;Prezzo di riferimento, 80 m²;euro;206000,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Firenze;2025-S2;Affitto di 80 m² sul netto, lordo al 100% della media;% dello stipendio netto;31,09293;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Firenze;2025-S2;Prezzo di 80 m² sul netto, lordo al 100% della media;annualità nette;7,41336;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Firenze;2025-S2;Affitto di 80 m² sul netto, lordo al 67% della media;% dello stipendio netto;39,45024;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Firenze;2025-S2;Prezzo di 80 m² sul netto, lordo al 67% della media;annualità nette;9,40596;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Trento;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;7,5;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Trento;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;2400,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Trento;2025-S2;Affitto di riferimento, 50 m²;euro al mese;375,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Trento;2025-S2;Prezzo di riferimento, 50 m²;euro;120000,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Trento;2025-S2;Affitto di 50 m² sul netto, lordo al 100% della media;% dello stipendio netto;16,19423;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Trento;2025-S2;Prezzo di 50 m² sul netto, lordo al 100% della media;annualità nette;4,31846;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Trento;2025-S2;Affitto di 50 m² sul netto, lordo al 67% della media;% dello stipendio netto;20,547;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Trento;2025-S2;Prezzo di 50 m² sul netto, lordo al 67% della media;annualità nette;5,4792;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Trento;2025-S2;Affitto di riferimento, 80 m²;euro al mese;600,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Trento;2025-S2;Prezzo di riferimento, 80 m²;euro;192000,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Trento;2025-S2;Affitto di 80 m² sul netto, lordo al 100% della media;% dello stipendio netto;25,91077;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Trento;2025-S2;Prezzo di 80 m² sul netto, lordo al 100% della media;annualità nette;6,90954;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Trento;2025-S2;Affitto di 80 m² sul netto, lordo al 67% della media;% dello stipendio netto;32,8752;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Trento;2025-S2;Prezzo di 80 m² sul netto, lordo al 67% della media;annualità nette;8,76672;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Capoluoghi;Firenze;2025-S2 / 2024;Affitto di 80 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;31,705963;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Firenze;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;7,559524;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Firenze;2025-S2 / 2024;Affitto di 80 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;35,62775;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Firenze;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;8,494579;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
 Capoluoghi;Aosta;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;7,4875;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Aosta;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;1650,0;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Aosta;2025-S2;Affitto di riferimento, 50 m²;euro al mese;374,375;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Aosta;2025-S2;Prezzo di riferimento, 50 m²;euro;82500,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Aosta;2025-S2;Affitto di 50 m² sul netto, lordo al 100% della media;% dello stipendio netto;16,16724;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Aosta;2025-S2;Prezzo di 50 m² sul netto, lordo al 100% della media;annualità nette;2,96894;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Aosta;2025-S2;Affitto di 50 m² sul netto, lordo al 67% della media;% dello stipendio netto;20,51275;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Aosta;2025-S2;Prezzo di 50 m² sul netto, lordo al 67% della media;annualità nette;3,76695;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Capoluoghi;Aosta;2025-S2 / 2024;Affitto di 50 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;18,341053;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Aosta;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;3,36814;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Aosta;2025-S2 / 2024;Affitto di 50 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;18,525193;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Aosta;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;3,401955;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
 Capoluoghi;Aosta;2025-S2;Affitto di riferimento, 80 m²;euro al mese;599,0;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Aosta;2025-S2;Prezzo di riferimento, 80 m²;euro;132000,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Aosta;2025-S2;Affitto di 80 m² sul netto, lordo al 100% della media;% dello stipendio netto;25,86759;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Aosta;2025-S2;Prezzo di 80 m² sul netto, lordo al 100% della media;annualità nette;4,75031;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Aosta;2025-S2;Affitto di 80 m² sul netto, lordo al 67% della media;% dello stipendio netto;32,8204;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Aosta;2025-S2;Prezzo di 80 m² sul netto, lordo al 67% della media;annualità nette;6,02712;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Cagliari;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;7,2;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Cagliari;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;1875,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Cagliari;2025-S2;Affitto di riferimento, 50 m²;euro al mese;360,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Cagliari;2025-S2;Prezzo di riferimento, 50 m²;euro;93750,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Cagliari;2025-S2;Affitto di 50 m² sul netto, lordo al 100% della media;% dello stipendio netto;15,54646;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Cagliari;2025-S2;Prezzo di 50 m² sul netto, lordo al 100% della media;annualità nette;3,3738;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Cagliari;2025-S2;Affitto di 50 m² sul netto, lordo al 67% della media;% dello stipendio netto;19,72512;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Cagliari;2025-S2;Prezzo di 50 m² sul netto, lordo al 67% della media;annualità nette;4,28062;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Cagliari;2025-S2;Affitto di riferimento, 80 m²;euro al mese;576,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Cagliari;2025-S2;Prezzo di riferimento, 80 m²;euro;150000,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Cagliari;2025-S2;Affitto di 80 m² sul netto, lordo al 100% della media;% dello stipendio netto;24,87434;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Cagliari;2025-S2;Prezzo di 80 m² sul netto, lordo al 100% della media;annualità nette;5,39808;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Cagliari;2025-S2;Affitto di 80 m² sul netto, lordo al 67% della media;% dello stipendio netto;31,56019;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Cagliari;2025-S2;Prezzo di 80 m² sul netto, lordo al 67% della media;annualità nette;6,849;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Torino;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;7,175;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Torino;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;1812,5;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Torino;2025-S2;Affitto di riferimento, 50 m²;euro al mese;358,75;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Torino;2025-S2;Prezzo di riferimento, 50 m²;euro;90625,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Torino;2025-S2;Affitto di 50 m² sul netto, lordo al 100% della media;% dello stipendio netto;15,49248;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Torino;2025-S2;Prezzo di 50 m² sul netto, lordo al 100% della media;annualità nette;3,26134;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Torino;2025-S2;Affitto di 50 m² sul netto, lordo al 67% della media;% dello stipendio netto;19,65663;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Torino;2025-S2;Prezzo di 50 m² sul netto, lordo al 67% della media;annualità nette;4,13794;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Torino;2025-S2;Affitto di riferimento, 80 m²;euro al mese;574,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Torino;2025-S2;Prezzo di riferimento, 80 m²;euro;145000,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Torino;2025-S2;Affitto di 80 m² sul netto, lordo al 100% della media;% dello stipendio netto;24,78797;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Torino;2025-S2;Prezzo di 80 m² sul netto, lordo al 100% della media;annualità nette;5,21814;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Torino;2025-S2;Affitto di 80 m² sul netto, lordo al 67% della media;% dello stipendio netto;31,4506;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Torino;2025-S2;Prezzo di 80 m² sul netto, lordo al 67% della media;annualità nette;6,6207;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Trieste;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;6,925;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Trieste;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;1787,5;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Trieste;2025-S2;Affitto di riferimento, 50 m²;euro al mese;346,25;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Trieste;2025-S2;Prezzo di riferimento, 50 m²;euro;89375,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Trieste;2025-S2;Affitto di 50 m² sul netto, lordo al 100% della media;% dello stipendio netto;14,95268;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Trieste;2025-S2;Prezzo di 50 m² sul netto, lordo al 100% della media;annualità nette;3,21635;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Trieste;2025-S2;Affitto di 50 m² sul netto, lordo al 67% della media;% dello stipendio netto;18,97173;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Trieste;2025-S2;Prezzo di 50 m² sul netto, lordo al 67% della media;annualità nette;4,08086;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Trieste;2025-S2;Affitto di riferimento, 80 m²;euro al mese;554,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Trieste;2025-S2;Prezzo di riferimento, 80 m²;euro;143000,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Trieste;2025-S2;Affitto di 80 m² sul netto, lordo al 100% della media;% dello stipendio netto;23,92428;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Trieste;2025-S2;Prezzo di 80 m² sul netto, lordo al 100% della media;annualità nette;5,14617;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Trieste;2025-S2;Affitto di 80 m² sul netto, lordo al 67% della media;% dello stipendio netto;30,35476;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Trieste;2025-S2;Prezzo di 80 m² sul netto, lordo al 67% della media;annualità nette;6,52938;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Genova;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;6,525;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Genova;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;1330,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Genova;2025-S2;Affitto di riferimento, 50 m²;euro al mese;326,25;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Genova;2025-S2;Prezzo di riferimento, 50 m²;euro;66500,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Genova;2025-S2;Affitto di 50 m² sul netto, lordo al 100% della media;% dello stipendio netto;14,08898;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Genova;2025-S2;Prezzo di 50 m² sul netto, lordo al 100% della media;annualità nette;2,39315;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Genova;2025-S2;Affitto di 50 m² sul netto, lordo al 67% della media;% dello stipendio netto;17,87589;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Genova;2025-S2;Prezzo di 50 m² sul netto, lordo al 67% della media;annualità nette;3,03639;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Genova;2025-S2;Affitto di riferimento, 80 m²;euro al mese;522,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Genova;2025-S2;Prezzo di riferimento, 80 m²;euro;106400,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Genova;2025-S2;Affitto di 80 m² sul netto, lordo al 100% della media;% dello stipendio netto;22,54237;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Genova;2025-S2;Prezzo di 80 m² sul netto, lordo al 100% della media;annualità nette;3,82904;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Genova;2025-S2;Affitto di 80 m² sul netto, lordo al 67% della media;% dello stipendio netto;28,60142;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Genova;2025-S2;Prezzo di 80 m² sul netto, lordo al 67% della media;annualità nette;4,85822;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Capoluoghi;Aosta;2025-S2 / 2024;Affitto di 80 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;29,345685;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Aosta;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;5,389024;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Aosta;2025-S2 / 2024;Affitto di 80 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;29,640309;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Aosta;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;5,443128;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Milano;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;11,7;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Milano;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;3462,5;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Milano;2025-S2;Affitto di riferimento, 50 m²;euro al mese;585,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Milano;2025-S2;Prezzo di riferimento, 50 m²;euro;173125,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Milano;2025-S2 / 2024;Affitto di 50 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;18,108618;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Milano;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;4,46589;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Milano;2025-S2 / 2024;Affitto di 50 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;28,947547;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Milano;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;7,138952;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Milano;2025-S2;Affitto di riferimento, 80 m²;euro al mese;936,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Milano;2025-S2;Prezzo di riferimento, 80 m²;euro;277000,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Milano;2025-S2 / 2024;Affitto di 80 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;28,973788;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Milano;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;7,145423;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Milano;2025-S2 / 2024;Affitto di 80 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;46,316075;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Milano;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;11,422323;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Trento;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;7,5;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Trento;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;2400,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Trento;2025-S2;Affitto di riferimento, 50 m²;euro al mese;375,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Trento;2025-S2;Prezzo di riferimento, 50 m²;euro;120000,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Trento;2025-S2 / 2024;Affitto di 50 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;17,118641;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Trento;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;4,564971;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Trento;2025-S2 / 2024;Affitto di 50 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;18,55612;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Trento;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;4,948299;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Trento;2025-S2;Affitto di riferimento, 80 m²;euro al mese;600,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Trento;2025-S2;Prezzo di riferimento, 80 m²;euro;192000,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Trento;2025-S2 / 2024;Affitto di 80 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;27,389825;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Trento;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;7,303953;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Trento;2025-S2 / 2024;Affitto di 80 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;29,689792;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Trento;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;7,917278;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
 Capoluoghi;Napoli;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;6,275;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Napoli;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;1750,0;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Napoli;2025-S2;Affitto di riferimento, 50 m²;euro al mese;313,75;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Napoli;2025-S2;Prezzo di riferimento, 50 m²;euro;87500,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Napoli;2025-S2;Affitto di 50 m² sul netto, lordo al 100% della media;% dello stipendio netto;13,54917;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Napoli;2025-S2;Prezzo di 50 m² sul netto, lordo al 100% della media;annualità nette;3,14888;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Napoli;2025-S2;Affitto di 50 m² sul netto, lordo al 67% della media;% dello stipendio netto;17,19099;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Napoli;2025-S2;Prezzo di 50 m² sul netto, lordo al 67% della media;annualità nette;3,99525;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Capoluoghi;Napoli;2025-S2 / 2024;Affitto di 50 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;16,986762;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Napoli;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;3,947787;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Napoli;2025-S2 / 2024;Affitto di 50 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;15,525287;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Napoli;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;3,608134;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
 Capoluoghi;Napoli;2025-S2;Affitto di riferimento, 80 m²;euro al mese;502,0;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Napoli;2025-S2;Prezzo di riferimento, 80 m²;euro;140000,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Napoli;2025-S2;Affitto di 80 m² sul netto, lordo al 100% della media;% dello stipendio netto;21,67868;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Napoli;2025-S2;Prezzo di 80 m² sul netto, lordo al 100% della media;annualità nette;5,03821;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Napoli;2025-S2;Affitto di 80 m² sul netto, lordo al 67% della media;% dello stipendio netto;27,50558;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Napoli;2025-S2;Prezzo di 80 m² sul netto, lordo al 67% della media;annualità nette;6,3924;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Capoluoghi;Napoli;2025-S2 / 2024;Affitto di 80 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;27,178819;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Napoli;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;6,316459;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Napoli;2025-S2 / 2024;Affitto di 80 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;24,840459;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Napoli;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;5,773015;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Cagliari;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;7,2;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Cagliari;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;1875,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Cagliari;2025-S2;Affitto di riferimento, 50 m²;euro al mese;360,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Cagliari;2025-S2;Prezzo di riferimento, 50 m²;euro;93750,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Cagliari;2025-S2 / 2024;Affitto di 50 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;16,539914;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Cagliari;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;3,589391;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Cagliari;2025-S2 / 2024;Affitto di 50 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;17,813875;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Cagliari;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;3,865858;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Cagliari;2025-S2;Affitto di riferimento, 80 m²;euro al mese;576,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Cagliari;2025-S2;Prezzo di riferimento, 80 m²;euro;150000,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Cagliari;2025-S2 / 2024;Affitto di 80 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;26,463862;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Cagliari;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;5,743026;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Cagliari;2025-S2 / 2024;Affitto di 80 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;28,5022;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Cagliari;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;6,185373;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Trieste;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;6,925;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Trieste;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;1787,5;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Trieste;2025-S2;Affitto di riferimento, 50 m²;euro al mese;346,25;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Trieste;2025-S2;Prezzo di riferimento, 50 m²;euro;89375,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Trieste;2025-S2 / 2024;Affitto di 50 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;15,85126;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Trieste;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;3,409642;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Trieste;2025-S2 / 2024;Affitto di 50 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;17,133484;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Trieste;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;3,685452;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Trieste;2025-S2;Affitto di riferimento, 80 m²;euro al mese;554,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Trieste;2025-S2;Prezzo di riferimento, 80 m²;euro;143000,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Trieste;2025-S2 / 2024;Affitto di 80 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;25,362016;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Trieste;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;5,455428;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Trieste;2025-S2 / 2024;Affitto di 80 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;27,413574;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Trieste;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;5,896723;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Genova;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;6,525;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Genova;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;1330,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Genova;2025-S2;Affitto di riferimento, 50 m²;euro al mese;326,25;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Genova;2025-S2;Prezzo di riferimento, 50 m²;euro;66500,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Genova;2025-S2 / 2024;Affitto di 50 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;15,785565;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Genova;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;2,681328;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Genova;2025-S2 / 2024;Affitto di 50 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;16,143824;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Genova;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;2,742182;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Genova;2025-S2;Affitto di riferimento, 80 m²;euro al mese;522,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Genova;2025-S2;Prezzo di riferimento, 80 m²;euro;106400,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Genova;2025-S2 / 2024;Affitto di 80 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;25,256903;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Genova;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;4,290125;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Genova;2025-S2 / 2024;Affitto di 80 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;25,830119;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Genova;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;4,387491;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Torino;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;7,175;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Torino;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;1812,5;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Torino;2025-S2;Affitto di riferimento, 50 m²;euro al mese;358,75;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Torino;2025-S2;Prezzo di riferimento, 50 m²;euro;90625,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Torino;2025-S2 / 2024;Affitto di 50 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;15,597137;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Torino;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;3,28337;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Torino;2025-S2 / 2024;Affitto di 50 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;17,752021;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Torino;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;3,736996;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Torino;2025-S2;Affitto di riferimento, 80 m²;euro al mese;574,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Torino;2025-S2;Prezzo di riferimento, 80 m²;euro;145000,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Torino;2025-S2 / 2024;Affitto di 80 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;24,95542;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Torino;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;5,253391;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Torino;2025-S2 / 2024;Affitto di 80 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;28,403234;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Torino;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;5,979194;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
 Capoluoghi;Ancona;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;5,85;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Ancona;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;1040,0;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Ancona;2025-S2;Affitto di riferimento, 50 m²;euro al mese;292,5;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Ancona;2025-S2;Prezzo di riferimento, 50 m²;euro;52000,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Ancona;2025-S2;Affitto di 50 m² sul netto, lordo al 100% della media;% dello stipendio netto;12,6315;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Ancona;2025-S2;Prezzo di 50 m² sul netto, lordo al 100% della media;annualità nette;1,87133;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Ancona;2025-S2;Affitto di 50 m² sul netto, lordo al 67% della media;% dello stipendio netto;16,02666;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Ancona;2025-S2;Prezzo di 50 m² sul netto, lordo al 67% della media;annualità nette;2,37432;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Capoluoghi;Ancona;2025-S2 / 2024;Affitto di 50 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;14,748811;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Ancona;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;2,185009;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Ancona;2025-S2 / 2024;Affitto di 50 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;14,473773;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Ancona;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;2,144263;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
 Capoluoghi;Ancona;2025-S2;Affitto di riferimento, 80 m²;euro al mese;468,0;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Ancona;2025-S2;Prezzo di riferimento, 80 m²;euro;83200,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Ancona;2025-S2;Affitto di 80 m² sul netto, lordo al 100% della media;% dello stipendio netto;20,2104;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Ancona;2025-S2;Prezzo di 80 m² sul netto, lordo al 100% della media;annualità nette;2,99413;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Ancona;2025-S2;Affitto di 80 m² sul netto, lordo al 67% della media;% dello stipendio netto;25,64265;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Ancona;2025-S2;Prezzo di 80 m² sul netto, lordo al 67% della media;annualità nette;3,79891;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Capoluoghi;Ancona;2025-S2 / 2024;Affitto di 80 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;23,598097;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Ancona;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;3,496014;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Ancona;2025-S2 / 2024;Affitto di 80 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;23,158038;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Ancona;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;3,43082;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
 Capoluoghi;Bari;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;5,75;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Bari;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;1525,0;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Bari;2025-S2;Affitto di riferimento, 50 m²;euro al mese;287,5;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Bari;2025-S2;Prezzo di riferimento, 50 m²;euro;76250,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Bari;2025-S2;Affitto di 50 m² sul netto, lordo al 100% della media;% dello stipendio netto;12,41558;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Bari;2025-S2;Prezzo di 50 m² sul netto, lordo al 100% della media;annualità nette;2,74402;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Bari;2025-S2;Affitto di 50 m² sul netto, lordo al 67% della media;% dello stipendio netto;15,7527;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Bari;2025-S2;Prezzo di 50 m² sul netto, lordo al 67% della media;annualità nette;3,48157;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Capoluoghi;Bari;2025-S2 / 2024;Affitto di 50 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;14,532577;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Bari;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;3,21191;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Bari;2025-S2 / 2024;Affitto di 50 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;14,226359;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Bari;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;3,144231;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
 Capoluoghi;Bari;2025-S2;Affitto di riferimento, 80 m²;euro al mese;460,0;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Bari;2025-S2;Prezzo di riferimento, 80 m²;euro;122000,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Bari;2025-S2;Affitto di 80 m² sul netto, lordo al 100% della media;% dello stipendio netto;19,86493;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Bari;2025-S2;Prezzo di 80 m² sul netto, lordo al 100% della media;annualità nette;4,39044;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Bari;2025-S2;Affitto di 80 m² sul netto, lordo al 67% della media;% dello stipendio netto;25,20432;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Bari;2025-S2;Prezzo di 80 m² sul netto, lordo al 67% della media;annualità nette;5,57052;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Capoluoghi;Bari;2025-S2 / 2024;Affitto di 80 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;23,252124;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Bari;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;5,139056;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Bari;2025-S2 / 2024;Affitto di 80 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;22,762174;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Bari;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;5,03077;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
 Capoluoghi;Campobasso;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;4,625;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Campobasso;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;826,25;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Campobasso;2025-S2;Affitto di riferimento, 50 m²;euro al mese;231,25;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Campobasso;2025-S2;Prezzo di riferimento, 50 m²;euro;41312,5;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Campobasso;2025-S2;Affitto di 50 m² sul netto, lordo al 100% della media;% dello stipendio netto;9,98644;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Campobasso;2025-S2;Prezzo di 50 m² sul netto, lordo al 100% della media;annualità nette;1,48672;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Campobasso;2025-S2;Affitto di 50 m² sul netto, lordo al 67% della media;% dello stipendio netto;12,67065;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Campobasso;2025-S2;Prezzo di 50 m² sul netto, lordo al 67% della media;annualità nette;1,88633;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Capoluoghi;Campobasso;2025-S2 / 2024;Affitto di 50 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;12,276859;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Campobasso;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;1,827704;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Campobasso;2025-S2 / 2024;Affitto di 50 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;11,442941;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Campobasso;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;1,703555;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
 Capoluoghi;Campobasso;2025-S2;Affitto di riferimento, 80 m²;euro al mese;370,0;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Campobasso;2025-S2;Prezzo di riferimento, 80 m²;euro;66100,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Campobasso;2025-S2;Affitto di 80 m² sul netto, lordo al 100% della media;% dello stipendio netto;15,97831;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Campobasso;2025-S2;Prezzo di 80 m² sul netto, lordo al 100% della media;annualità nette;2,37875;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Campobasso;2025-S2;Affitto di 80 m² sul netto, lordo al 67% della media;% dello stipendio netto;20,27304;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Campobasso;2025-S2;Prezzo di 80 m² sul netto, lordo al 67% della media;annualità nette;3,01813;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Capoluoghi;Campobasso;2025-S2 / 2024;Affitto di 80 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;19,642974;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Campobasso;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;2,924326;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Campobasso;2025-S2 / 2024;Affitto di 80 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;18,308705;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Campobasso;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;2,725688;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
 Capoluoghi;Catanzaro;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;4,35;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Catanzaro;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;995,0;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Catanzaro;2025-S2;Affitto di riferimento, 50 m²;euro al mese;217,5;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Catanzaro;2025-S2;Prezzo di riferimento, 50 m²;euro;49750,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Catanzaro;2025-S2;Affitto di 50 m² sul netto, lordo al 100% della media;% dello stipendio netto;9,39266;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Catanzaro;2025-S2;Prezzo di 50 m² sul netto, lordo al 100% della media;annualità nette;1,79036;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Catanzaro;2025-S2;Affitto di 50 m² sul netto, lordo al 67% della media;% dello stipendio netto;11,91726;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Catanzaro;2025-S2;Prezzo di 50 m² sul netto, lordo al 67% della media;annualità nette;2,27158;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Capoluoghi;Catanzaro;2025-S2 / 2024;Affitto di 50 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;11,991449;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Catanzaro;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;2,285726;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Catanzaro;2025-S2 / 2024;Affitto di 50 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;10,762549;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Catanzaro;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;2,051482;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
 Capoluoghi;Catanzaro;2025-S2;Affitto di riferimento, 80 m²;euro al mese;348,0;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Catanzaro;2025-S2;Prezzo di riferimento, 80 m²;euro;79600,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Catanzaro;2025-S2;Affitto di 80 m² sul netto, lordo al 100% della media;% dello stipendio netto;15,02825;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Catanzaro;2025-S2;Prezzo di 80 m² sul netto, lordo al 100% della media;annualità nette;2,86458;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Catanzaro;2025-S2;Affitto di 80 m² sul netto, lordo al 67% della media;% dello stipendio netto;19,06761;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Catanzaro;2025-S2;Prezzo di 80 m² sul netto, lordo al 67% della media;annualità nette;3,63454;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Perugia;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;3,9;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Perugia;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;940,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Perugia;2025-S2;Affitto di riferimento, 50 m²;euro al mese;195,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Perugia;2025-S2;Prezzo di riferimento, 50 m²;euro;47000,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Perugia;2025-S2;Affitto di 50 m² sul netto, lordo al 100% della media;% dello stipendio netto;8,421;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Perugia;2025-S2;Prezzo di 50 m² sul netto, lordo al 100% della media;annualità nette;1,6914;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Perugia;2025-S2;Affitto di 50 m² sul netto, lordo al 67% della media;% dello stipendio netto;10,68444;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Perugia;2025-S2;Prezzo di 50 m² sul netto, lordo al 67% della media;annualità nette;2,14602;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Perugia;2025-S2;Affitto di riferimento, 80 m²;euro al mese;312,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Perugia;2025-S2;Prezzo di riferimento, 80 m²;euro;75200,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Perugia;2025-S2;Affitto di 80 m² sul netto, lordo al 100% della media;% dello stipendio netto;13,4736;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Perugia;2025-S2;Prezzo di 80 m² sul netto, lordo al 100% della media;annualità nette;2,70624;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Perugia;2025-S2;Affitto di 80 m² sul netto, lordo al 67% della media;% dello stipendio netto;17,0951;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Perugia;2025-S2;Prezzo di 80 m² sul netto, lordo al 67% della media;annualità nette;3,43363;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Capoluoghi;Catanzaro;2025-S2 / 2024;Affitto di 80 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;19,186319;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Catanzaro;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;3,657162;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Catanzaro;2025-S2 / 2024;Affitto di 80 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;17,220079;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Catanzaro;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;3,282371;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
 Capoluoghi;Palermo;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;3,8875;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Palermo;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;1137,5;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Palermo;2025-S2;Affitto di riferimento, 50 m²;euro al mese;194,375;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Palermo;2025-S2;Prezzo di riferimento, 50 m²;euro;56875,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Palermo;2025-S2;Affitto di 50 m² sul netto, lordo al 100% della media;% dello stipendio netto;8,39401;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Palermo;2025-S2;Prezzo di 50 m² sul netto, lordo al 100% della media;annualità nette;2,04677;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Palermo;2025-S2;Affitto di 50 m² sul netto, lordo al 67% della media;% dello stipendio netto;10,65019;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Palermo;2025-S2;Prezzo di 50 m² sul netto, lordo al 67% della media;annualità nette;2,59691;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Capoluoghi;Palermo;2025-S2 / 2024;Affitto di 50 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;10,760214;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Palermo;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;2,623739;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Palermo;2025-S2 / 2024;Affitto di 50 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;9,618255;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Palermo;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;2,345287;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
 Capoluoghi;Palermo;2025-S2;Affitto di riferimento, 80 m²;euro al mese;311,0;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Palermo;2025-S2;Prezzo di riferimento, 80 m²;euro;91000,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Palermo;2025-S2;Affitto di 80 m² sul netto, lordo al 100% della media;% dello stipendio netto;13,43042;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Palermo;2025-S2;Prezzo di 80 m² sul netto, lordo al 100% della media;annualità nette;3,27483;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Palermo;2025-S2;Affitto di 80 m² sul netto, lordo al 67% della media;% dello stipendio netto;17,04031;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Palermo;2025-S2;Prezzo di 80 m² sul netto, lordo al 67% della media;annualità nette;4,15506;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Capoluoghi;Palermo;2025-S2 / 2024;Affitto di 80 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;17,216342;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Palermo;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;4,197983;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Palermo;2025-S2 / 2024;Affitto di 80 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;15,389209;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Palermo;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;3,75246;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Perugia;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;3,9;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Perugia;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;940,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Perugia;2025-S2;Affitto di riferimento, 50 m²;euro al mese;195,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Perugia;2025-S2;Prezzo di riferimento, 50 m²;euro;47000,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Perugia;2025-S2 / 2024;Affitto di 50 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;9,771992;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Perugia;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;1,962751;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Perugia;2025-S2 / 2024;Affitto di 50 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;9,649182;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Perugia;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;1,938084;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Perugia;2025-S2;Affitto di riferimento, 80 m²;euro al mese;312,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Perugia;2025-S2;Prezzo di riferimento, 80 m²;euro;75200,0;OMI, mediana delle quotazioni zonali della dashboard
+Capoluoghi;Perugia;2025-S2 / 2024;Affitto di 80 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;15,635187;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Perugia;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;3,140401;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Perugia;2025-S2 / 2024;Affitto di 80 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;15,438692;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Perugia;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;3,100934;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
 Capoluoghi;Potenza;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;3,35;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Potenza;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;925,0;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Potenza;2025-S2;Affitto di riferimento, 50 m²;euro al mese;167,5;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Potenza;2025-S2;Prezzo di riferimento, 50 m²;euro;46250,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Potenza;2025-S2;Affitto di 50 m² sul netto, lordo al 100% della media;% dello stipendio netto;7,23342;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Potenza;2025-S2;Prezzo di 50 m² sul netto, lordo al 100% della media;annualità nette;1,66441;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Potenza;2025-S2;Affitto di 50 m² sul netto, lordo al 67% della media;% dello stipendio netto;9,17766;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Potenza;2025-S2;Prezzo di 50 m² sul netto, lordo al 67% della media;annualità nette;2,11177;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Capoluoghi;Potenza;2025-S2 / 2024;Affitto di 50 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;8,454975;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Potenza;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;1,945486;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Potenza;2025-S2 / 2024;Affitto di 50 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;8,2884;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Potenza;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;1,907157;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
 Capoluoghi;Potenza;2025-S2;Affitto di riferimento, 80 m²;euro al mese;268,0;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;Potenza;2025-S2;Prezzo di riferimento, 80 m²;euro;74000,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;Potenza;2025-S2;Affitto di 80 m² sul netto, lordo al 100% della media;% dello stipendio netto;11,57348;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Potenza;2025-S2;Prezzo di 80 m² sul netto, lordo al 100% della media;annualità nette;2,66305;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;Potenza;2025-S2;Affitto di 80 m² sul netto, lordo al 67% della media;% dello stipendio netto;14,68425;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;Potenza;2025-S2;Prezzo di 80 m² sul netto, lordo al 67% della media;annualità nette;3,37884;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Capoluoghi;Potenza;2025-S2 / 2024;Affitto di 80 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;13,52796;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Potenza;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;3,112777;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Potenza;2025-S2 / 2024;Affitto di 80 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;13,26144;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;Potenza;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;3,051451;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
 Capoluoghi;L’Aquila;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;2,2875;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;L’Aquila;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;681,25;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;L’Aquila;2025-S2;Affitto di riferimento, 50 m²;euro al mese;114,375;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;L’Aquila;2025-S2;Prezzo di riferimento, 50 m²;euro;34062,5;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;L’Aquila;2025-S2;Affitto di 50 m² sul netto, lordo al 100% della media;% dello stipendio netto;4,93924;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;L’Aquila;2025-S2;Prezzo di 50 m² sul netto, lordo al 100% della media;annualità nette;1,22581;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;L’Aquila;2025-S2;Affitto di 50 m² sul netto, lordo al 67% della media;% dello stipendio netto;6,26683;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;L’Aquila;2025-S2;Prezzo di 50 m² sul netto, lordo al 67% della media;annualità nette;1,55529;OMI ed Eurostat P1_NCH_AW67, anno 2025
+Capoluoghi;L’Aquila;2025-S2 / 2024;Affitto di 50 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;5,714056;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;L’Aquila;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;1,418106;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;L’Aquila;2025-S2 / 2024;Affitto di 50 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;5,659617;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;L’Aquila;2025-S2 / 2024;Prezzo di 50 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;1,404595;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
 Capoluoghi;L’Aquila;2025-S2;Affitto di riferimento, 80 m²;euro al mese;183,0;OMI, mediana delle quotazioni zonali della dashboard
 Capoluoghi;L’Aquila;2025-S2;Prezzo di riferimento, 80 m²;euro;54500,0;OMI, mediana delle quotazioni zonali della dashboard
-Capoluoghi;L’Aquila;2025-S2;Affitto di 80 m² sul netto, lordo al 100% della media;% dello stipendio netto;7,90279;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;L’Aquila;2025-S2;Prezzo di 80 m² sul netto, lordo al 100% della media;annualità nette;1,9613;OMI ed Eurostat P1_NCH_AW100, anno 2025
-Capoluoghi;L’Aquila;2025-S2;Affitto di 80 m² sul netto, lordo al 67% della media;% dello stipendio netto;10,02693;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Capoluoghi;L’Aquila;2025-S2;Prezzo di 80 m² sul netto, lordo al 67% della media;annualità nette;2,48847;OMI ed Eurostat P1_NCH_AW67, anno 2025
-Redditi locali;L’Aquila;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;737405258;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;L’Aquila;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;30700;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;L’Aquila;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;24019,71524;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;L’Aquila;2025-S2 / 2024;Affitto di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;% del reddito prima dell’IRPEF;9,14249;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;L’Aquila;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;annualità prima dell’IRPEF;2,26897;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Potenza;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;597034762;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Potenza;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;25114;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Potenza;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;23772,98567;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Potenza;2025-S2 / 2024;Affitto di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;% del reddito prima dell’IRPEF;13,52796;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Potenza;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;annualità prima dell’IRPEF;3,11278;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Catanzaro;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;639448897;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Catanzaro;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;29379;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Catanzaro;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;21765,50928;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Catanzaro;2025-S2 / 2024;Affitto di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;% del reddito prima dell’IRPEF;19,18632;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Catanzaro;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;annualità prima dell’IRPEF;3,65716;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Napoli;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;6334318498;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Napoli;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;285789;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Napoli;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;22164,31877;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Napoli;2025-S2 / 2024;Affitto di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;% del reddito prima dell’IRPEF;27,17882;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Napoli;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;annualità prima dell’IRPEF;6,31646;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Bologna;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;5283318030;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Bologna;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;182587;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Bologna;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;28935,89374;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Bologna;2025-S2 / 2024;Affitto di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;% del reddito prima dell’IRPEF;36,95065;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Bologna;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;annualità prima dell’IRPEF;7,46478;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Trieste;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;2356444756;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Trieste;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;89898;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Trieste;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;26212,42693;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Trieste;2025-S2 / 2024;Affitto di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;% del reddito prima dell’IRPEF;25,36202;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Trieste;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;annualità prima dell’IRPEF;5,45543;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Roma;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;33973021048;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Roma;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;1152004;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Roma;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;29490,36726;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Roma;2025-S2 / 2024;Affitto di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;% del reddito prima dell’IRPEF;36,66282;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Roma;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;annualità prima dell’IRPEF;7,01924;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Genova;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;6661883835;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Genova;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;268612;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Genova;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;24801,14006;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Genova;2025-S2 / 2024;Affitto di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;% del reddito prima dell’IRPEF;25,2569;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Genova;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;annualità prima dell’IRPEF;4,29013;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Milano;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;24315941943;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Milano;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;627248;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Milano;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;38766,0733;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Milano;2025-S2 / 2024;Affitto di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;% del reddito prima dell’IRPEF;28,97379;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Milano;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;annualità prima dell’IRPEF;7,14542;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Ancona;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;1072980493;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Ancona;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;45086;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Ancona;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;23798,52932;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Ancona;2025-S2 / 2024;Affitto di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;% del reddito prima dell’IRPEF;23,5981;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Ancona;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;annualità prima dell’IRPEF;3,49601;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Campobasso;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;416469515;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Campobasso;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;18425;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Campobasso;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;22603,50149;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Campobasso;2025-S2 / 2024;Affitto di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;% del reddito prima dell’IRPEF;19,64297;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Campobasso;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;annualità prima dell’IRPEF;2,92433;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Torino;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;9930007682;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Torino;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;359767;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Torino;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;27601,21879;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Torino;2025-S2 / 2024;Affitto di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;% del reddito prima dell’IRPEF;24,95542;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Torino;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;annualità prima dell’IRPEF;5,25339;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Bari;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;2892833055;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Bari;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;121856;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Bari;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;23739,76706;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Bari;2025-S2 / 2024;Affitto di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;% del reddito prima dell’IRPEF;23,25212;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Bari;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;annualità prima dell’IRPEF;5,13906;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Cagliari;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;1458386296;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Cagliari;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;55837;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Cagliari;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;26118,63632;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Cagliari;2025-S2 / 2024;Affitto di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;% del reddito prima dell’IRPEF;26,46386;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Cagliari;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;annualità prima dell’IRPEF;5,74303;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Palermo;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;4412412702;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Palermo;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;203552;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Palermo;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;21677,07859;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Palermo;2025-S2 / 2024;Affitto di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;% del reddito prima dell’IRPEF;17,21634;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Palermo;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;annualità prima dell’IRPEF;4,19798;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Firenze;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;4305562350;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Firenze;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;158000;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Firenze;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;27250,39462;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Firenze;2025-S2 / 2024;Affitto di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;% del reddito prima dell’IRPEF;31,70596;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Firenze;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;annualità prima dell’IRPEF;7,55952;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Trento;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;1517319649;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Trento;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;57721;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Trento;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;26287,13378;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Trento;2025-S2 / 2024;Affitto di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;% del reddito prima dell’IRPEF;27,38983;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Trento;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;annualità prima dell’IRPEF;7,30395;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Perugia;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;1677655875;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Perugia;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;70060;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Perugia;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;23945,98737;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Perugia;2025-S2 / 2024;Affitto di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;% del reddito prima dell’IRPEF;15,63519;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Perugia;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;annualità prima dell’IRPEF;3,1404;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Aosta;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;364915063;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Aosta;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;14898;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Aosta;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;24494,23164;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Aosta;2025-S2 / 2024;Affitto di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;% del reddito prima dell’IRPEF;29,34568;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Aosta;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;annualità prima dell’IRPEF;5,38902;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Venezia;2024;Ammontare dei redditi da lavoro dipendente e assimilati;euro;2739097098;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Venezia;2024;Frequenza dei redditi da lavoro dipendente e assimilati;contribuenti;111775;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Venezia;2024;Reddito medio da lavoro dipendente e assimilati, prima dell’IRPEF;euro annui;24505,4538;MEF, dichiarazioni 2025, variabili IRPEF comunali
-Redditi locali;Venezia;2025-S2 / 2024;Affitto di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;% del reddito prima dell’IRPEF;41,62339;OMI, quotazioni zonali e MEF, dichiarazioni 2025
-Redditi locali;Venezia;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio locale da lavoro dipendente e assimilati;annualità prima dell’IRPEF;6,93723;OMI, quotazioni zonali e MEF, dichiarazioni 2025
+Capoluoghi;L’Aquila;2025-S2 / 2024;Affitto di 80 m² sul reddito medio comunale;% del reddito prima dell’IRPEF;9,14249;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;L’Aquila;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio comunale;annualità di reddito prima dell’IRPEF;2,268969;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;L’Aquila;2025-S2 / 2024;Affitto di 80 m² sul reddito medio italiano;% del reddito prima dell’IRPEF;9,055386;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Capoluoghi;L’Aquila;2025-S2 / 2024;Prezzo di 80 m² sul reddito medio italiano;annualità di reddito prima dell’IRPEF;2,247352;OMI, mediana delle quotazioni zonali e MEF, lavoro dipendente e assimilati
+Rapporto immobiliare;Milano;2025 / 2024;Canone annuo ordinario per 50 m² in rapporto al reddito medio comunale;% del reddito prima dell’IRPEF;26,569624;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Milano;2025 / 2024;Valore medio stimato delle abitazioni vendute in rapporto al reddito medio comunale;annualità di reddito prima dell’IRPEF;11,342392;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Milano;2025 / 2024;Dodici rate iniziali medie del mutuo in rapporto al reddito medio comunale;% del reddito prima dell’IRPEF;34,979039;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Milano;2025 / 2024;Canone annuo ordinario per 50 m² in rapporto al reddito medio italiano;% del reddito prima dell’IRPEF;42,472896;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Milano;2025 / 2024;Valore medio stimato delle abitazioni vendute in rapporto al reddito medio italiano;annualità di reddito prima dell’IRPEF;18,131391;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Milano;2025 / 2024;Dodici rate iniziali medie del mutuo in rapporto al reddito medio italiano;% del reddito prima dell’IRPEF;55,915774;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Firenze;2025 / 2024;Canone annuo ordinario per 50 m² in rapporto al reddito medio comunale;% del reddito prima dell’IRPEF;30,641758;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Firenze;2025 / 2024;Valore medio stimato delle abitazioni vendute in rapporto al reddito medio comunale;annualità di reddito prima dell’IRPEF;10,410858;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Firenze;2025 / 2024;Dodici rate iniziali medie del mutuo in rapporto al reddito medio comunale;% del reddito prima dell’IRPEF;38,839805;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Firenze;2025 / 2024;Canone annuo ordinario per 50 m² in rapporto al reddito medio italiano;% del reddito prima dell’IRPEF;34,431911;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Firenze;2025 / 2024;Valore medio stimato delle abitazioni vendute in rapporto al reddito medio italiano;annualità di reddito prima dell’IRPEF;11,698603;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Firenze;2025 / 2024;Dodici rate iniziali medie del mutuo in rapporto al reddito medio italiano;% del reddito prima dell’IRPEF;43,643994;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Roma;2025 / 2024;Canone annuo ordinario per 50 m² in rapporto al reddito medio comunale;% del reddito prima dell’IRPEF;27,500505;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Roma;2025 / 2024;Valore medio stimato delle abitazioni vendute in rapporto al reddito medio comunale;annualità di reddito prima dell’IRPEF;9,162314;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Roma;2025 / 2024;Dodici rate iniziali medie del mutuo in rapporto al reddito medio comunale;% del reddito prima dell’IRPEF;35,808303;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Roma;2025 / 2024;Canone annuo ordinario per 50 m² in rapporto al reddito medio italiano;% del reddito prima dell’IRPEF;33,442251;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Roma;2025 / 2024;Valore medio stimato delle abitazioni vendute in rapporto al reddito medio italiano;annualità di reddito prima dell’IRPEF;11,141919;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Roma;2025 / 2024;Dodici rate iniziali medie del mutuo in rapporto al reddito medio italiano;% del reddito prima dell’IRPEF;43,545028;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Bologna;2025 / 2024;Canone annuo ordinario per 50 m² in rapporto al reddito medio comunale;% del reddito prima dell’IRPEF;27,007979;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Bologna;2025 / 2024;Valore medio stimato delle abitazioni vendute in rapporto al reddito medio comunale;annualità di reddito prima dell’IRPEF;9,268765;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Bologna;2025 / 2024;Dodici rate iniziali medie del mutuo in rapporto al reddito medio comunale;% del reddito prima dell’IRPEF;33,964736;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Bologna;2025 / 2024;Canone annuo ordinario per 50 m² in rapporto al reddito medio italiano;% del reddito prima dell’IRPEF;32,225795;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Bologna;2025 / 2024;Valore medio stimato delle abitazioni vendute in rapporto al reddito medio italiano;annualità di reddito prima dell’IRPEF;11,059447;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Bologna;2025 / 2024;Dodici rate iniziali medie del mutuo in rapporto al reddito medio italiano;% del reddito prima dell’IRPEF;40,526566;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Torino;2025 / 2024;Canone annuo ordinario per 50 m² in rapporto al reddito medio comunale;% del reddito prima dell’IRPEF;20,524456;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Torino;2025 / 2024;Valore medio stimato delle abitazioni vendute in rapporto al reddito medio comunale;annualità di reddito prima dell’IRPEF;6,727964;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Torino;2025 / 2024;Dodici rate iniziali medie del mutuo in rapporto al reddito medio comunale;% del reddito prima dell’IRPEF;25,78147;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Torino;2025 / 2024;Canone annuo ordinario per 50 m² in rapporto al reddito medio italiano;% del reddito prima dell’IRPEF;23,360093;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Torino;2025 / 2024;Valore medio stimato delle abitazioni vendute in rapporto al reddito medio italiano;annualità di reddito prima dell’IRPEF;7,657492;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Torino;2025 / 2024;Dodici rate iniziali medie del mutuo in rapporto al reddito medio italiano;% del reddito prima dell’IRPEF;29,343411;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Napoli;2025 / 2024;Canone annuo ordinario per 50 m² in rapporto al reddito medio comunale;% del reddito prima dell’IRPEF;20,70896;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Napoli;2025 / 2024;Valore medio stimato delle abitazioni vendute in rapporto al reddito medio comunale;annualità di reddito prima dell’IRPEF;9,046071;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Napoli;2025 / 2024;Dodici rate iniziali medie del mutuo in rapporto al reddito medio comunale;% del reddito prima dell’IRPEF;44,341539;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Napoli;2025 / 2024;Canone annuo ordinario per 50 m² in rapporto al reddito medio italiano;% del reddito prima dell’IRPEF;18,927242;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Napoli;2025 / 2024;Valore medio stimato delle abitazioni vendute in rapporto al reddito medio italiano;annualità di reddito prima dell’IRPEF;8,267782;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Napoli;2025 / 2024;Dodici rate iniziali medie del mutuo in rapporto al reddito medio italiano;% del reddito prima dell’IRPEF;40,526566;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Genova;2025 / 2024;Canone annuo ordinario per 50 m² in rapporto al reddito medio comunale;% del reddito prima dell’IRPEF;17,559677;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Genova;2025 / 2024;Valore medio stimato delle abitazioni vendute in rapporto al reddito medio comunale;annualità di reddito prima dell’IRPEF;7,273859;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Genova;2025 / 2024;Dodici rate iniziali medie del mutuo in rapporto al reddito medio comunale;% del reddito prima dell’IRPEF;26,079446;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Genova;2025 / 2024;Canone annuo ordinario per 50 m² in rapporto al reddito medio italiano;% del reddito prima dell’IRPEF;17,9582;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Genova;2025 / 2024;Valore medio stimato delle abitazioni vendute in rapporto al reddito medio italiano;annualità di reddito prima dell’IRPEF;7,438942;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Genova;2025 / 2024;Dodici rate iniziali medie del mutuo in rapporto al reddito medio italiano;% del reddito prima dell’IRPEF;26,67133;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Palermo;2025 / 2024;Canone annuo ordinario per 50 m² in rapporto al reddito medio comunale;% del reddito prima dell’IRPEF;15,8001;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Palermo;2025 / 2024;Valore medio stimato delle abitazioni vendute in rapporto al reddito medio comunale;annualità di reddito prima dell’IRPEF;6,126287;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Palermo;2025 / 2024;Dodici rate iniziali medie del mutuo in rapporto al reddito medio comunale;% del reddito prima dell’IRPEF;34,764832;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Palermo;2025 / 2024;Canone annuo ordinario per 50 m² in rapporto al reddito medio italiano;% del reddito prima dell’IRPEF;14,123269;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Palermo;2025 / 2024;Valore medio stimato delle abitazioni vendute in rapporto al reddito medio italiano;annualità di reddito prima dell’IRPEF;5,476117;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
+Rapporto immobiliare;Palermo;2025 / 2024;Dodici rate iniziali medie del mutuo in rapporto al reddito medio italiano;% del reddito prima dell’IRPEF;31,075315;Agenzia delle Entrate e ABI, MEF lavoro dipendente e assimilati
 Contesto;Italia;2021;Popolazione al 1° gennaio;persone;59236213;Eurostat demo_pjan
 Contesto;Italia;2025;Popolazione al 1° gennaio;persone;58943464;Eurostat demo_pjan
 Contesto;Italia;2021;Famiglie private;migliaia;25787,9;Eurostat lfst_hhnhtych

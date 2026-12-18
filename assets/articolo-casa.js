@@ -46,49 +46,59 @@
   const table = page.querySelector('#cities');
   const body = table.tBodies[0];
   const places = Array.from(body.rows);
+  const national = Number(table.dataset.national);
   const decimal = value => value.toLocaleString('it-IT', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  const shortShare = value => decimal(value) + '%';
   function showCities() {
     const metres = Number(active('sqm'));
-    const wage = Number(active('salary'));
-    let expensive = 0;
+    let highest = null;
     places.forEach(row => {
-      const monthly = Number(row.dataset.rent) * metres;
-      const price = Number(row.dataset.sale) * metres;
-      const share = 1200 * monthly / wage;
-      if (share > 30) expensive++;
-      row.cells[1].querySelector('strong').textContent = decimal(share) + '%';
-      row.cells[2].querySelector('strong').textContent = decimal(price / wage);
-      row.cells[1].querySelector('a').textContent = money(monthly, 0) + '/mese';
-      row.cells[2].querySelector('a').textContent = money(price, 0);
+      const wage = Number(row.dataset.income);
+      const monthly = Number((Number(row.dataset.rent) * metres).toFixed(6));
+      const price = Number((Number(row.dataset.sale) * metres).toFixed(6));
+      const share = 1200 * monthly / wage, forItaly = 1200 * monthly / national;
+      if (!highest || share > highest.share) highest = {name:row.cells[0].textContent, share, forItaly};
+      row.querySelector('.r-local strong').textContent = shortShare(share);
+      row.querySelector('.s-local strong').textContent = decimal(price / wage);
+      row.querySelector('.r-it').textContent = shortShare(forItaly);
+      row.querySelector('.s-it').textContent = decimal(price / national);
+      row.querySelector('.rent a').firstChild.nodeValue = money(monthly, 0);
+      row.querySelector('.sale a').textContent = money(price, 0);
     });
-    const suffix = expensive === 1 ? '1 capoluogo su 20.' : expensive + ' capoluoghi su 20.';
-    const label = 'Per ' + metres + ' m² e ' + money(wage, 0) + ' netti l’anno, ';
-    page.querySelector('#pay-summary').textContent = label +
-      (expensive ? 'l’affitto supera il 30% dello stipendio in ' + suffix :
-        'l’affitto resta entro il 30% dello stipendio in tutti i 20 capoluoghi.');
+    page.querySelector('#pay-summary').textContent = 'Per ' + metres + ' m² l’affitto stimato a ' +
+      highest.name + ' equivale al ' + shortShare(highest.share) +
+      ' del reddito medio comunale e al ' + shortShare(highest.forItaly) + ' di quello italiano.';
   }
   const headers = Array.from(table.querySelectorAll('th[data-order]'));
+  function sortValue(row,field) {
+    const data = row.dataset;
+    if (field==='rentShare') return Number(data.rent) / Number(data.income);
+    if (field==='saleShare') return Number(data.sale) / Number(data.income);
+    if (field==='rentItaly') return Number(data.rent) / national;
+    if (field==='saleItaly') return Number(data.sale) / national;
+    return Number(data[field]);
+  }
+  const compareCity = (a,b) => a.cells[0].textContent.localeCompare(b.cells[0].textContent, 'it');
   headers.forEach(th => {
     const field = th.dataset.order;
     const button = document.createElement('button');
     button.type = 'button';
-    button.title = 'Ordina per ' + th.firstChild.textContent.toLowerCase();
-    button.appendChild(th.firstChild);
+    button.title = 'Ordina per ' + th.dataset.title;
+    button.setAttribute('aria-label', button.title);
+    button.appendChild(th.firstElementChild);
     th.prepend(button);
     button.addEventListener('click', () => {
       const prior = th.getAttribute('aria-sort');
       const asc = prior ? prior === 'descending' : field === 'name';
       headers.forEach(h => h.removeAttribute('aria-sort'));
       th.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
-      const compare = (a,b) => a.cells[0].textContent.localeCompare(b.cells[0].textContent, 'it');
       places.sort((a,b) => {
-        const d = field === 'name' ? compare(a,b) : Number(a.dataset[field]) - Number(b.dataset[field]);
-        return (asc ? d : -d) || compare(a,b);
+        const d = field === 'name' ? compareCity(a,b) : sortValue(a,field) - sortValue(b,field);
+        return (asc ? d : -d) || compareCity(a,b);
       });
       body.append(...places);
     });
   });
-
 
   page.querySelectorAll('[data-switch]').forEach(group => {
     group.hidden = false;
@@ -99,7 +109,7 @@
         button.setAttribute('aria-pressed', String(button === target));
       });
       if (group.dataset.switch === 'rent') showRents();
-      else if (group.dataset.switch === 'salary' || group.dataset.switch === 'sqm') showCities();
+      else if (group.dataset.switch === 'sqm') showCities();
       else showTowns();
     });
   });
