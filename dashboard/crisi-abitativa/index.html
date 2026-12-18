@@ -18,7 +18,7 @@
   <script defer src="../../assets/theme.js?v=20260821-media-fix-2"></script>
   <script defer src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <script defer src="../../assets/almalaurea-disable-zoom.js"></script>
-  <script defer src="../../assets/crisi-abitativa-dashboard.js?v=20260823-livelli-dati"></script>
+  <script defer src="../../assets/crisi-abitativa-dashboard.js?v=20261218-articolo"></script>
   <script defer src="../../assets/crisi-abitativa-mobile-fix.js?v=20260721-1"></script>
 </head>
 <body>
@@ -51,6 +51,7 @@
         <p class="lead">
           Dashboard costruita per leggere la crisi abitativa in modo progressivo: prima le serie storiche Eurostat, poi gli snapshot europei confrontabili, quindi le sezioni specifiche su offerta pubblica, student housing, affitti brevi e rischio locazione, fino al dettaglio territoriale dei comuni.
         </p>
+        <a class="related-link" href="../../articoli/crisi-abitativa.html">Leggi l’articolo · Come affronterei la crisi abitativa in Italia</a>
       </div>
       <div class="source-panel">
         <span class="logo"></span>
@@ -379,7 +380,7 @@
           <h3>Come usare il dettaglio regionale</h3>
           <p>Dopo aver scelto la misura sopra, seleziona una regione oppure cliccala nella mappa Italia. Quando sono presenti le geometrie, il grafico mostra una mappa comunale; altrimenti usa una classifica dei comuni con valori disponibili. Il campo di ricerca serve solo a evidenziare un comune nel perimetro regionale gia' aperto.</p>
         </div>
-        <div class="filter-grid housing-filter-grid">
+        <div class="filter-grid housing-filter-grid" id="comuni" style="scroll-margin-top:104px">
           <label>
             <span>Regione</span>
             <select id="localRegion"></select>

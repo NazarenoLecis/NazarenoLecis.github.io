@@ -11,6 +11,8 @@
     "https://nazarenolecis.com/data/crisi-abitativa/italy-regions.geojson",
     "https://nazarenolecis.github.io/data/crisi-abitativa/italy-regions.geojson"
   ];
+  // Only accept keys from the published catalogue. Query parameters never become data URLs.
+  var initialFilters = new URLSearchParams(window.location.search);
   var ITALY = "IT";
   var EU27 = "EU27_2020";
   var COUNTRY_RE = /^[A-Z]{2}$/;
@@ -946,6 +948,8 @@
       indicators = payload.indicators || [];
       defaultEuropeIndicatorId = payload.default_indicator || (indicators[0] && indicators[0].id) || null;
       if (!indicators.length) throw new Error(t("indice Eurostat vuoto"));
+      var requested = initialFilters.get("indicatore");
+      if (indicators.some(function (item) { return item.id === requested; })) defaultEuropeIndicatorId = requested;
     });
   }
 
@@ -1311,7 +1315,7 @@
       textposition: "top center",
       name: t("Comune selezionato"),
       marker: { size: 16, color: theme.text, line: { color: theme.orange, width: 4 }, symbol: "circle" },
-      hovertemplate: "<b>" + escapeHtml(selected.comune) + "</b><br>" + t("Valore") + ": " + selected.value.toLocaleString(locale(), { maximumFractionDigits: 1 }) + "<extra></extra>",
+      hovertemplate: "<b>" + escapeHtml(selected.comune) + "</b><br>" + t("Valore") + ": " + selected.value.toLocaleString(locale(), { maximumFractionDigits: 2 }) + "<extra></extra>",
       showlegend: false
     };
   }
@@ -1562,10 +1566,23 @@
       zmax: maxValue,
       marker: { line: { color: "rgba(255,255,255,.55)", width: 0.35 } },
       colorbar: { title: t(meta.unit), tickfont: { color: theme.text }, titlefont: { color: theme.text } },
-      hovertemplate: "<b>%{text}</b><br>" + t("Provincia") + ": %{customdata[0]}<br>" + t("Valore") + ": %{z:.1f}<br>" + t("Zone OMI") + ": %{customdata[1]}<extra></extra>"
+      hovertemplate: "<b>%{text}</b><br>" + t("Provincia") + ": %{customdata[0]}<br>" + t("Valore") + ": %{z:.2f}<br>" + t("Zone OMI") + ": %{customdata[1]}<extra></extra>"
     }];
     var selectedTrace = selectedMunicipalityTrace(valid, payload, theme);
-    if (selectedTrace) traces.push(selectedTrace);
+    var localMap = byId("localChart");
+    localMap.style.minWidth = "0";
+    if (localMap.clientWidth < 610) {
+      traces[0].colorbar = { orientation: "h", x: 0.5, xanchor: "center", y: -0.02,
+        yanchor: "top", thickness: 12, len: 0.94, nticks: 4, tickfont: { color: theme.text } };
+    }
+    if (selectedTrace) {
+      var selected = valid.find(isSelectedMunicipality);
+      var digits = metric.indexOf("rent") === 0 ? 2 : 0;
+      var amount = selected.value.toLocaleString(locale(), { minimumFractionDigits: digits, maximumFractionDigits: digits });
+      byId("localSubtitle").textContent = selected.comune + " · " + amount + " " + t(meta.unit);
+      if (localMap.clientWidth < 610) selectedTrace.mode = "markers";
+      traces.push(selectedTrace);
+    }
     window.Plotly.react("localChart", traces, {
       paper_bgcolor: "rgba(0,0,0,0)",
       plot_bgcolor: "rgba(0,0,0,0)",
@@ -1585,6 +1602,7 @@
   }
 
   function renderLocalBar(rows, regionLabel) {
+    byId("localChart").style.minWidth = "";
     var metric = byId("localMetric").value;
     var meta = localMetrics[metric];
     var allValid = toArray(rows).filter(function (row) {
@@ -1642,7 +1660,7 @@
     }
   }
 
-  function loadLocalRegion() {
+  function loadLocalRegion(initialMunicipality) {
     var select = byId("localRegion");
     if (!state.localIndex || !select || !select.value) return renderLocalUnavailable(state.localIndex || {});
     var input = byId("localMunicipality");
@@ -1659,6 +1677,12 @@
     fetchLocalRegionPayload(select.value).then(function (payload) {
       if (requestSerial !== state.localRequestSerial) return;
       state.currentLocalRows = payload.records || payload.data || [];
+      if (initialMunicipality && input && !input.value) {
+        var match = state.currentLocalRows.find(function (row) {
+          return normalizeText(row.comune) === normalizeText(initialMunicipality);
+        });
+        if (match) input.value = state.selectedLocalComune = match.comune;
+      }
       state.currentLocalLabel = label;
       state.currentLocalPayload = payload;
       renderItalyOverview();
@@ -1675,8 +1699,12 @@
       state.localIndex = index;
       populateLocalControls(index);
       if ((index.regions || []).length) {
+        var file = initialFilters.get("regione");
+        var metric = initialFilters.get("misura");
+        if (index.regions.some(function (region) { return region.file === file; })) byId("localRegion").value = file;
+        if (Object.prototype.hasOwnProperty.call(localMetrics, metric)) byId("localMetric").value = metric;
         loadItalyOverview();
-        loadLocalRegion();
+        loadLocalRegion(initialFilters.get("comune"));
       } else {
         renderLocalUnavailable(index);
       }
@@ -1780,7 +1808,26 @@
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
 
+  // Loading Plotly panels changes the height above a direct link to a municipality.
+  function alignMunicipalityLink() {
+    var anchor = byId("comuni");
+    if (location.hash !== "#comuni" || !anchor || !window.ResizeObserver) return;
+    var events = ["wheel", "touchstart", "pointerdown", "keydown", "hashchange", "pagehide"];
+    var watcher = new ResizeObserver(function () {
+      if (location.hash === "#comuni") anchor.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+    function stop() {
+      watcher.disconnect();
+      events.forEach(function (name) { window.removeEventListener(name, stop); });
+      window.clearTimeout(timeout);
+    }
+    var timeout = window.setTimeout(stop, 12000);
+    events.forEach(function (name) { window.addEventListener(name, stop, { passive: true }); });
+    watcher.observe(document.querySelector(".housing-dashboard"));
+  }
+
   function init() {
+    alignMunicipalityLink();
     if (!window.Plotly) {
       renderMessage("europeChart", "Plotly non e' disponibile.");
       renderMessage("stockAgeChart", "Plotly non e' disponibile.");

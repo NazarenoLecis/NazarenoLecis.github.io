@@ -1,0 +1,85 @@
+﻿Figura;Territorio;Periodo;Indicatore;Unità;Valore;Fonte
+1;Milano;2025;Canone ordinario di lungo periodo;euro/m² annui;206,0;Agenzia delle Entrate e ABI, tabella 54
+1;Firenze;2025;Canone ordinario di lungo periodo;euro/m² annui;167,0;Agenzia delle Entrate e ABI, tabella 54
+1;Roma;2025;Canone ordinario di lungo periodo;euro/m² annui;162,2;Agenzia delle Entrate e ABI, tabella 54
+1;Bologna;2025;Canone ordinario di lungo periodo;euro/m² annui;156,3;Agenzia delle Entrate e ABI, tabella 54
+1;Torino;2025;Canone ordinario di lungo periodo;euro/m² annui;113,3;Agenzia delle Entrate e ABI, tabella 54
+1;Napoli;2025;Canone ordinario di lungo periodo;euro/m² annui;91,8;Agenzia delle Entrate e ABI, tabella 54
+1;Genova;2025;Canone ordinario di lungo periodo;euro/m² annui;87,1;Agenzia delle Entrate e ABI, tabella 54
+1;Palermo;2025;Canone ordinario di lungo periodo;euro/m² annui;68,5;Agenzia delle Entrate e ABI, tabella 54
+Contesto;Italia;2021;Popolazione al 1° gennaio;persone;59236213;Eurostat demo_pjan
+Contesto;Italia;2025;Popolazione al 1° gennaio;persone;58943464;Eurostat demo_pjan
+Contesto;Italia;2021;Famiglie private;migliaia;25787,9;Eurostat lfst_hhnhtych
+Contesto;Italia;2025;Famiglie private;migliaia;26443,9;Eurostat lfst_hhnhtych
+2;Città;2023;Abitazioni totali;abitazioni;11160878;Istat, prospetto 3
+2;Città;2023;Abitazioni senza residenti;abitazioni;1727994;Istat, prospetto 3
+2;Piccole città e sobborghi;2023;Abitazioni totali;abitazioni;16330510;Istat, prospetto 3
+2;Piccole città e sobborghi;2023;Abitazioni senza residenti;abitazioni;4176184;Istat, prospetto 3
+2;Zone rurali;2023;Abitazioni totali;abitazioni;8119085;Istat, prospetto 3
+2;Zone rurali;2023;Abitazioni senza residenti;abitazioni;3654613;Istat, prospetto 3
+3;Italia;2015;Costi abitativi sopra il 40% del reddito disponibile;% persone in affitto a prezzo di mercato;32,7;Eurostat ilc_lvho07c
+3;Italia;2016;Costi abitativi sopra il 40% del reddito disponibile;% persone in affitto a prezzo di mercato;32,2;Eurostat ilc_lvho07c
+3;Italia;2017;Costi abitativi sopra il 40% del reddito disponibile;% persone in affitto a prezzo di mercato;28,2;Eurostat ilc_lvho07c
+3;Italia;2018;Costi abitativi sopra il 40% del reddito disponibile;% persone in affitto a prezzo di mercato;29,1;Eurostat ilc_lvho07c
+3;Italia;2019;Costi abitativi sopra il 40% del reddito disponibile;% persone in affitto a prezzo di mercato;29,2;Eurostat ilc_lvho07c
+3;Italia;2020;Costi abitativi sopra il 40% del reddito disponibile;% persone in affitto a prezzo di mercato;28,1;Eurostat ilc_lvho07c
+3;Italia;2021;Costi abitativi sopra il 40% del reddito disponibile;% persone in affitto a prezzo di mercato;26,2;Eurostat ilc_lvho07c
+3;Italia;2022;Costi abitativi sopra il 40% del reddito disponibile;% persone in affitto a prezzo di mercato;25,9;Eurostat ilc_lvho07c
+3;Italia;2023;Costi abitativi sopra il 40% del reddito disponibile;% persone in affitto a prezzo di mercato;21,9;Eurostat ilc_lvho07c
+3;Italia;2024;Costi abitativi sopra il 40% del reddito disponibile;% persone in affitto a prezzo di mercato;19,4;Eurostat ilc_lvho07c
+3;Italia;2025;Costi abitativi sopra il 40% del reddito disponibile;% persone in affitto a prezzo di mercato;22,3;Eurostat ilc_lvho07c
+3;Italia;2015;Costi abitativi sopra il 40% del reddito disponibile;% popolazione totale;8,6;Eurostat ilc_lvho07a
+3;Italia;2016;Costi abitativi sopra il 40% del reddito disponibile;% popolazione totale;9,6;Eurostat ilc_lvho07a
+3;Italia;2017;Costi abitativi sopra il 40% del reddito disponibile;% popolazione totale;8,2;Eurostat ilc_lvho07a
+3;Italia;2018;Costi abitativi sopra il 40% del reddito disponibile;% popolazione totale;8,2;Eurostat ilc_lvho07a
+3;Italia;2019;Costi abitativi sopra il 40% del reddito disponibile;% popolazione totale;8,7;Eurostat ilc_lvho07a
+3;Italia;2020;Costi abitativi sopra il 40% del reddito disponibile;% popolazione totale;7,2;Eurostat ilc_lvho07a
+3;Italia;2021;Costi abitativi sopra il 40% del reddito disponibile;% popolazione totale;7,2;Eurostat ilc_lvho07a
+3;Italia;2022;Costi abitativi sopra il 40% del reddito disponibile;% popolazione totale;6,6;Eurostat ilc_lvho07a
+3;Italia;2023;Costi abitativi sopra il 40% del reddito disponibile;% popolazione totale;5,7;Eurostat ilc_lvho07a
+3;Italia;2024;Costi abitativi sopra il 40% del reddito disponibile;% popolazione totale;5,1;Eurostat ilc_lvho07a
+3;Italia;2025;Costi abitativi sopra il 40% del reddito disponibile;% popolazione totale;5,0;Eurostat ilc_lvho07a
+4;Italia;2010;Abitazioni autorizzate in edifici residenziali escluse residenze collettive;migliaia;110,4;Eurostat sts_cobp_a
+4;Italia;2011;Abitazioni autorizzate in edifici residenziali escluse residenze collettive;migliaia;104,2;Eurostat sts_cobp_a
+4;Italia;2012;Abitazioni autorizzate in edifici residenziali escluse residenze collettive;migliaia;77,3;Eurostat sts_cobp_a
+4;Italia;2013;Abitazioni autorizzate in edifici residenziali escluse residenze collettive;migliaia;51,8;Eurostat sts_cobp_a
+4;Italia;2014;Abitazioni autorizzate in edifici residenziali escluse residenze collettive;migliaia;45,0;Eurostat sts_cobp_a
+4;Italia;2015;Abitazioni autorizzate in edifici residenziali escluse residenze collettive;migliaia;42,9;Eurostat sts_cobp_a
+4;Italia;2016;Abitazioni autorizzate in edifici residenziali escluse residenze collettive;migliaia;44,2;Eurostat sts_cobp_a
+4;Italia;2017;Abitazioni autorizzate in edifici residenziali escluse residenze collettive;migliaia;52,0;Eurostat sts_cobp_a
+4;Italia;2018;Abitazioni autorizzate in edifici residenziali escluse residenze collettive;migliaia;55,6;Eurostat sts_cobp_a
+4;Italia;2019;Abitazioni autorizzate in edifici residenziali escluse residenze collettive;migliaia;55,3;Eurostat sts_cobp_a
+4;Italia;2020;Abitazioni autorizzate in edifici residenziali escluse residenze collettive;migliaia;49,1;Eurostat sts_cobp_a
+4;Italia;2021;Abitazioni autorizzate in edifici residenziali escluse residenze collettive;migliaia;59,8;Eurostat sts_cobp_a
+4;Italia;2022;Abitazioni autorizzate in edifici residenziali escluse residenze collettive;migliaia;59,9;Eurostat sts_cobp_a
+4;Italia;2023;Abitazioni autorizzate in edifici residenziali escluse residenze collettive;migliaia;55,3;Eurostat sts_cobp_a
+4;Italia;2024;Abitazioni autorizzate in edifici residenziali escluse residenze collettive;migliaia;55,3;Eurostat sts_cobp_a
+4;Italia;2025;Abitazioni autorizzate in edifici residenziali escluse residenze collettive;migliaia;51,9;Eurostat sts_cobp_a
+5;Venezia;2024;Affitti brevi turistici a gestione imprenditoriale;abitazioni ogni 1.000;63;Banca d’Italia, L’economia della Lombardia 2026, p. 43
+5;Firenze;2024;Affitti brevi turistici a gestione imprenditoriale;abitazioni ogni 1.000;19;Banca d’Italia, L’economia della Lombardia 2026, p. 43
+5;Milano;2024;Affitti brevi turistici a gestione imprenditoriale;abitazioni ogni 1.000;11;Banca d’Italia, L’economia della Lombardia 2026, p. 43
+5;Roma;2024;Affitti brevi turistici a gestione imprenditoriale;abitazioni ogni 1.000;8;Banca d’Italia, L’economia della Lombardia 2026, p. 43
+6;Bologna;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;11,1375;OMI, dashboard di Nazareno Lecis
+6;Bologna;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;2700,0;OMI, dashboard di Nazareno Lecis
+6;Casalecchio di Reno;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;7,75;OMI, dashboard di Nazareno Lecis
+6;Casalecchio di Reno;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;2450,0;OMI, dashboard di Nazareno Lecis
+6;Imola;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;6,75;OMI, dashboard di Nazareno Lecis
+6;Imola;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;1475,0;OMI, dashboard di Nazareno Lecis
+6;Milano;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;11,7;OMI, dashboard di Nazareno Lecis
+6;Milano;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;3462,5;OMI, dashboard di Nazareno Lecis
+6;Sesto San Giovanni;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;8,45;OMI, dashboard di Nazareno Lecis
+6;Sesto San Giovanni;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;2137,5;OMI, dashboard di Nazareno Lecis
+6;Rho;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;8,2625;OMI, dashboard di Nazareno Lecis
+6;Rho;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;1818,75;OMI, dashboard di Nazareno Lecis
+6;Roma;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;11,2625;OMI, dashboard di Nazareno Lecis
+6;Roma;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;2587,5;OMI, dashboard di Nazareno Lecis
+6;Ciampino;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;9,325;OMI, dashboard di Nazareno Lecis
+6;Ciampino;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;2125,0;OMI, dashboard di Nazareno Lecis
+6;Tivoli;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;6,2875;OMI, dashboard di Nazareno Lecis
+6;Tivoli;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;1300,0;OMI, dashboard di Nazareno Lecis
+6;Cagliari;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;7,2;OMI, dashboard di Nazareno Lecis
+6;Cagliari;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;1875,0;OMI, dashboard di Nazareno Lecis
+6;Quartu Sant’Elena;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;6,475;OMI, dashboard di Nazareno Lecis
+6;Quartu Sant’Elena;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;1631,25;OMI, dashboard di Nazareno Lecis
+6;Assemini;2025-S2;Mediana delle quotazioni zonali di affitto;euro/m² al mese;4,125;OMI, dashboard di Nazareno Lecis
+6;Assemini;2025-S2;Mediana delle quotazioni zonali di vendita;euro/m²;1075,0;OMI, dashboard di Nazareno Lecis

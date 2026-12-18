@@ -1,0 +1,129 @@
+/* Same reading measure and typography as the other policy articles. */
+.casa {
+  --accent:var(--orange);
+  --bar:#fe5102;
+  --soft:color-mix(in srgb,var(--muted) 15%,transparent);
+  --anchor-gap:102px;
+  max-width:800px;
+  margin:auto;
+  padding:clamp(32px,5vw,72px) 0 64px;
+  font-size:clamp(1.055rem,1.45vw,1.16rem);
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+html[data-theme="light"] .casa{--accent:#a33810;--bar:#d4460c}
+.casa [id]{scroll-margin-top:var(--anchor-gap)}
+.casa h1,.casa h2,.casa h3,.casa h4{line-height:1.14;text-wrap:balance}
+.casa h1{font-size:clamp(2.35rem,5.6vw,4.25rem);letter-spacing:-.054em;margin:.22em 0}
+.casa h2{font-size:clamp(1.74rem,3.35vw,2.4rem);letter-spacing:-.038em;margin:1.65em 0 .55em}
+.casa h3{margin:1.65em 0 .6em;font-size:clamp(1.32rem,2.45vw,1.72rem);letter-spacing:-.023em}
+.casa h2+h3{margin-top:1.1em}
+.casa p{margin:1em 0}
+.casa a{color:var(--accent);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+.casa p a,.casa figcaption a{color:inherit;text-decoration-color:var(--bar);text-decoration-thickness:.085em}
+.casa a:hover,.casa a:focus-visible{color:var(--accent);text-decoration-thickness:2px}
+.casa :is(a,button,summary):focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.casa .article-header{padding-bottom:1.1em;border-bottom:1px solid var(--line);margin-bottom:1.7em}
+.casa .byline,.casa .author,.casa figcaption,.casa .nota,.casa .unit{color:var(--muted);font-size:.95rem;line-height:1.52}
+.casa .byline,.casa .contents{font-weight:700}
+.casa .contents{display:flex;flex-wrap:wrap;font-size:1rem;gap:.45em 1.15em}
+.casa .contents a{padding:.2em 0}
+.casa .intro h2{margin-top:0}
+.casa .opening{font-size:clamp(1.18rem,2.1vw,1.36rem);line-height:1.52}
+.casa .highlight{color:var(--accent)}
+.casa .jumplink{display:inline-flex;align-items:center;font-size:.98rem;font-weight:700;gap:.5em;line-height:1.45}
+.casa .jumplink svg{flex:none}
+.casa .viz{position:relative;margin:2.1em 0;border-block:1px solid var(--line);padding:1.3em 0 1.05em;break-inside:avoid}
+.casa .viz::before{content:"";position:absolute;top:-2px;left:0;width:58px;height:3px;background:var(--bar)}
+.casa .viz h4{margin:0 0 .3em;font-size:clamp(1.2rem,2.15vw,1.5rem);letter-spacing:-.025em}
+.casa .unit{display:block;margin:0 0 1.05em}
+.casa .viz figcaption{margin-top:1.12em;font-size:.9rem}
+.casa figcaption .data-link{display:block;margin-top:.56em;color:var(--accent);font-weight:640}
+.casa .switch{display:flex;gap:.42em;flex-wrap:wrap;margin:.8em 0 1em}
+.casa [hidden]{display:none!important}
+.casa button{font:inherit;font-weight:650;font-size:.91rem;min-height:42px;padding:.56em .87em;line-height:1.25;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:7px;cursor:pointer}
+.casa button:hover{border-color:var(--accent)}
+.casa button[aria-pressed=true]{background:var(--glow);border-color:var(--bar);color:var(--accent)}
+.casa .bars{display:grid;row-gap:.72em;line-height:1.24;font-size:clamp(.94rem,1.9vw,1.05rem);font-variant-numeric:tabular-nums}
+.casa .bar{display:grid;grid-template-columns:5.25em minmax(0,1fr) 4.65em;align-items:center;gap:.62em}
+.casa .bar .track{height:.82em;background:var(--soft);border-radius:2px}
+.casa .bar .track i{display:block;height:100%;width:var(--share);background:var(--bar);border-radius:2px}
+.casa .bar b{text-align:right;white-space:nowrap;font-weight:700}
+.casa .bar .name{font-weight:550}
+.casa .bar .name a{color:inherit;text-decoration-color:var(--bar)}
+.casa .tourism .bar{grid-template-columns:5em minmax(0,1fr) 2em}
+.casa .stock .bar{grid-template-columns:minmax(0,1fr) 5em;row-gap:.46em}
+.casa .stock .name{display:flex;align-items:baseline;gap:.32em .8em;flex-wrap:wrap}
+.casa .stock .name small{font-weight:420;color:var(--muted);font-size:.88em}
+.casa .stock .track{grid-row:2;grid-column:1/-1}
+.casa .stock,.casa .local .bars{row-gap:1.1em}
+.casa .local .bar{grid-template-columns:minmax(0,1fr) 7em;row-gap:.48em}
+.casa .local .track{grid-row:2;grid-column:1/-1;height:.72em}
+.casa .local .bar:not(:first-child) i{background:var(--muted)}
+.casa .keys{display:flex;align-items:center;gap:.7em 1.4em;flex-wrap:wrap;margin:.75em 0;font-size:.94rem;font-weight:600;line-height:1.25}
+.casa .keys span{display:inline-flex;gap:.5em;align-items:center}
+.casa .keys span:before{content:"";width:1.3em;height:0;border-bottom:3px solid var(--bar)}
+.casa .keys span+span:before{border-bottom:3px dashed var(--muted)}
+.casa .plot{white-space:nowrap;overflow-wrap:normal;position:relative;height:clamp(185px,32vw,272px);margin:1.42em 3.45em 2.45em 2.38em;font-variant-numeric:tabular-nums;font-size:.91rem}
+.casa .plot svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.casa .plot svg path{vector-effect:non-scaling-stroke;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;fill:none;stroke:var(--bar)}
+.casa .plot svg path+path{stroke:var(--muted);stroke-dasharray:6 6;stroke-width:2.4}
+.casa .plot .grid{position:absolute;height:1px;left:0;width:100%;background:var(--soft)}
+.casa .grid span{position:absolute;right:calc(100% + .56em);transform:translateY(-50%);color:var(--muted)}
+.casa .plot .year{position:absolute;top:calc(100% + .56em);transform:translateX(-50%);color:var(--muted)}
+.casa .point{position:absolute;transform:translate(-50%,50%);width:7px;height:7px;background:var(--bar);border-radius:50%}
+.casa .point.gray{background:var(--muted);border-radius:0}
+.casa .plot .end{position:absolute;left:calc(100% + .37em);line-height:1;transform:translateY(50%);font-size:1.03em;color:var(--accent);font-weight:750}
+.casa .end.gray{color:var(--text)}
+.casa .plot.permits{margin-top:2.2em;margin-right:1.15em;margin-left:2.9em}
+.casa .col{position:absolute;bottom:0;background:var(--bar);border-radius:2px 2px 0 0}
+.casa .col:after{white-space:nowrap;content:attr(data-val);line-height:1.18;position:absolute;left:50%;bottom:calc(100% + .18em);transform:translateX(-50%);font-size:.95em;font-weight:680}
+.casa details{font-size:.93rem;margin:1em 0 0}
+.casa summary{cursor:pointer;color:var(--accent);font-weight:660;width:fit-content}
+.casa table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-top:.6em;line-height:1.3}
+.casa td,.casa th{padding:.6em .38em;text-align:right;border-bottom:1px solid var(--line)}
+.casa th:first-child{text-align:left;padding-left:0}
+.casa td:last-child,.casa th:last-child{padding-right:0}
+.casa tbody th{font-weight:500}
+.casa .sources{border-top:1px solid var(--line);margin-top:2.8em;padding-top:1.5em}
+.casa .sources h2{margin-top:0}
+.casa .sources ol{padding-left:1.65em;font-size:.97rem;line-height:1.48}
+.casa .sources li{padding:.73em .48em;border-left:3px solid transparent;border-bottom:1px solid var(--line)}
+.casa .sources li:target{background:var(--glow);border-left-color:var(--bar)}
+.casa li::marker{font-variant-numeric:tabular-nums;color:var(--muted)}
+.casa .sources .back{display:inline-block;font-size:.92em;color:var(--muted);margin-left:.5em}
+.casa .sources li strong{font-weight:650}
+.casa .sources .refs{display:block;margin-top:.23em}
+.casa [id^="r-"]:target{background:var(--glow);outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:900px){
+ .casa{--anchor-gap:156px}
+ .site-header .header-tools,.site-header .header-inner>.sun{grid-area:1/2}
+ .site-header .nav{min-width:0}
+}
+@media(max-width:560px){
+ .casa{padding-inline:6px}
+ .casa .viz{margin:1.7em 0;padding-top:1.06em}
+ .casa .bar{column-gap:.38em}
+ .casa .switch{gap:.44em}
+ .casa button{font-size:.865rem;padding:.54em .7em}
+ .casa .plot{font-size:.82rem}
+ .casa .keys{font-size:.89rem}
+ .casa .sources ol{padding-left:1.3em}
+ .casa .stock .name{display:block}
+ .casa .stock .name small{display:block;margin-top:.21em}
+}
+@media(max-width:365px){
+ .site-header .brand{gap:6px}
+ .site-header .brand-tag{font-size:.68rem}
+ .site-header .brand-name{font-size:.87rem}
+ .casa .bar{font-size:.885rem}
+ .casa .plot{font-size:.755rem}
+ .casa button{padding:.48em .62em}
+}
+@media print{
+ .site-header,.footer,.casa .contents,.casa .switch,.casa .jumplink,.casa .back,.casa .data-link{display:none!important}
+ :root,html[data-theme]{--bg:#fff;--text:#111;--muted:#444;--line:#ccc}
+ .casa{--accent:#9a3003;font-size:11.5pt;max-width:none;padding-top:0;line-height:1.45}
+ .casa .viz{break-inside:avoid;print-color-adjust:exact}
+ .casa .viz h4,.casa h3,.casa h2{break-after:avoid}
+}
