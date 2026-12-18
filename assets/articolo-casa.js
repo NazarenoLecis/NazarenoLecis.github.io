@@ -43,6 +43,53 @@
     });
   }
 
+  const table = page.querySelector('#cities');
+  const body = table.tBodies[0];
+  const places = Array.from(body.rows);
+  const decimal = value => value.toLocaleString('it-IT', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  function showCities() {
+    const metres = Number(active('sqm'));
+    const wage = Number(active('salary'));
+    let expensive = 0;
+    places.forEach(row => {
+      const monthly = Number(row.dataset.rent) * metres;
+      const price = Number(row.dataset.sale) * metres;
+      const share = 1200 * monthly / wage;
+      if (share > 30) expensive++;
+      row.cells[1].querySelector('strong').textContent = decimal(share) + '%';
+      row.cells[2].querySelector('strong').textContent = decimal(price / wage);
+      row.cells[1].querySelector('a').textContent = money(monthly, 0) + '/mese';
+      row.cells[2].querySelector('a').textContent = money(price, 0);
+    });
+    const suffix = expensive === 1 ? '1 capoluogo su 20.' : expensive + ' capoluoghi su 20.';
+    const label = 'Per ' + metres + ' m² e ' + money(wage, 0) + ' netti l’anno, ';
+    page.querySelector('#pay-summary').textContent = label +
+      (expensive ? 'l’affitto supera il 30% dello stipendio in ' + suffix :
+        'l’affitto resta entro il 30% dello stipendio in tutti i 20 capoluoghi.');
+  }
+  const headers = Array.from(table.querySelectorAll('th[data-order]'));
+  headers.forEach(th => {
+    const field = th.dataset.order;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.title = 'Ordina per ' + th.firstChild.textContent.toLowerCase();
+    button.appendChild(th.firstChild);
+    th.prepend(button);
+    button.addEventListener('click', () => {
+      const prior = th.getAttribute('aria-sort');
+      const asc = prior ? prior === 'descending' : field === 'name';
+      headers.forEach(h => h.removeAttribute('aria-sort'));
+      th.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+      const compare = (a,b) => a.cells[0].textContent.localeCompare(b.cells[0].textContent, 'it');
+      places.sort((a,b) => {
+        const d = field === 'name' ? compare(a,b) : Number(a.dataset[field]) - Number(b.dataset[field]);
+        return (asc ? d : -d) || compare(a,b);
+      });
+      body.append(...places);
+    });
+  });
+
+
   page.querySelectorAll('[data-switch]').forEach(group => {
     group.hidden = false;
     group.addEventListener('click', event => {
@@ -52,6 +99,7 @@
         button.setAttribute('aria-pressed', String(button === target));
       });
       if (group.dataset.switch === 'rent') showRents();
+      else if (group.dataset.switch === 'salary' || group.dataset.switch === 'sqm') showCities();
       else showTowns();
     });
   });

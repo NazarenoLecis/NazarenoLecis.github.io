@@ -95,6 +95,21 @@ html[data-theme="light"] .casa{--accent:#a33810;--bar:#d4460c}
 .casa .sources li strong{font-weight:650}
 .casa .sources .refs{display:block;margin-top:.23em}
 .casa [id^="r-"]:target{background:var(--glow);outline:2px solid var(--accent);outline-offset:2px}
+.casa .salary [data-income] table{margin:.5rem 0 1rem;font-size:clamp(.92rem,2.4vw,1.08rem);line-height:1.28}
+.casa .salary [data-income] :is(th,td){padding-top:.7em;padding-bottom:.7em}
+.casa .salary [data-income] tbody th{font-weight:600}
+.casa .salary [data-income] td strong{color:var(--accent);font-size:1.12em}
+.casa .salary small{display:block;color:var(--muted);font-size:.865em;font-weight:450;margin-top:.18em}
+.casa .salary td small{white-space:nowrap}
+.casa .salary summary{line-height:1.5}
+.casa .salary .nota{margin:.78em 0;font-size:.92rem}
+.casa .salary .switch{margin-top:.2em}
+@media(max-width:365px){
+ .casa .salary [data-income] table{font-size:.86rem}
+ .casa .salary [data-income] td,.casa .salary [data-income] th{padding-inline:.15em}
+ .casa .salary [data-income] th small{font-size:.84em}
+ .casa .salary button{padding-inline:.54em}
+}
 @media(max-width:900px){
  .casa{--anchor-gap:156px}
  .site-header .header-tools,.site-header .header-inner>.sun{grid-area:1/2}
@@ -126,4 +141,43 @@ html[data-theme="light"] .casa{--accent:#a33810;--bar:#d4460c}
  .casa{--accent:#9a3003;font-size:11.5pt;max-width:none;padding-top:0;line-height:1.45}
  .casa .viz{break-inside:avoid;print-color-adjust:exact}
  .casa .viz h4,.casa h3,.casa h2{break-after:avoid}
+}
+.casa #cities td a{color:inherit;text-decoration-color:var(--bar);display:inline-block;padding:.28em 0;white-space:nowrap;line-height:1.35}
+.casa #cities td a:hover{color:var(--accent)}
+.casa #cities th button{border:0;background:transparent;padding:.15em 0;min-height:36px;font-size:inherit;color:inherit;font-weight:700}
+.casa #cities th button:after{content:" ↕";color:var(--accent);font-size:.91em}
+.casa #cities th[aria-sort="descending"] button:after{content:" ↓"}
+.casa #cities th[aria-sort="ascending"] button:after{content:" ↑"}
+.casa #cities th button:hover{text-decoration:underline;text-underline-offset:.2em}
+.casa #cities th small{margin-top:0}
+.casa #cities tbody th{white-space:nowrap}
+.casa #cities td{padding-block:.58em .4em}
+.casa #cities td small{margin-top:0}
+.casa #cities thead th{padding-top:.12em}
+.casa #cities tbody tr:hover{background:var(--glow)}
+.casa #stipendi .switch{display:inline-flex;vertical-align:top;margin:0 .6em .7em 0}
+.casa #pay-summary{margin:0 0 .4em;font-size:1rem;color:var(--text);font-weight:600}
+.casa #stipendi #pay-summary+p{margin-block:.35em}
+.casa details.sale-facts summary{line-height:1.5}
+.casa .sale-facts td{white-space:nowrap}
+.casa .sale-facts th{overflow-wrap:normal}
+@media(max-width:560px){
+ .casa #cities td,.casa #cities th{padding-inline:.16em}
+ .casa #cities td small{font-size:.89em}
+ .casa #cities thead th small{white-space:normal;line-height:1.24}
+ .casa .sale-facts thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .casa .sale-facts tr{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;padding:.5em 0;border-bottom:1px solid var(--line);gap:.2em}
+ .casa .sale-facts tbody th{grid-row:1/4;font-weight:650}
+ .casa .sale-facts tbody th,.casa .sale-facts td{border:0;padding:0}
+ .casa .sale-facts td{display:flex;align-items:baseline;gap:.45em;justify-content:space-between;font-size:.95em}
+ .casa .sale-facts td:before{content:attr(data-caption);color:var(--muted);font-size:.9em}
+}
+@media(max-width:365px){
+ .casa #cities th button{font-size:.94em}
+ .casa #cities td small{font-size:.88em}
+ .casa #cities{font-size:.83rem}
+ .casa #cities thead th small{font-size:.83em}
+ .casa #cities tbody th{font-size:.95em}
+ .casa #stipendi .switch{margin-right:.08em}
+ .casa .sale-facts tr{grid-template-columns:1fr 1.65fr}
 }

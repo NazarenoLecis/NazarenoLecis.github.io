@@ -25,6 +25,22 @@
   var HIGHLIGHT_COLORS = ["#4e79a7", "#59a14f", "#e15759", "#b07aa1", "#76b7b2", "#edc948"];
 
   var indicators = [];
+  var europeExportDate = "";
+  var revisedEarnings = false;
+
+  function fetchEuropeanSeries(indicator) {
+    var published = function () { return fetchJson(staticEuropeUrl(indicator)); };
+    if (indicator.id !== "estat_net_earnings_aw100_eur_a" ||
+        !europeExportDate || europeExportDate >= "2026-11-10") return published();
+
+    // The June export predates the November revision. Use the same country and worker filters.
+    return fetchJson("../../data/crisi-abitativa/earn_nt_net-20261110.json").then(function (snapshot) {
+      var rows = parseEurostat(snapshot);
+      if (!rows.length) return published();
+      revisedEarnings = true;
+      return { records: rows };
+    }).catch(published);
+  }
   var defaultEuropeIndicatorId = null;
 
   var localMetrics = {
@@ -855,6 +871,9 @@
         noteParts.push(escapeHtml(t("Con la base 100 tutte le serie visibili partono da 100 nell'anno scelto e mostrano solo variazioni relative, non livelli assoluti.")));
       }
       noteParts.push(escapeHtml(t(indicator.note || "")));
+      if (indicator.id === "estat_net_earnings_aw100_eur_a" && revisedEarnings) {
+        noteParts.push(escapeHtml(t("Eurostat segnala una discontinuità nella serie italiana nel 2024. Dati aggiornati il 10 novembre 2026.")));
+      }
       noteParts.push(escapeHtml(t("La banda arancione indica il range min-max tra paesi disponibili: non e' una media europea e non misura la distribuzione interna ai singoli paesi.")));
       if (indicator.eu_average_from_countries) {
         noteParts.push(escapeHtml(t("La linea Media UE e' calcolata come media semplice dei paesi disponibili nello stesso anno, quindi resta dentro il range.")));
@@ -945,6 +964,7 @@
 
   function loadEuropeIndex() {
     return fetchJson(EUROPE_INDEX_URL).then(function (payload) {
+      europeExportDate = String(payload.updated_at || "").slice(0, 10);
       indicators = payload.indicators || [];
       defaultEuropeIndicatorId = payload.default_indicator || (indicators[0] && indicators[0].id) || null;
       if (!indicators.length) throw new Error(t("indice Eurostat vuoto"));
@@ -966,7 +986,7 @@
       renderMessage("europeChart", "Caricamento...", true);
       byId("europeComment").textContent = t("Caricamento in corso.");
     }
-    return fetchJson(staticEuropeUrl(indicator)).then(function (payload) {
+    return fetchEuropeanSeries(indicator).then(function (payload) {
       state.europeCache[indicator.id] = payload.records || [];
       state.europeData = state.europeCache[indicator.id];
       populateCountryControl(state.europeData);
