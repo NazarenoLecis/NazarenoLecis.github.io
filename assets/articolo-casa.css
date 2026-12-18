@@ -252,3 +252,76 @@ html[data-theme="light"] .casa{--accent:#a33810;--bar:#d4460c}
  .casa #europa svg text{font-size:14px}
  .casa #europa svg .endvalue{font-size:14.5px}
 }
+
+/* Construction period, project times and costs. */
+.casa .inventory .switch{margin-bottom:.55em}
+.casa .inventory .age-kicker{font-size:.98rem;line-height:1.45;margin:.8rem 0 1.15rem}
+.casa .inventory .bar{grid-template-columns:7.3em minmax(0,1fr) 3.9em}
+.casa .inventory .bar small{display:block;color:var(--muted);font-size:.84em;font-weight:450;margin-top:.14em}
+.casa .inventory .bars{row-gap:.64em}
+.casa .inventory .bar .track{height:.73em}
+.casa .inventory [data-vintage]+[data-vintage]{margin-top:1.15rem}
+.casa .months,.casa .build-budget{font-size:clamp(.95rem,2.1vw,1.08rem)}
+.casa .months thead th{vertical-align:bottom}
+.casa .months th:first-child{width:24%}
+.casa .months :is(th,td):nth-child(2){width:14%;text-align:center}
+.casa .months td:nth-child(2){color:var(--muted)}
+.casa .months td:nth-child(n+3){width:31%;padding-inline-start:1.5em}
+.casa .months td,.casa .months tbody th{padding-block:.42em}
+.casa .months .time-meter{display:block;position:relative;padding-bottom:.38em}
+.casa .months .time-meter:before,.casa .months .time-meter:after{content:"";position:absolute;bottom:0;left:0;height:.25em;border-radius:1px}
+.casa .months .time-meter:before{width:100%;background:var(--soft)}
+.casa .months .time-meter:after{width:var(--pct);background:var(--muted)}
+.casa .months td:last-child .time-meter:after{background:var(--bar)}
+.casa .buildtime details p{font-size:.94rem;line-height:1.5}
+.casa .buildtime summary,.casa .building-cost summary{line-height:1.48}
+.casa .plot.building-line{margin:1.6em 4.55em 2.45em 3.3em}
+.casa .build-budget :is(td,th:not(:first-child)){white-space:nowrap}
+.casa .build-budget tfoot{font-weight:750}
+.casa .build-budget tbody tr:first-child td:last-child{font-weight:750;color:var(--accent)}
+.casa .build-budget th:first-child{max-width:23em;hyphens:auto}
+@media (max-width:550px){
+ .casa .months,.casa .build-budget{font-size:clamp(.8rem,3.8vw,.95rem)}
+ .casa .months :is(th,td){padding-inline:.25em;white-space:nowrap}
+ .casa .months :is(th,td):first-child{padding-left:0}
+ .casa .months :is(th,td):last-child{padding-right:0}
+ .casa .months td:nth-child(n+3){padding-inline-start:.6em}
+ .casa .inventory .switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em}
+ .casa .inventory .switch button{padding-inline:.2em;font-size:clamp(.82rem,3.95vw,.94rem)}
+ .casa .inventory .bar{grid-template-columns:7em minmax(0,1fr) 3.5em}
+ .casa .inventory .bar small{font-size:.9em}
+ .casa .inventory .age-kicker{font-size:.92rem}
+ .casa .building-cost table{font-size:.9rem}
+ .casa .build-budget :is(th,td){padding-inline:.22em}
+ .casa .build-budget th:first-child{padding-left:0}
+ .casa .build-budget td:last-child{padding-right:0}
+}
+@media print{
+ .casa .inventory .switch{display:none}
+ .casa .inventory [data-vintage][hidden]{display:block!important}
+ .casa .inventory{break-inside:auto}
+ .casa .inventory [data-vintage]{break-inside:avoid}
+}
+
+
+.casa .inventory .bar{grid-template-columns:7.8em minmax(0,1fr) 3.5em}
+.casa .inventory .bar .name{letter-spacing:-.02em}
+.casa .inventory .bar .name small{letter-spacing:normal}
+.casa .months td:nth-child(3){padding-right:0}
+.casa .months th:nth-child(3){padding-right:0}
+.casa .lot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(.24rem,2.1vw,1.5rem);text-align:center;line-height:1.4;font-variant-numeric:tabular-nums;font-size:clamp(.95rem,2.3vw,1.08rem)}
+.casa .lot-label{font-weight:680;white-space:nowrap;letter-spacing:-.015em}
+.casa .lot-label span,.casa .lot-surface{color:var(--muted);font-weight:480}
+.casa .lot-block{display:grid;grid-template-rows:repeat(7,1fr);row-gap:3px;margin:.8rem auto .5rem;max-width:151px;min-width:0;width:92%;aspect-ratio:1/1.18}
+.casa .lot-block span{display:grid;grid-template-columns:repeat(4,1fr);column-gap:3px}
+.casa .lot-block i{display:block;background:var(--muted);border-radius:1px}
+.casa .lot-block .new i{background:var(--bar)}
+.casa .lot-block .clear i{visibility:hidden}
+.casa .lot-block .unbuilt i{background:none;border:1px dashed var(--muted)}
+.casa .lot-option:last-child strong{color:var(--accent)}
+.casa .lot-option strong{font-size:1.08em}
+@media (max-width:520px){
+ .casa .lot-grid{font-size:clamp(.74rem,3.8vw,.94rem);column-gap:.22rem}
+ .casa .lot-block{width:89%;aspect-ratio:1/1.32}
+ .casa .lot-block,.casa .lot-block span{gap:2px}
+}

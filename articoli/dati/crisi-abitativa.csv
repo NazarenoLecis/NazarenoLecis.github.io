@@ -689,3 +689,287 @@ Localizzazione;Italia;2023;Distribuzione delle abitazioni senza residenti;% del 
 Localizzazione;Zone rurali;2023;Distribuzione delle abitazioni senza residenti;% del totale senza residenti;38,233005;Istat, Abitazioni occupate, prospetto 3
 Localizzazione;Piccole città e sobborghi;2023;Distribuzione delle abitazioni senza residenti;% del totale senza residenti;43,689458;Istat, Abitazioni occupate, prospetto 3
 Localizzazione;Città;2023;Distribuzione delle abitazioni senza residenti;% del totale senza residenti;18,077537;Istat, Abitazioni occupate, prospetto 3
+Epoca di costruzione;Italia;2021;Totale abitazioni;numero;35271829;Istat, Censimento 2021, Caratteristiche delle abitazioni, prospetto 5
+Epoca di costruzione;Italia;2021;Abitazioni in edifici ultimati entro il 1980;% del totale;68,253175;Istat, Censimento 2021, Caratteristiche delle abitazioni, prospetto 5
+Epoca di costruzione;Italia;2021;Abitazioni, Prima del 1919;numero;3342298;Istat, Censimento 2021, Caratteristiche delle abitazioni, prospetto 5
+Epoca di costruzione;Italia;2021;Abitazioni, Prima del 1919;% del totale;9,475828;Istat, Censimento 2021, Caratteristiche delle abitazioni, prospetto 5
+Epoca di costruzione;Italia;2021;Abitazioni, 1919–1945;numero;2965710;Istat, Censimento 2021, Caratteristiche delle abitazioni, prospetto 5
+Epoca di costruzione;Italia;2021;Abitazioni, 1919–1945;% del totale;8,408155;Istat, Censimento 2021, Caratteristiche delle abitazioni, prospetto 5
+Epoca di costruzione;Italia;2021;Abitazioni, 1946–1960;numero;5108277;Istat, Censimento 2021, Caratteristiche delle abitazioni, prospetto 5
+Epoca di costruzione;Italia;2021;Abitazioni, 1946–1960;% del totale;14,482597;Istat, Censimento 2021, Caratteristiche delle abitazioni, prospetto 5
+Epoca di costruzione;Italia;2021;Abitazioni, 1961–1980;numero;12657858;Istat, Censimento 2021, Caratteristiche delle abitazioni, prospetto 5
+Epoca di costruzione;Italia;2021;Abitazioni, 1961–1980;% del totale;35,886594;Istat, Censimento 2021, Caratteristiche delle abitazioni, prospetto 5
+Epoca di costruzione;Italia;2021;Abitazioni, 1981–2000;numero;7192095;Istat, Censimento 2021, Caratteristiche delle abitazioni, prospetto 5
+Epoca di costruzione;Italia;2021;Abitazioni, 1981–2000;% del totale;20,390479;Istat, Censimento 2021, Caratteristiche delle abitazioni, prospetto 5
+Epoca di costruzione;Italia;2021;Abitazioni, 2001–2010;numero;2993959;Istat, Censimento 2021, Caratteristiche delle abitazioni, prospetto 5
+Epoca di costruzione;Italia;2021;Abitazioni, 2001–2010;% del totale;8,488244;Istat, Censimento 2021, Caratteristiche delle abitazioni, prospetto 5
+Epoca di costruzione;Italia;2021;Abitazioni, 2011–2015;numero;690529;Istat, Censimento 2021, Caratteristiche delle abitazioni, prospetto 5
+Epoca di costruzione;Italia;2021;Abitazioni, 2011–2015;% del totale;1,957735;Istat, Censimento 2021, Caratteristiche delle abitazioni, prospetto 5
+Epoca di costruzione;Italia;2021;Abitazioni, 2016–2021;numero;321103;Istat, Censimento 2021, Caratteristiche delle abitazioni, prospetto 5
+Epoca di costruzione;Italia;2021;Abitazioni, 2016–2021;% del totale;0,910367;Istat, Censimento 2021, Caratteristiche delle abitazioni, prospetto 5
+Epoca di costruzione;Italia;2018;Totale edifici residenziali;numero;12420403;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Epoca di costruzione;Italia;2018;Edifici residenziali ultimati entro il 1980;% del totale;72,693479;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Epoca di costruzione;Italia;2018;Edifici residenziali, Prima del 1919;numero;1832503;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Epoca di costruzione;Italia;2018;Edifici residenziali, Prima del 1919;% del totale;14,753974;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Epoca di costruzione;Italia;2018;Edifici residenziali, 1919–1945;numero;1327007;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Epoca di costruzione;Italia;2018;Edifici residenziali, 1919–1945;% del totale;10,68409;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Epoca di costruzione;Italia;2018;Edifici residenziali, 1946–1960;numero;1700834;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Epoca di costruzione;Italia;2018;Edifici residenziali, 1946–1960;% del totale;13,693871;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Epoca di costruzione;Italia;2018;Edifici residenziali, 1961–1970;numero;2050830;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Epoca di costruzione;Italia;2018;Edifici residenziali, 1961–1970;% del totale;16,511783;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Epoca di costruzione;Italia;2018;Edifici residenziali, 1971–1980;numero;2117649;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Epoca di costruzione;Italia;2018;Edifici residenziali, 1971–1980;% del totale;17,049761;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Epoca di costruzione;Italia;2018;Edifici residenziali, 1981–1990;numero;1462766;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Epoca di costruzione;Italia;2018;Edifici residenziali, 1981–1990;% del totale;11,777122;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Epoca di costruzione;Italia;2018;Edifici residenziali, 1991–2000;numero;871017;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Epoca di costruzione;Italia;2018;Edifici residenziali, 1991–2000;% del totale;7,012792;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Epoca di costruzione;Italia;2018;Edifici residenziali, 2001–2005;numero;465092;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Epoca di costruzione;Italia;2018;Edifici residenziali, 2001–2005;% del totale;3,744581;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Epoca di costruzione;Italia;2018;Edifici residenziali, 2006–2011;numero;359991;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Epoca di costruzione;Italia;2018;Edifici residenziali, 2006–2011;% del totale;2,898384;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Epoca di costruzione;Italia;2018;Edifici residenziali, 2012–2018;numero;232714;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Epoca di costruzione;Italia;2018;Edifici residenziali, 2012–2018;% del totale;1,873643;ENEA, La consistenza del parco immobiliare nazionale, tabella 4, dati STREPIN
+Tempi degli interventi residenziali;Ancona;Campione al 2025;Progetti nel campione;numero;33;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 82
+Tempi degli interventi residenziali;Ancona;Campione al 2025;Dall’acquisto dell’area all’avvio dei lavori;mesi, media;17,1;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 82
+Tempi degli interventi residenziali;Ancona;Campione al 2025;Dall’inizio alla fine dei lavori;mesi, media;65,3;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 82
+Tempi degli interventi residenziali;Bari;Campione al 2025;Progetti nel campione;numero;76;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 90
+Tempi degli interventi residenziali;Bari;Campione al 2025;Dall’acquisto dell’area all’avvio dei lavori;mesi, media;29,5;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 90
+Tempi degli interventi residenziali;Bari;Campione al 2025;Dall’inizio alla fine dei lavori;mesi, media;31,9;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 90
+Tempi degli interventi residenziali;Cagliari;Campione al 2025;Progetti nel campione;numero;51;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 92
+Tempi degli interventi residenziali;Cagliari;Campione al 2025;Dall’acquisto dell’area all’avvio dei lavori;mesi, media;27,5;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 92
+Tempi degli interventi residenziali;Cagliari;Campione al 2025;Dall’inizio alla fine dei lavori;mesi, media;31,4;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 92
+Tempi degli interventi residenziali;Campobasso;Campione al 2025;Progetti nel campione;numero;39;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 85
+Tempi degli interventi residenziali;Campobasso;Campione al 2025;Dall’acquisto dell’area all’avvio dei lavori;mesi, media;27,9;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 85
+Tempi degli interventi residenziali;Campobasso;Campione al 2025;Dall’inizio alla fine dei lavori;mesi, media;61,7;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 85
+Tempi degli interventi residenziali;Firenze;Campione al 2025;Progetti nel campione;numero;12;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 98
+Tempi degli interventi residenziali;Firenze;Campione al 2025;Dall’acquisto dell’area all’avvio dei lavori;mesi, media;3,7;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 98
+Tempi degli interventi residenziali;Firenze;Campione al 2025;Dall’inizio alla fine dei lavori;mesi, media;30,8;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 98
+Tempi degli interventi residenziali;Milano;Campione al 2025;Progetti nel campione;numero;54;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 78
+Tempi degli interventi residenziali;Milano;Campione al 2025;Dall’acquisto dell’area all’avvio dei lavori;mesi, media;22,7;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 78
+Tempi degli interventi residenziali;Milano;Campione al 2025;Dall’inizio alla fine dei lavori;mesi, media;35,5;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 78
+Tempi degli interventi residenziali;Napoli;Campione al 2025;Progetti nel campione;numero;3;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 68
+Tempi degli interventi residenziali;Napoli;Campione al 2025;Dall’acquisto dell’area all’avvio dei lavori;mesi, media;8,3;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 68
+Tempi degli interventi residenziali;Napoli;Campione al 2025;Dall’inizio alla fine dei lavori;mesi, media;30,0;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 68
+Tempi degli interventi residenziali;Palermo;Campione al 2025;Progetti nel campione;numero;61;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 95
+Tempi degli interventi residenziali;Palermo;Campione al 2025;Dall’acquisto dell’area all’avvio dei lavori;mesi, media;36,9;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 95
+Tempi degli interventi residenziali;Palermo;Campione al 2025;Dall’inizio alla fine dei lavori;mesi, media;28,0;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 95
+Tempi degli interventi residenziali;Perugia;Campione al 2025;Progetti nel campione;numero;55;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 101
+Tempi degli interventi residenziali;Perugia;Campione al 2025;Dall’acquisto dell’area all’avvio dei lavori;mesi, media;30,3;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 101
+Tempi degli interventi residenziali;Perugia;Campione al 2025;Dall’inizio alla fine dei lavori;mesi, media;35,9;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 101
+Tempi degli interventi residenziali;Roma;Campione al 2025;Progetti nel campione;numero;138;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 105
+Tempi degli interventi residenziali;Roma;Campione al 2025;Dall’acquisto dell’area all’avvio dei lavori;mesi, media;37,7;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 105
+Tempi degli interventi residenziali;Roma;Campione al 2025;Dall’inizio alla fine dei lavori;mesi, media;32,0;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 105
+Tempi degli interventi residenziali;Torino;Campione al 2025;Progetti nel campione;numero;16;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 87
+Tempi degli interventi residenziali;Torino;Campione al 2025;Dall’acquisto dell’area all’avvio dei lavori;mesi, media;13,1;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 87
+Tempi degli interventi residenziali;Torino;Campione al 2025;Dall’inizio alla fine dei lavori;mesi, media;20,7;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 87
+Tempi degli interventi residenziali;Venezia;Campione al 2025;Progetti nel campione;numero;57;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 103
+Tempi degli interventi residenziali;Venezia;Campione al 2025;Dall’acquisto dell’area all’avvio dei lavori;mesi, media;13,9;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 103
+Tempi degli interventi residenziali;Venezia;Campione al 2025;Dall’inizio alla fine dei lavori;mesi, media;28,1;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 103
+Tempi delle sole nuove costruzioni;Roma;Campione al 2025;Progetti nel campione;numero;112;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 106
+Tempi delle sole nuove costruzioni;Roma;Campione al 2025;Dall’acquisto dell’area all’avvio dei lavori;mesi, media;40,7;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 106
+Tempi delle sole nuove costruzioni;Roma;Campione al 2025;Dall’inizio alla fine dei lavori;mesi, media;31,3;Agenzia delle Entrate e ABI, Rapporto immobiliare 2026, tabella 106
+Costi diretti di costruzione;Italia;2019-10;Fabbricato residenziale, indice mensile;2021 = 100;95,8;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2019-10;Variazione rispetto a ottobre 2019;%;0,0;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2019-11;Fabbricato residenziale, indice mensile;2021 = 100;95,8;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2019-11;Variazione rispetto a ottobre 2019;%;0,0;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2019-12;Fabbricato residenziale, indice mensile;2021 = 100;95,8;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2019-12;Variazione rispetto a ottobre 2019;%;0,0;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-01;Fabbricato residenziale, indice mensile;2021 = 100;95,9;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-01;Variazione rispetto a ottobre 2019;%;0,104384;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-02;Fabbricato residenziale, indice mensile;2021 = 100;95,9;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-02;Variazione rispetto a ottobre 2019;%;0,104384;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-03;Fabbricato residenziale, indice mensile;2021 = 100;95,9;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-03;Variazione rispetto a ottobre 2019;%;0,104384;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-04;Fabbricato residenziale, indice mensile;2021 = 100;96,0;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-04;Variazione rispetto a ottobre 2019;%;0,208768;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-05;Fabbricato residenziale, indice mensile;2021 = 100;95,8;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-05;Variazione rispetto a ottobre 2019;%;0,0;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-06;Fabbricato residenziale, indice mensile;2021 = 100;95,8;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-06;Variazione rispetto a ottobre 2019;%;0,0;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-07;Fabbricato residenziale, indice mensile;2021 = 100;95,9;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-07;Variazione rispetto a ottobre 2019;%;0,104384;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-08;Fabbricato residenziale, indice mensile;2021 = 100;95,9;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-08;Variazione rispetto a ottobre 2019;%;0,104384;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-09;Fabbricato residenziale, indice mensile;2021 = 100;96,8;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-09;Variazione rispetto a ottobre 2019;%;1,043841;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-10;Fabbricato residenziale, indice mensile;2021 = 100;96,8;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-10;Variazione rispetto a ottobre 2019;%;1,043841;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-11;Fabbricato residenziale, indice mensile;2021 = 100;96,8;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-11;Variazione rispetto a ottobre 2019;%;1,043841;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-12;Fabbricato residenziale, indice mensile;2021 = 100;96,8;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2020-12;Variazione rispetto a ottobre 2019;%;1,043841;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-01;Fabbricato residenziale, indice mensile;2021 = 100;97,5;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-01;Variazione rispetto a ottobre 2019;%;1,77453;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-02;Fabbricato residenziale, indice mensile;2021 = 100;97,6;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-02;Variazione rispetto a ottobre 2019;%;1,878914;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-03;Fabbricato residenziale, indice mensile;2021 = 100;98,1;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-03;Variazione rispetto a ottobre 2019;%;2,400835;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-04;Fabbricato residenziale, indice mensile;2021 = 100;98,7;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-04;Variazione rispetto a ottobre 2019;%;3,02714;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-05;Fabbricato residenziale, indice mensile;2021 = 100;99,3;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-05;Variazione rispetto a ottobre 2019;%;3,653445;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-06;Fabbricato residenziale, indice mensile;2021 = 100;100,0;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-06;Variazione rispetto a ottobre 2019;%;4,384134;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-07;Fabbricato residenziale, indice mensile;2021 = 100;100,5;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-07;Variazione rispetto a ottobre 2019;%;4,906054;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-08;Fabbricato residenziale, indice mensile;2021 = 100;101,0;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-08;Variazione rispetto a ottobre 2019;%;5,427975;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-09;Fabbricato residenziale, indice mensile;2021 = 100;101,2;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-09;Variazione rispetto a ottobre 2019;%;5,636743;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-10;Fabbricato residenziale, indice mensile;2021 = 100;101,5;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-10;Variazione rispetto a ottobre 2019;%;5,949896;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-11;Fabbricato residenziale, indice mensile;2021 = 100;102,2;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-11;Variazione rispetto a ottobre 2019;%;6,680585;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-12;Fabbricato residenziale, indice mensile;2021 = 100;102,6;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2021-12;Variazione rispetto a ottobre 2019;%;7,098121;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-01;Fabbricato residenziale, indice mensile;2021 = 100;105,4;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-01;Variazione rispetto a ottobre 2019;%;10,020877;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-02;Fabbricato residenziale, indice mensile;2021 = 100;106,0;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-02;Variazione rispetto a ottobre 2019;%;10,647182;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-03;Fabbricato residenziale, indice mensile;2021 = 100;109,7;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-03;Variazione rispetto a ottobre 2019;%;14,509395;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-04;Fabbricato residenziale, indice mensile;2021 = 100;111,9;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-04;Variazione rispetto a ottobre 2019;%;16,805846;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-05;Fabbricato residenziale, indice mensile;2021 = 100;112,8;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-05;Variazione rispetto a ottobre 2019;%;17,745303;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-06;Fabbricato residenziale, indice mensile;2021 = 100;112,9;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-06;Variazione rispetto a ottobre 2019;%;17,849687;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-07;Fabbricato residenziale, indice mensile;2021 = 100;112,8;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-07;Variazione rispetto a ottobre 2019;%;17,745303;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-08;Fabbricato residenziale, indice mensile;2021 = 100;113,4;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-08;Variazione rispetto a ottobre 2019;%;18,371608;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-09;Fabbricato residenziale, indice mensile;2021 = 100;114,1;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-09;Variazione rispetto a ottobre 2019;%;19,102296;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-10;Fabbricato residenziale, indice mensile;2021 = 100;114,6;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-10;Variazione rispetto a ottobre 2019;%;19,624217;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-11;Fabbricato residenziale, indice mensile;2021 = 100;114,8;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-11;Variazione rispetto a ottobre 2019;%;19,832985;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-12;Fabbricato residenziale, indice mensile;2021 = 100;114,8;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2022-12;Variazione rispetto a ottobre 2019;%;19,832985;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-01;Fabbricato residenziale, indice mensile;2021 = 100;114,8;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-01;Variazione rispetto a ottobre 2019;%;19,832985;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-02;Fabbricato residenziale, indice mensile;2021 = 100;114,4;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-02;Variazione rispetto a ottobre 2019;%;19,415449;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-03;Fabbricato residenziale, indice mensile;2021 = 100;114,2;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-03;Variazione rispetto a ottobre 2019;%;19,206681;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-04;Fabbricato residenziale, indice mensile;2021 = 100;114,2;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-04;Variazione rispetto a ottobre 2019;%;19,206681;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-05;Fabbricato residenziale, indice mensile;2021 = 100;113,9;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-05;Variazione rispetto a ottobre 2019;%;18,893528;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-06;Fabbricato residenziale, indice mensile;2021 = 100;113,6;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-06;Variazione rispetto a ottobre 2019;%;18,580376;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-07;Fabbricato residenziale, indice mensile;2021 = 100;114,7;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-07;Variazione rispetto a ottobre 2019;%;19,728601;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-08;Fabbricato residenziale, indice mensile;2021 = 100;114,5;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-08;Variazione rispetto a ottobre 2019;%;19,519833;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-09;Fabbricato residenziale, indice mensile;2021 = 100;114,3;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-09;Variazione rispetto a ottobre 2019;%;19,311065;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-10;Fabbricato residenziale, indice mensile;2021 = 100;114,1;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-10;Variazione rispetto a ottobre 2019;%;19,102296;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-11;Fabbricato residenziale, indice mensile;2021 = 100;114,0;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-11;Variazione rispetto a ottobre 2019;%;18,997912;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-12;Fabbricato residenziale, indice mensile;2021 = 100;114,2;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2023-12;Variazione rispetto a ottobre 2019;%;19,206681;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-01;Fabbricato residenziale, indice mensile;2021 = 100;114,1;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-01;Variazione rispetto a ottobre 2019;%;19,102296;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-02;Fabbricato residenziale, indice mensile;2021 = 100;114,0;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-02;Variazione rispetto a ottobre 2019;%;18,997912;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-03;Fabbricato residenziale, indice mensile;2021 = 100;114,1;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-03;Variazione rispetto a ottobre 2019;%;19,102296;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-04;Fabbricato residenziale, indice mensile;2021 = 100;114,1;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-04;Variazione rispetto a ottobre 2019;%;19,102296;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-05;Fabbricato residenziale, indice mensile;2021 = 100;114,3;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-05;Variazione rispetto a ottobre 2019;%;19,311065;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-06;Fabbricato residenziale, indice mensile;2021 = 100;114,3;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-06;Variazione rispetto a ottobre 2019;%;19,311065;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-07;Fabbricato residenziale, indice mensile;2021 = 100;114,2;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-07;Variazione rispetto a ottobre 2019;%;19,206681;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-08;Fabbricato residenziale, indice mensile;2021 = 100;114,3;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-08;Variazione rispetto a ottobre 2019;%;19,311065;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-09;Fabbricato residenziale, indice mensile;2021 = 100;114,1;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-09;Variazione rispetto a ottobre 2019;%;19,102296;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-10;Fabbricato residenziale, indice mensile;2021 = 100;114,0;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-10;Variazione rispetto a ottobre 2019;%;18,997912;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-11;Fabbricato residenziale, indice mensile;2021 = 100;114,2;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-11;Variazione rispetto a ottobre 2019;%;19,206681;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-12;Fabbricato residenziale, indice mensile;2021 = 100;114,2;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2024-12;Variazione rispetto a ottobre 2019;%;19,206681;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-01;Fabbricato residenziale, indice mensile;2021 = 100;114,1;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-01;Variazione rispetto a ottobre 2019;%;19,102296;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-02;Fabbricato residenziale, indice mensile;2021 = 100;115,3;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-02;Variazione rispetto a ottobre 2019;%;20,354906;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-03;Fabbricato residenziale, indice mensile;2021 = 100;116,1;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-03;Variazione rispetto a ottobre 2019;%;21,189979;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-04;Fabbricato residenziale, indice mensile;2021 = 100;116,5;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-04;Variazione rispetto a ottobre 2019;%;21,607516;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-05;Fabbricato residenziale, indice mensile;2021 = 100;116,5;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-05;Variazione rispetto a ottobre 2019;%;21,607516;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-06;Fabbricato residenziale, indice mensile;2021 = 100;116,4;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-06;Variazione rispetto a ottobre 2019;%;21,503132;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-07;Fabbricato residenziale, indice mensile;2021 = 100;116,5;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-07;Variazione rispetto a ottobre 2019;%;21,607516;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-08;Fabbricato residenziale, indice mensile;2021 = 100;116,7;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-08;Variazione rispetto a ottobre 2019;%;21,816284;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-09;Fabbricato residenziale, indice mensile;2021 = 100;116,5;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-09;Variazione rispetto a ottobre 2019;%;21,607516;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-10;Fabbricato residenziale, indice mensile;2021 = 100;116,4;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-10;Variazione rispetto a ottobre 2019;%;21,503132;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-11;Fabbricato residenziale, indice mensile;2021 = 100;116,6;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-11;Variazione rispetto a ottobre 2019;%;21,7119;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-12;Fabbricato residenziale, indice mensile;2021 = 100;116,8;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2025-12;Variazione rispetto a ottobre 2019;%;21,920668;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2026-01;Fabbricato residenziale, indice mensile;2021 = 100;116,9;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2026-01;Variazione rispetto a ottobre 2019;%;22,025052;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2026-02;Fabbricato residenziale, indice mensile;2021 = 100;117,2;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2026-02;Variazione rispetto a ottobre 2019;%;22,338205;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2026-03;Fabbricato residenziale, indice mensile;2021 = 100;118,9;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2026-03;Variazione rispetto a ottobre 2019;%;24,112735;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2026-04;Fabbricato residenziale, indice mensile;2021 = 100;120,4;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2026-04;Variazione rispetto a ottobre 2019;%;25,678497;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2026-05;Fabbricato residenziale, indice mensile;2021 = 100;120,9;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2026-05;Variazione rispetto a ottobre 2019;%;26,200418;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2026-06;Fabbricato residenziale, indice mensile;2021 = 100;121,1;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2026-06;Variazione rispetto a ottobre 2019;%;26,409186;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2026-07;Fabbricato residenziale, indice mensile;2021 = 100;121,3;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2026-07;Variazione rispetto a ottobre 2019;%;26,617954;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2026-08;Fabbricato residenziale, indice mensile;2021 = 100;121,5;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2026-08;Variazione rispetto a ottobre 2019;%;26,826722;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2026-09;Fabbricato residenziale, indice mensile;2021 = 100;121,5;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2026-09;Variazione rispetto a ottobre 2019;%;26,826722;Istat, indice nazionale del costo di costruzione, Assimpredil ANCE, settembre 2026, allegato 1
+Costi diretti di costruzione;Italia;2026-10;Fabbricato residenziale, indice mensile;2021 = 100;121,8;Istat, indice nazionale del costo di costruzione, Camera di commercio di Milano Monza Brianza Lodi
+Costi diretti di costruzione;Italia;2026-10;Variazione rispetto a ottobre 2019;%;27,139875;Istat, indice nazionale del costo di costruzione, Camera di commercio di Milano Monza Brianza Lodi
+Simulazione di edilizia libera;Milano;2024;Appalto di costruzione;euro;33746625;Cottarelli, Osservatorio CPI, tavola 1 e pp. 4–6
+Simulazione di edilizia libera;Milano;2024;Appalto di costruzione, quota;% del costo;54,089606;Cottarelli, Osservatorio CPI, tavola 1 e pp. 4–6
+Simulazione di edilizia libera;Milano;2024;Area, diritti edificatori e oneri di urbanizzazione;euro;12866516;Cottarelli, Osservatorio CPI, tavola 1 e pp. 4–6
+Simulazione di edilizia libera;Milano;2024;Area, diritti edificatori e oneri di urbanizzazione, quota;% del costo;20,622648;Cottarelli, Osservatorio CPI, tavola 1 e pp. 4–6
+Simulazione di edilizia libera;Milano;2024;Altri costi tecnici e imprevisti;euro;7672011;Cottarelli, Osservatorio CPI, tavola 1 e pp. 4–6
+Simulazione di edilizia libera;Milano;2024;Altri costi tecnici e imprevisti, quota;% del costo;12,296816;Cottarelli, Osservatorio CPI, tavola 1 e pp. 4–6
+Simulazione di edilizia libera;Milano;2024;Gestione, vendita e amministrazione;euro;4512984;Cottarelli, Osservatorio CPI, tavola 1 e pp. 4–6
+Simulazione di edilizia libera;Milano;2024;Gestione, vendita e amministrazione, quota;% del costo;7,233480;Cottarelli, Osservatorio CPI, tavola 1 e pp. 4–6
+Simulazione di edilizia libera;Milano;2024;Oneri finanziari;euro;3592086;Cottarelli, Osservatorio CPI, tavola 1 e pp. 4–6
+Simulazione di edilizia libera;Milano;2024;Oneri finanziari, quota;% del costo;5,757450;Cottarelli, Osservatorio CPI, tavola 1 e pp. 4–6
+Simulazione di edilizia libera;Milano;2024;Totale;euro;62390222;Cottarelli, Osservatorio CPI, tavola 1 e pp. 4–6
+Simulazione di edilizia libera;Milano;2024;Appalto per metro quadro commerciale;euro/m² commerciale;2500;Cottarelli, Osservatorio CPI, tavola 1 e pp. 4–6
+Simulazione di edilizia libera;Milano;2024;Appartamenti;numero;135;Cottarelli, Osservatorio CPI, tavola 1 e pp. 4–6
+Simulazione di edilizia libera;Milano;2024;Box;numero;99;Cottarelli, Osservatorio CPI, tavola 1 e pp. 4–6
+Esempio sui limiti edificatori;Lotto ipotetico;Esempio;4 piani consentiti, indice 1,00 m²/m² · Superficie del lotto;m²;1600;Elaborazione di Nazareno Lecis, ipotesi illustrative
+Esempio sui limiti edificatori;Lotto ipotetico;Esempio;4 piani consentiti, indice 1,00 m²/m² · Superficie massima per piano;m²;400;Elaborazione di Nazareno Lecis, ipotesi illustrative
+Esempio sui limiti edificatori;Lotto ipotetico;Esempio;4 piani consentiti, indice 1,00 m²/m² · Superficie per abitazione incluse le parti comuni;m²;100;Elaborazione di Nazareno Lecis, ipotesi illustrative
+Esempio sui limiti edificatori;Lotto ipotetico;Esempio;4 piani consentiti, indice 1,00 m²/m² · Piani consentiti;piani;4;Elaborazione di Nazareno Lecis, ipotesi illustrative
+Esempio sui limiti edificatori;Lotto ipotetico;Esempio;4 piani consentiti, indice 1,00 m²/m² · Indice massimo;m²/m²;1;Elaborazione di Nazareno Lecis, ipotesi illustrative
+Esempio sui limiti edificatori;Lotto ipotetico;Esempio;4 piani consentiti, indice 1,00 m²/m² · Superficie realizzabile;m²;1600;Elaborazione di Nazareno Lecis, ipotesi illustrative
+Esempio sui limiti edificatori;Lotto ipotetico;Esempio;4 piani consentiti, indice 1,00 m²/m² · Appartamenti realizzabili;abitazioni;16;Elaborazione di Nazareno Lecis, ipotesi illustrative
+Esempio sui limiti edificatori;Lotto ipotetico;Esempio;7 piani consentiti, indice 1,00 m²/m² · Superficie del lotto;m²;1600;Elaborazione di Nazareno Lecis, ipotesi illustrative
+Esempio sui limiti edificatori;Lotto ipotetico;Esempio;7 piani consentiti, indice 1,00 m²/m² · Superficie massima per piano;m²;400;Elaborazione di Nazareno Lecis, ipotesi illustrative
+Esempio sui limiti edificatori;Lotto ipotetico;Esempio;7 piani consentiti, indice 1,00 m²/m² · Superficie per abitazione incluse le parti comuni;m²;100;Elaborazione di Nazareno Lecis, ipotesi illustrative
+Esempio sui limiti edificatori;Lotto ipotetico;Esempio;7 piani consentiti, indice 1,00 m²/m² · Piani consentiti;piani;7;Elaborazione di Nazareno Lecis, ipotesi illustrative
+Esempio sui limiti edificatori;Lotto ipotetico;Esempio;7 piani consentiti, indice 1,00 m²/m² · Indice massimo;m²/m²;1;Elaborazione di Nazareno Lecis, ipotesi illustrative
+Esempio sui limiti edificatori;Lotto ipotetico;Esempio;7 piani consentiti, indice 1,00 m²/m² · Superficie realizzabile;m²;1600;Elaborazione di Nazareno Lecis, ipotesi illustrative
+Esempio sui limiti edificatori;Lotto ipotetico;Esempio;7 piani consentiti, indice 1,00 m²/m² · Appartamenti realizzabili;abitazioni;16;Elaborazione di Nazareno Lecis, ipotesi illustrative
+Esempio sui limiti edificatori;Lotto ipotetico;Esempio;7 piani consentiti, indice 1,75 m²/m² · Superficie del lotto;m²;1600;Elaborazione di Nazareno Lecis, ipotesi illustrative
+Esempio sui limiti edificatori;Lotto ipotetico;Esempio;7 piani consentiti, indice 1,75 m²/m² · Superficie massima per piano;m²;400;Elaborazione di Nazareno Lecis, ipotesi illustrative
+Esempio sui limiti edificatori;Lotto ipotetico;Esempio;7 piani consentiti, indice 1,75 m²/m² · Superficie per abitazione incluse le parti comuni;m²;100;Elaborazione di Nazareno Lecis, ipotesi illustrative
+Esempio sui limiti edificatori;Lotto ipotetico;Esempio;7 piani consentiti, indice 1,75 m²/m² · Piani consentiti;piani;7;Elaborazione di Nazareno Lecis, ipotesi illustrative
+Esempio sui limiti edificatori;Lotto ipotetico;Esempio;7 piani consentiti, indice 1,75 m²/m² · Indice massimo;m²/m²;1,75;Elaborazione di Nazareno Lecis, ipotesi illustrative
+Esempio sui limiti edificatori;Lotto ipotetico;Esempio;7 piani consentiti, indice 1,75 m²/m² · Superficie realizzabile;m²;2800;Elaborazione di Nazareno Lecis, ipotesi illustrative
+Esempio sui limiti edificatori;Lotto ipotetico;Esempio;7 piani consentiti, indice 1,75 m²/m² · Appartamenti realizzabili;abitazioni;28;Elaborazione di Nazareno Lecis, ipotesi illustrative

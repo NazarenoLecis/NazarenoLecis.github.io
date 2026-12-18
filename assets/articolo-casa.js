@@ -100,6 +100,14 @@
     });
   });
 
+  function showVintage() {
+    const chosen = active('vintage');
+    page.querySelectorAll('[data-vintage]').forEach(panel => {
+      panel.hidden = panel.dataset.vintage !== chosen;
+    });
+  }
+  if (page.querySelector('[data-switch="vintage"]')) showVintage();
+
   page.querySelectorAll('[data-switch]').forEach(group => {
     group.hidden = false;
     group.addEventListener('click', event => {
@@ -110,6 +118,7 @@
       });
       if (group.dataset.switch === 'rent') showRents();
       else if (group.dataset.switch === 'sqm') showCities();
+      else if (group.dataset.switch === 'vintage') showVintage();
       else showTowns();
     });
   });
