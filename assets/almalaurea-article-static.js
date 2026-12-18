@@ -1,7 +1,32 @@
 (function () {
   var DATA_VERSION = "v=20260704-5";
   var DATA_URL = "https://data.nazarenolecis.com/almalaurea/almalaurea_article_data.json?" + DATA_VERSION;
-  var TIMESERIES_URL = "https://data.nazarenolecis.com/almalaurea/almalaurea_article_timeseries_data.json?" + DATA_VERSION;
+  var TIMESERIES_URL = "https://data.nazarenolecis.com/almalaurea/almalaurea_timeseries_aggregated_data.json?" + DATA_VERSION;
+  var english = document.documentElement.lang === "en";
+  var locale = english ? "en-GB" : "it-IT";
+  var fields = {
+    "Agrario-Forestale e Veterinario": "Agriculture, forestry and veterinary science",
+    "Architettura e Ingegneria civile": "Architecture and civil engineering",
+    "Arte e Design": "Art and design",
+    "Economico": "Economics",
+    "Educazione e Formazione": "Education and training",
+    "Giuridico": "Law",
+    "Informatica e Tecnologie ICT": "Computing and ICT",
+    "Ingegneria industriale e dell'informazione": "Industrial and information engineering",
+    "Letterario-Umanistico": "Humanities",
+    "Linguistico": "Languages",
+    "Medico-Sanitario e Farmaceutico": "Medicine, health and pharmacy",
+    "Politico-Sociale e Comunicazione": "Politics, social sciences and communication",
+    "Psicologico": "Psychology",
+    "Scientifico": "Sciences",
+    "Scienze motorie e sportive": "Sports and exercise science"
+  };
+  var degrees = {
+    "laurea di primo livello": "Bachelor’s degree",
+    "laurea magistrale biennale": "Two-year master’s degree",
+    "laurea magistrale a ciclo unico": "Single-cycle degree"
+  };
+  function tr(it, en) { return english ? en : it; }
   var WILDCARD = "*";
   var records = [];
   var timeRecords = [];
@@ -17,6 +42,7 @@
   }
 
   function toNumber(value) {
+    if (value == null || value === "") return null;
     var parsed = Number(value);
     return Number.isFinite(parsed) ? parsed : null;
   }
@@ -43,11 +69,11 @@
   }
 
   function formatPercent(value) {
-    return Number.isFinite(value) ? value.toLocaleString("it-IT", { maximumFractionDigits: 1 }) + "%" : "-";
+    return Number.isFinite(value) ? value.toLocaleString(locale, { maximumFractionDigits: 1 }) + "%" : "-";
   }
 
   function formatEuro(value) {
-    return Number.isFinite(value) ? Math.round(value).toLocaleString("it-IT") + " euro" : "-";
+    return Number.isFinite(value) ? Math.round(value).toLocaleString(locale) + " euro" : "-";
   }
 
   function normalize(record) {
@@ -61,7 +87,13 @@
     record.university_label = record.university_label || record.university;
     record.disciplinary_group_label = record.disciplinary_group_label || record.disciplinary_group;
     record.course_type_label = record.course_type_label || record.course_type;
+    record.degree_class = record.degree_class || WILDCARD;
+    record.degree_course = record.degree_course || WILDCARD;
     record.degree_class_label = record.degree_class_label || record.degree_class;
+    if (english) {
+      record.disciplinary_group_label = fields[record.disciplinary_group] || record.disciplinary_group_label;
+      record.course_type_label = degrees[record.course_type] || record.course_type_label;
+    }
     return record;
   }
 
@@ -92,7 +124,7 @@
       div.className = "article-static-chart";
       div.id = "articleStaticChart" + (++chartCounter);
       div.dataset.params = JSON.stringify(params);
-      div.innerHTML = "<div class=\"article-chart-loading\">Caricamento grafico...</div>";
+      div.innerHTML = "<div class=\"article-chart-loading\">" + tr("Caricamento grafico…", "Loading chart…") + "</div>";
       iframe.replaceWith(div);
     });
   }
@@ -101,7 +133,7 @@
     if (byId("almArticleStaticStyle")) return;
     var style = document.createElement("style");
     style.id = "almArticleStaticStyle";
-    style.textContent = ".article-static-chart{min-height:560px;background:var(--bg)}.article-static-chart .plot-container,.article-static-chart .svg-container{background:var(--bg)!important}.article-chart-loading,.article-chart-error{padding:26px;color:var(--muted);line-height:1.55}.article-chart-error strong{color:var(--text)}@media(max-width:760px){.article-static-chart{min-width:880px;min-height:560px}}";
+    style.textContent = ".article-static-chart{min-height:560px;min-width:800px;background:var(--bg)}.article-static-chart .plot-container,.article-static-chart .svg-container{background:var(--bg)!important}.article-chart-loading,.article-chart-error{padding:26px;color:var(--muted);line-height:1.55}.article-chart-error strong{color:var(--text)}";
     document.head.appendChild(style);
   }
 
@@ -146,11 +178,12 @@
   }
 
   function fetchData() {
-    return Promise.all([fetchJson(DATA_URL), fetchJson(TIMESERIES_URL).catch(function () { return { records: [] }; })])
-      .then(function (payloads) {
-        records = extractRecords(payloads[0]).map(normalize);
-        timeRecords = extractTimeRecords(payloads[1]).map(normalize);
-      });
+    // National series do not need the much larger university-level time series.
+    return Promise.allSettled([fetchJson(DATA_URL), fetchJson(TIMESERIES_URL)]).then(function (payloads) {
+      records = extractRecords(payloads[0].value || {}).map(normalize);
+      timeRecords = extractTimeRecords(payloads[1].value || {}).map(normalize);
+      renderBestCourseTables();
+    });
   }
 
   function fixedRows(source, params) {
@@ -208,7 +241,7 @@
   }
 
   function sanitizeCourseType(value) {
-    return value === WILDCARD || !value ? "Tutti i tipi di corso" : String(value);
+    return value === WILDCARD || !value ? tr("Tutti i tipi di corso", "All degrees") : String(value);
   }
 
   function aggregatePoints(rows, keyFn, labelFn) {
@@ -236,10 +269,17 @@
   }
 
   function scatterPoints(params) {
-    var rows = fixedRows(records, params);
+    var national = params.dimension === "disciplinary_group" && timeRecords.length;
+    var rows = fixedRows(national ? timeRecords : records, params);
     if (params.dimension === "university") {
       var universityRows = rows.filter(function (record) {
-        return record.university !== WILDCARD && record.degree_class === WILDCARD;
+        return record.university !== WILDCARD && record.degree_class === WILDCARD &&
+          record.degree_course === WILDCARD && record.disciplinary_group === WILDCARD;
+      });
+      // Older exports may only have a breakdown by field for individual universities.
+      if (!universityRows.length) universityRows = rows.filter(function (record) {
+        return record.university !== WILDCARD && record.degree_class === WILDCARD &&
+          record.degree_course === WILDCARD && record.disciplinary_group !== WILDCARD;
       });
       return aggregatePoints(universityRows, function (record) { return record.university; }, function (record) { return record.university_label; });
     }
@@ -250,9 +290,17 @@
       return aggregatePoints(degreeRows, function (record) { return record.degree_class; }, function (record) { return record.degree_class_label; });
     }
     var groupRows = rows.filter(function (record) {
-      return record.disciplinary_group !== WILDCARD && record.university === WILDCARD && record.degree_class === WILDCARD;
+      return record.disciplinary_group !== WILDCARD && record.university === WILDCARD && record.degree_class === WILDCARD && record.degree_course === WILDCARD;
     });
     return aggregatePoints(groupRows, function (record) { return record.disciplinary_group; }, function (record) { return record.disciplinary_group_label; });
+  }
+
+  function wrapLabel(label) {
+    return String(label).split(" ").reduce(function (lines, word) {
+      if ((lines[lines.length - 1] + " " + word).length > 27) lines.push(word);
+      else lines[lines.length - 1] += (lines[lines.length - 1] ? " " : "") + word;
+      return lines;
+    }, [""]).map(escapeHtml).join("<br>");
   }
 
   function clearForPlot(el) {
@@ -261,41 +309,41 @@
 
   function renderScatter(el, params) {
     var points = scatterPoints(params);
-    if (!points.length) return renderError(el, "Nessun dato disponibile per questa vista statica.");
+    if (!points.length) return renderError(el, tr("Nessun dato disponibile per questa vista statica.", "No data available for this view."));
     clearForPlot(el);
     var maxGraduates = Math.max.apply(null, points.map(function (point) { return point.graduates || 0; })) || 1;
     var traces = points.map(function (point, index) {
       return {
         type: "scatter",
-        mode: "markers+text",
-        name: point.label,
+        mode: "markers",
+        name: wrapLabel(point.label),
         x: [point.net_monthly_salary],
         y: [point.employment_rate],
-        text: [params.dimension === "university" ? "" : point.label],
-        textposition: ["top center", "bottom center", "top left", "top right", "bottom left", "bottom right"][index % 6],
-        textfont: { size: 11 },
-        cliponaxis: false,
         marker: { color: colorFor(index), size: 10 + 32 * Math.sqrt((point.graduates || 0) / maxGraduates), opacity: 0.85, line: { color: "rgba(255,255,255,.45)", width: 1 } },
         customdata: [[point.label, point.group_label, point.course_type_label, point.graduates]],
-        hovertemplate: "<b>%{customdata[0]}</b><br>Gruppo: %{customdata[1]}<br>Tipo corso: %{customdata[2]}<br>Retribuzione media: %{x:.0f} euro<br>Occupazione: %{y:.1f}%<br>Laureati: %{customdata[3]:,.0f}<extra></extra>"
+        hovertemplate: "<b>%{customdata[0]}</b><br>" +
+          tr("Retribuzione media", "Mean earnings") + ": €%{x:.0f}<br>" +
+          tr("Occupazione", "Employment") + ": %{y:.1f}%<br>" +
+          tr("Laureati", "Graduates") + ": %{customdata[3]:,.0f}<extra></extra>"
       };
     });
     window.Plotly.react(el.id, traces, layout({
-      xaxis: { title: { text: "Retribuzione mensile netta" }, gridcolor: cssColor("--line", "#303030"), fixedrange: true },
-      yaxis: { title: { text: "Tasso di occupazione" }, ticksuffix: "%", gridcolor: cssColor("--line", "#303030"), fixedrange: true },
-      margin: { l: 78, r: 220, t: 20, b: 76 }
+      xaxis: { title: { text: tr("Retribuzione mensile netta", "Net monthly earnings (€)") }, gridcolor: cssColor("--line", "#303030"), fixedrange: true },
+      yaxis: { title: { text: tr("Tasso di occupazione", "Employment rate") }, ticksuffix: "%", gridcolor: cssColor("--line", "#303030"), fixedrange: true },
+      showlegend: params.dimension !== "university",
+      margin: { l: 78, r: params.dimension === "university" ? 32 : 250, t: 20, b: 76 }
     }), plotConfig());
   }
 
   function boxRows(params) {
     return fixedRows(records, params).filter(function (record) {
-      return record.university !== WILDCARD && record.degree_class === WILDCARD && record.disciplinary_group !== WILDCARD;
+      return record.university !== WILDCARD && record.degree_class === WILDCARD && record.degree_course === WILDCARD && record.disciplinary_group !== WILDCARD;
     });
   }
 
   function renderBox(el, params) {
     var rows = boxRows(params);
-    if (!rows.length) return renderError(el, "Nessun dato disponibile per questa distribuzione statica.");
+    if (!rows.length) return renderError(el, tr("Nessun dato disponibile per questa distribuzione statica.", "No data available for this distribution."));
     clearForPlot(el);
     var byGroup = new Map();
     rows.forEach(function (record) {
@@ -321,19 +369,21 @@
         marker: { color: colorFor(index), opacity: 0.72, size: 7 },
         line: { color: colorFor(index) },
         fillcolor: "rgba(160,160,160,.16)",
-        hovertemplate: "<b>%{text}</b><br>Gruppo: %{customdata[0]}<br>Tipo corso: %{customdata[1]}<br>Retribuzione media: %{customdata[2]:.0f} euro<br>Retribuzione mediana: %{customdata[3]:.0f} euro<extra></extra>"
+        hovertemplate: "<b>%{text}</b><br>%{customdata[0]}<br>" +
+          tr("Media dell’ateneo", "University mean") + ": €%{y:.0f}<br>" +
+          tr("Mediana degli atenei", "Median of university means") + ": €%{customdata[3]:.0f}<extra></extra>"
       };
     });
     window.Plotly.react(el.id, traces, layout({
       showlegend: false,
-      xaxis: { tickangle: -35, title: { text: params.split === "course_type" ? "Tipo corso" : "Gruppo disciplinare" }, gridcolor: "rgba(0,0,0,0)", fixedrange: true },
-      yaxis: { title: { text: "Retribuzione mensile netta" }, gridcolor: cssColor("--line", "#303030"), fixedrange: true },
+      xaxis: { tickangle: -35, title: { text: params.split === "course_type" ? tr("Tipo corso", "Degree type") : tr("Gruppo disciplinare", "Field of study") }, gridcolor: "rgba(0,0,0,0)", fixedrange: true },
+      yaxis: { title: { text: tr("Retribuzione mensile netta", "Net monthly earnings (€)") }, gridcolor: cssColor("--line", "#303030"), fixedrange: true },
       margin: { l: 72, r: 26, t: 18, b: 132 }
     }), plotConfig());
   }
 
   function metricLabel(metric) {
-    return metric === "net_monthly_salary" ? "Retribuzione mensile netta" : "Tasso di occupazione";
+    return metric === "net_monthly_salary" ? tr("Retribuzione mensile netta", "Net monthly earnings (€)") : tr("Tasso di occupazione", "Employment rate");
   }
 
   function metricSuffix(metric) {
@@ -342,10 +392,12 @@
 
   function timeRows(params) {
     var metric = params.metric === "second_level_enrollment_rate" ? "employment_rate" : params.metric;
-    var source = timeRecords.length ? timeRecords : records;
+    var source = timeRecords;
     return source.filter(function (record) {
       if (record.employment_definition !== params.definition) return false;
       if (params.course !== WILDCARD && record.course_type !== params.course) return false;
+      if (params.course === WILDCARD && record.course_type !== WILDCARD) return false;
+      if (record.degree_class !== WILDCARD || record.degree_course !== WILDCARD) return false;
       if (params.timeMode === "cohort_path") {
         if (record.graduation_year !== params.cohort) return false;
       } else {
@@ -365,7 +417,7 @@
   function renderTime(el, params) {
     var metric = params.metric === "second_level_enrollment_rate" ? "employment_rate" : params.metric;
     var rows = timeRows(params);
-    if (!rows.length) return renderError(el, "Nessun dato disponibile per questa serie statica.");
+    if (!rows.length) return renderError(el, tr("Nessun dato disponibile per questa serie statica.", "No data available for this series."));
     clearForPlot(el);
     var buckets = new Map();
     rows.forEach(function (record) {
@@ -380,7 +432,7 @@
     var points = Array.from(buckets.values()).map(function (bucket) {
       return { key: bucket.key, label: bucket.label, x: bucket.x, value: weightedAverage(bucket.rows, metric), graduates: bucket.rows.reduce(function (sum, record) { return sum + (record.graduates || 0); }, 0) };
     }).filter(function (point) { return Number.isFinite(point.value); });
-    if (!points.length) return renderError(el, "Nessun valore numerico disponibile per questa serie statica.");
+    if (!points.length) return renderError(el, tr("Nessun valore numerico disponibile per questa serie statica.", "No values available for this series."));
 
     var grouped = new Map();
     points.forEach(function (point) {
@@ -389,11 +441,11 @@
     });
     var traces = Array.from(grouped.values()).map(function (series, index) {
       series.sort(function (a, b) { return a.x - b.x; });
-      return { type: "scatter", mode: "lines+markers", name: series[0].label, x: series.map(function (point) { return point.x; }), y: series.map(function (point) { return point.value; }), marker: { color: colorFor(index), size: 8 }, line: { color: colorFor(index), width: 2 }, customdata: series.map(function (point) { return [point.label, point.graduates]; }), hovertemplate: "<b>%{customdata[0]}</b><br>" + (params.timeMode === "cohort_path" ? "Anni dalla laurea" : "Anno indagine") + ": %{x}<br>" + metricLabel(metric) + ": %{y:.1f}" + metricSuffix(metric) + "<br>Laureati: %{customdata[1]:,.0f}<extra></extra>" };
+      return { type: "scatter", mode: "lines+markers", name: wrapLabel(series[0].label), x: series.map(function (point) { return point.x; }), y: series.map(function (point) { return point.value; }), marker: { color: colorFor(index), size: 8 }, line: { color: colorFor(index), width: 2 }, customdata: series.map(function (point) { return [point.label, point.graduates]; }), hovertemplate: "<b>%{customdata[0]}</b><br>" + (params.timeMode === "cohort_path" ? tr("Anni dalla laurea", "Years since graduation") : tr("Anno indagine", "Survey year")) + ": %{x}<br>" + metricLabel(metric) + ": %{y:.1f}" + metricSuffix(metric) + "<br>" + tr("Laureati", "Graduates") + ": %{customdata[1]:,.0f}<extra></extra>" };
     }).filter(function (trace) { return trace.x.length > 0; });
-    if (!traces.length) return renderError(el, "Nessuna serie valida da mostrare.");
+    if (!traces.length) return renderError(el, tr("Nessuna serie valida da mostrare.", "No series available."));
     window.Plotly.react(el.id, traces, layout({
-      xaxis: { title: { text: params.timeMode === "cohort_path" ? "Anni dalla laurea" : "Anno indagine" }, gridcolor: cssColor("--line", "#303030"), fixedrange: true, dtick: 1 },
+      xaxis: { title: { text: params.timeMode === "cohort_path" ? tr("Anni dalla laurea", "Years since graduation") : tr("Anno indagine", "Survey year") }, gridcolor: cssColor("--line", "#303030"), fixedrange: true, dtick: 1 },
       yaxis: { title: { text: metricLabel(metric) }, gridcolor: cssColor("--line", "#303030"), fixedrange: true, ticksuffix: metric === "net_monthly_salary" ? "" : "%" },
       margin: { l: 76, r: 250, t: 18, b: 76 }
     }), plotConfig());
@@ -401,11 +453,12 @@
 
   function layout(extra) {
     return Object.assign({
+      height: 560,
       paper_bgcolor: "rgba(0,0,0,0)",
       plot_bgcolor: "rgba(0,0,0,0)",
       font: { color: cssColor("--text", "#f5f2ed"), family: "system-ui, -apple-system, Segoe UI, sans-serif", size: 14 },
       dragmode: false,
-      legend: { orientation: "v", x: 1.02, y: 1, xanchor: "left" }
+      legend: { font: { size: 12 }, orientation: "v", x: 1.02, y: 1, xanchor: "left" }
     }, extra || {});
   }
 
@@ -414,7 +467,7 @@
   }
 
   function renderError(el, message) {
-    el.innerHTML = "<div class=\"article-chart-error\"><strong>Grafico non disponibile.</strong><br>" + escapeHtml(message) + "</div>";
+    el.innerHTML = "<div class=\"article-chart-error\"><strong>" + tr("Grafico non disponibile.", "Chart unavailable.") + "</strong><br>" + escapeHtml(message) + "</div>";
   }
 
   function renderCharts() {
@@ -447,7 +500,8 @@
       if (record.employment_definition !== "broad") return;
       if (record.university === WILDCARD || record.disciplinary_group === WILDCARD || record.degree_class !== WILDCARD) return;
       var isSecond = record.course_type === "laurea magistrale biennale" || record.course_type === "laurea magistrale a ciclo unico";
-      if (secondLevel !== isSecond) return;
+      if (record.degree_course !== WILDCARD) return;
+      if (secondLevel ? !isSecond : record.course_type !== "laurea di primo livello") return;
       if (!Number.isFinite(record.employment_rate) || !Number.isFinite(record.graduates) || record.graduates < 20) return;
       if (betterThan(record, best.get(record.university))) best.set(record.university, record);
     });
@@ -455,13 +509,17 @@
       if (b.employment_rate !== a.employment_rate) return b.employment_rate - a.employment_rate;
       return b.graduates - a.graduates;
     });
+    if (!records.length) {
+      container.textContent = tr("Il file degli atenei non è disponibile. Consulta le schede di AlmaLaurea nelle fonti.", "University data are unavailable. See the AlmaLaurea data sheets in the sources section.");
+      return;
+    }
     if (!rows.length) {
-      container.textContent = "Nessun dato disponibile per questa selezione.";
+      container.textContent = tr("Nessun dato disponibile per questa selezione.", "No data available for this selection.");
       return;
     }
     container.innerHTML = rows.map(function (record) {
       var salary = Number.isFinite(record.net_monthly_salary) ? " - " + formatEuro(record.net_monthly_salary) : "";
-      return "<div class=\"best-course-row\" style=\"--rate:" + record.employment_rate.toFixed(1) + "\"><div class=\"best-course-main\"><strong>" + escapeHtml(record.university_label) + "</strong><span>" + escapeHtml(record.disciplinary_group_label) + " - " + escapeHtml(record.course_type_label.replace(/^laurea /i, "")) + "</span></div><div class=\"best-course-bar\" aria-hidden=\"true\"><span></span></div><div class=\"best-course-value\">" + formatPercent(record.employment_rate) + "</div><div class=\"best-course-meta\">" + Math.round(record.graduates).toLocaleString("it-IT") + " laureati" + salary + "</div></div>";
+      return "<div class=\"best-course-row\" style=\"--rate:" + record.employment_rate.toFixed(1) + "\"><div class=\"best-course-main\"><strong>" + escapeHtml(record.university_label) + "</strong><span>" + escapeHtml(record.disciplinary_group_label) + " - " + escapeHtml(record.course_type_label.replace(/^laurea /i, "")) + "</span></div><div class=\"best-course-bar\" aria-hidden=\"true\"><span></span></div><div class=\"best-course-value\">" + formatPercent(record.employment_rate) + "</div><div class=\"best-course-meta\">" + Math.round(record.graduates).toLocaleString(locale) + tr(" laureati", " graduates") + salary + "</div></div>";
     }).join("");
   }
 
@@ -471,15 +529,15 @@
   }
 
   function init() {
-    if (!onArticle()) return;
+    if (!onArticle() || window.almArticleReady) return;
+    window.almArticleReady = true;
     ensureStyle();
     replaceIframes();
     Promise.all([loadPlotly(), fetchData()]).then(function () {
       renderCharts();
-      renderBestCourseTables();
-    }).catch(function (error) {
+    }).catch(function () {
       document.querySelectorAll(".article-static-chart").forEach(function (el) {
-        renderError(el, "Non riesco a caricare i dati AlmaLaurea: " + error.message);
+        renderError(el, tr("Consulta i dati nella dashboard o scarica il CSV nelle fonti.", "Open the dashboard or download the CSV in the sources section."));
       });
     });
   }
